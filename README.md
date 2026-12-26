@@ -1,0 +1,29 @@
+# Notinger
+
+A local note app for complex material: notes on an endless canvas, linked and wrapped into ideas. The plan is in [docs/plan/](docs/plan/).
+
+## Run it
+
+The library is linked from the folder next to this one, so build it first:
+
+```sh
+cd ../c7one-dev && npm install && npm run build
+cd ../notinger && npm install
+npm run build && npm run preview
+```
+
+Then open <http://localhost:7412>. While working on the app, use `npm run dev` instead: same address, same notes.
+
+`npm run test` runs the tests.
+
+## Don't change the port
+
+The notes live in the browser's storage, and that storage belongs to one exact address, port included. On any other port, or on `127.0.0.1` instead of `localhost`, Notinger opens empty, as if the notes were lost. They aren't: they are still at the old address.
+
+So the port is fixed in `vite.config.ts`, for `dev` and `preview` alike. If something else uses it, the start fails instead of moving to another port. Stop the other program and start again.
+
+If the port ever has to change: **export a backup** in the settings first, change the port, then import the file at the new address.
+
+## Backup
+
+Settings → Backup. **Export notes** saves every note and link into one file, `notinger-<date>.json`. **Import a backup file** replaces everything with a file's contents, and can be undone until the page is closed. The Export and Import buttons at the top of the settings are for the look only, not for notes. The notes exist only in this browser, so export now and then.
