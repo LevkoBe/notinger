@@ -1,29 +1,6 @@
-import "fake-indexeddb/auto";
-import type { ReactNode } from "react";
-import { IndexedDbSource } from "@levkobe/c7one-dev/data";
-import { act, renderHook, waitFor } from "@testing-library/react";
+import { act, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { DataProvider, useBackup, useDataStatus, useHistory, useIsLoaded, useRows, useTable } from "../data";
-
-async function openNotebook(databaseName: string) {
-  const source = new IndexedDbSource(databaseName);
-  const wrapper = ({ children }: { children: ReactNode }) => <DataProvider source={source}>{children}</DataProvider>;
-  const { result, unmount } = renderHook(
-    () => ({
-      notes: useRows("notes"),
-      links: useRows("links"),
-      noteTable: useTable("notes"),
-      linkTable: useTable("links"),
-      history: useHistory(),
-      backup: useBackup(),
-      status: useDataStatus(),
-      isLoaded: useIsLoaded(),
-    }),
-    { wrapper },
-  );
-  await waitFor(() => expect(result.current.isLoaded).toBe(true));
-  return { current: () => result.current, close: unmount };
-}
+import { openNotebook } from "../../__tests__/testNotebook";
 
 async function openNotebookWithLinkedIdea(databaseName: string) {
   const notebook = await openNotebook(databaseName);

@@ -16,6 +16,13 @@ Then open <http://localhost:7412>. While working on the app, use `npm run dev` i
 
 `npm run test` runs the tests.
 
+## Use it
+
+- **Write:** double-click empty space, or right-click and choose *New note*. Notes are markdown. Double-click a note to edit it.
+- **Link:** drag from a dot on a note's edge to another note.
+- **Wrap:** select notes and press Ctrl + −. They become one idea with a summary. Click it to peek inside, or press Enter to go in; Escape goes back up.
+- The right-click menu lists every command with its keys.
+
 ## Don't change the port
 
 The notes live in the browser's storage, and that storage belongs to one exact address, port included. On any other port, or on `127.0.0.1` instead of `localhost`, Notinger opens empty, as if the notes were lost. They aren't: they are still at the old address.
