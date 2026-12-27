@@ -16,7 +16,7 @@ export function HistoryButtons() {
       key={label}
       icon={icon}
       label={label}
-      title={`${label} (${shortcut})`}
+      shortcut={shortcut}
       disabled={disabled}
       onClick={onSelect}
     />

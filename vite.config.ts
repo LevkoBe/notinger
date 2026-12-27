@@ -7,7 +7,7 @@ const addressThatOwnsTheNotes = { host: "localhost", port: 7412, strictPort: tru
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
-    dedupe: ["react", "react-dom", "motion"],
+    dedupe: ["react", "react-dom", "motion", "lucide-react"],
   },
   server: {
     ...addressThatOwnsTheNotes,
@@ -16,6 +16,7 @@ export default defineConfig({
   preview: addressThatOwnsTheNotes,
   test: {
     environment: "jsdom",
+    alias: { "react-compiler-runtime": "react/compiler-runtime" },
     server: { deps: { inline: [/c7one-dev/] } },
   },
 });

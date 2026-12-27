@@ -1,5 +1,5 @@
 import type { Note } from "../data/data";
-import { breadcrumbOf, notesOn } from "./canvases";
+import { breadcrumbOf, notesOn, pathBelow } from "./canvases";
 import { contentIdsOf } from "./contents";
 
 type IsOpen = (id: string) => boolean;
@@ -23,8 +23,7 @@ export function nearestShownCanvas(
   notes: readonly Note[],
   isOpen: IsOpen,
 ): string | undefined {
-  const path = breadcrumbOf(notes, canvasId).map(({ id }) => id);
-  const ideaIds = screenCanvasId === undefined ? path : path.slice(path.indexOf(screenCanvasId) + 1);
+  const ideaIds = pathBelow(screenCanvasId, breadcrumbOf(notes, canvasId)).map(({ id }) => id);
   const firstClosedIndex = ideaIds.findIndex((id) => !isOpen(id));
   const shownIds = firstClosedIndex < 0 ? ideaIds : ideaIds.slice(0, firstClosedIndex);
   return shownIds[shownIds.length - 1] ?? screenCanvasId;

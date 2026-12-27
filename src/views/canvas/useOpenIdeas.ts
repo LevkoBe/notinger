@@ -21,7 +21,11 @@ export function useOpenIdeas(notes: readonly Note[]): OpenIdeas {
     peekWidthByIdea,
     isOpen: (id) => id in peekWidthByIdea,
     open: (ids) =>
-      setPeekWidthByIdea((current) => ({ ...Object.fromEntries(ids.map((id) => [id, defaultPeekWidth])), ...current })),
+      setPeekWidthByIdea((current) =>
+        ids.every((id) => id in current)
+          ? current
+          : { ...Object.fromEntries(ids.map((id) => [id, defaultPeekWidth])), ...current },
+      ),
     close: (ids) => setPeekWidthByIdea((current) => copyWithoutKeys(current, ids)),
     resizePeek: (id, width) => setPeekWidthByIdea((current) => ({ ...current, [id]: width })),
   };

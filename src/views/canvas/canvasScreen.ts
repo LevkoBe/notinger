@@ -32,6 +32,7 @@ export interface CanvasScreen {
   copy: (ids: readonly string[]) => string;
   cut: (ids: readonly string[]) => string;
   paste: (canvasId: string | undefined, text: string, at: Point) => void;
+  goTo: (noteId: string) => void;
   enter: (canvasId: string | undefined) => void;
   viewByCanvas: Map<string | undefined, WhiteboardView>;
 }

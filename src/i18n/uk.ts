@@ -38,6 +38,8 @@ export const uk: Translation<typeof en, "uk"> = {
   "link.labelField": "Підпис",
   "link.saveLabel": "Зберегти",
 
+  "find.open": "Знайти",
+
   "history.undo": "Скасувати",
   "history.redo": "Повторити",
 

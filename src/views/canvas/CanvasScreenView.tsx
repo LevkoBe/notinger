@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useImperativeHandle, type Ref } from "react";
 import { useShortcuts } from "@levkobe/c7one-dev";
 import { useI18n } from "../../i18n/i18n";
 import { CanvasEntries, entriesKeepingBrowserZoom } from "./canvasEntries";
@@ -7,22 +7,24 @@ import { CanvasView } from "./CanvasView";
 import { LinkLabelDialog } from "./LinkLabelDialog";
 import { useCanvasScreenState } from "./useCanvasScreenState";
 
+export type CanvasScreenHandle = Pick<CanvasScreen, "goTo">;
+
 interface CanvasScreenViewProps {
   canvasId: string | undefined;
   addressedNoteId: string | undefined;
   onEnter: CanvasScreen["enter"];
+  screenRef: Ref<CanvasScreenHandle>;
 }
 
-export function CanvasScreenView({ canvasId, addressedNoteId, onEnter }: CanvasScreenViewProps) {
+export function CanvasScreenView({ canvasId, addressedNoteId, onEnter, screenRef }: CanvasScreenViewProps) {
   const { t } = useI18n();
   const screen = useCanvasScreenState({ screenCanvasId: canvasId, enter: onEnter });
-  const { selection, select, viewByCanvas, links, labelledLinkId, labelLink, commands } = screen;
+  const { selection, goTo, links, labelledLinkId, labelLink, commands } = screen;
 
   useShortcuts([...new CanvasEntries(screen, t, selection).all, ...entriesKeepingBrowserZoom]);
+  useImperativeHandle(screenRef, () => ({ goTo }));
   useEffect(() => {
-    if (!addressedNoteId) return;
-    select(canvasId, [addressedNoteId]);
-    viewByCanvas.get(canvasId)?.reveal(addressedNoteId);
+    if (addressedNoteId) goTo(addressedNoteId);
   }, [addressedNoteId]);
 
   const labelledLink = links.find(({ id }) => id === labelledLinkId);

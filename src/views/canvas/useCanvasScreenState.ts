@@ -3,7 +3,7 @@ import { withUnixLineEnds } from "@levkobe/c7one-dev";
 import type { WhiteboardView } from "@levkobe/c7one-dev/whiteboard";
 import { useRows, type Note } from "../../data/data";
 import { newNoteWidth, useNotebookCommands } from "../../commands/commands";
-import { clippingOf, nearestShownCanvas, notesOn, visibleLinksOn, type Clipping } from "../../derived/derived";
+import { clippingOf, nearestShownCanvas, noteByIdOf, notesOn, pathBetween, visibleLinksOn, type Clipping } from "../../derived/derived";
 import type { CanvasScreen, CanvasSelection, EditedNote } from "./canvasScreen";
 import { useOpenIdeas } from "./useOpenIdeas";
 
@@ -43,6 +43,16 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
     return clipping.markdown;
   };
 
+  const goTo = (noteId: string) => {
+    const noteById = noteByIdOf(notes);
+    const note = noteById.get(noteId);
+    if (!note) return;
+    const ideasOnTheWay = pathBetween(screenCanvasId, note, noteById);
+    openIdeas.open(ideasOnTheWay.map(({ id }) => id));
+    select(note.parentId, [noteId]);
+    for (const { id, parentId } of [...ideasOnTheWay, note]) viewByCanvasRef.current.get(parentId)?.reveal(id);
+  };
+
   return {
     screenCanvasId,
     notes,
@@ -79,6 +89,7 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
         : [commands.create(canvasId, at, markdown.trim())];
       select(canvasId, pastedIds);
     },
+    goTo,
     enter,
     viewByCanvas: viewByCanvasRef.current,
   };

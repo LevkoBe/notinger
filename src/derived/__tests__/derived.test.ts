@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Link, Note } from "../../data/data";
-import { breadcrumbOf, everyIdeaIn, markdownOf, nearestShownCanvas, nextIdeasToOpen, visibleLinksOn } from "../derived";
+import { breadcrumbOf, everyIdeaIn, markdownOf, matchesIn, nearestShownCanvas, nextIdeasToOpen, visibleLinksOn } from "../derived";
 
 function noteOf(id: string, parentId?: string, place: { x?: number; y?: number } = {}): Note {
   const kind = id === id.toUpperCase() ? "idea" : "note";
@@ -72,6 +72,42 @@ describe("markdownOf", () => {
     expect(markdownOf(["below", "right", "left", "IDEA"], placed)).toBe(
       "left\n\nright\n\n# IDEA\n\n## DEEPER\n\ninside\n\nbelow",
     );
+  });
+});
+
+describe("matchesIn", () => {
+  const placed = [
+    noteOf("below", undefined, { y: 100 }),
+    noteOf("right", undefined, { x: 50 }),
+    noteOf("left"),
+    noteOf("IDEA", undefined, { y: 50 }),
+    noteOf("DEEPER", "IDEA", { y: 9 }),
+    noteOf("inside", "DEEPER"),
+  ];
+  const found = (canvasId: string | undefined, pattern: RegExp, searched = placed) =>
+    matchesIn(canvasId, searched, pattern).map(({ note, path }) => [...path.map(({ id }) => id), note.id].join(" › "));
+
+  it("lists matches in reading order, each with the way to it", () => {
+    expect(found(undefined, /e/giu)).toEqual(["left", "IDEA", "IDEA › DEEPER", "IDEA › DEEPER › inside", "below"]);
+  });
+
+  it("searches only inside the given canvas, with paths that start there", () => {
+    expect(found("IDEA", /e/giu)).toEqual(["DEEPER", "DEEPER › inside"]);
+    expect(found("DEEPER", /e/giu)).toEqual(["inside"]);
+  });
+
+  it("ignores empty matches, but not the others of the same pattern", () => {
+    expect(found(undefined, /g*/giu)).toEqual(["right"]);
+    expect(found(undefined, /z*/giu)).toEqual([]);
+  });
+
+  it("gives the same answer when the same pattern is used again", () => {
+    const pattern = /e/giu;
+    expect(found(undefined, pattern)).toEqual(found(undefined, pattern));
+  });
+
+  it("survives ideas that lie inside each other", () => {
+    expect(found("ONE", /o/giu, [noteOf("ONE", "TWO"), noteOf("TWO", "ONE")])).toEqual(["TWO"]);
   });
 });
 

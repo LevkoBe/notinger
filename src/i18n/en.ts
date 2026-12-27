@@ -33,6 +33,8 @@ export const en = {
   "link.labelField": "Label",
   "link.saveLabel": "Save",
 
+  "find.open": "Find",
+
   "history.undo": "Undo",
   "history.redo": "Redo",
 

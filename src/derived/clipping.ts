@@ -1,5 +1,5 @@
 import type { Link, Note } from "../data/data";
-import { notesOn } from "./canvases";
+import { inReadingOrder, notesOn } from "./canvases";
 import { contentIdsOf } from "./contents";
 
 export interface Clipping {
@@ -9,10 +9,6 @@ export interface Clipping {
 }
 
 const deepestHeading = 6;
-
-function inReadingOrder(notes: readonly Note[]): Note[] {
-  return [...notes].sort((note, otherNote) => note.y - otherNote.y || note.x - otherNote.x);
-}
 
 export function markdownOf(ids: readonly string[], notes: readonly Note[]): string {
   const blocksOf = (siblings: readonly Note[], headingLevel: number): string[] =>
