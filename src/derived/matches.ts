@@ -1,7 +1,7 @@
 import { rowsInTreeOrder } from "@levkobe/c7one-dev/data";
 import type { Note } from "../data/data";
 import { inReadingOrder, noteByIdOf, pathBetween } from "./canvases";
-import { contentIdsOf } from "./contents";
+import { contentsOf } from "./contents";
 
 export interface Match {
   note: Note;
@@ -17,8 +17,7 @@ function hasNonEmptyMatch(text: string, pattern: RegExp): boolean {
 
 function notesInside(canvasId: string | undefined, notes: readonly Note[]): readonly Note[] {
   if (canvasId === undefined) return notes;
-  const contentIds = contentIdsOf([canvasId], notes);
-  return notes.filter(({ id }) => id !== canvasId && contentIds.has(id));
+  return contentsOf([canvasId], notes).filter(({ id }) => id !== canvasId);
 }
 
 export function matchesIn(canvasId: string | undefined, notes: readonly Note[], pattern: RegExp): Match[] {

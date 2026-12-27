@@ -2,8 +2,9 @@ import type { MouseEvent, ReactNode } from "react";
 import { Box, DraftTextInput, Icon, IconButton, Label, Quantity } from "@levkobe/c7one-dev";
 import { LogIn, StickyNote, X } from "lucide-react";
 import type { Note } from "../../data/data";
-import { notesOn } from "../../derived/derived";
+import { largestCardSteps, notesOn } from "../../derived/derived";
 import { useI18n } from "../../i18n/i18n";
+import { isPlainClick } from "../isPlainClick";
 import { useCanvasScreen } from "./canvasScreen";
 
 function Summary({ idea: { id, text } }: { idea: Note }) {
@@ -29,13 +30,12 @@ export function IdeaTag({ idea }: { idea: Note }) {
   const { notes, openIdeas, editedNote } = useCanvasScreen();
   const contentCount = notesOn(idea.id, notes).length;
   const openPeek = (event: MouseEvent) => {
-    const isSelectingSeveral = event.shiftKey || event.ctrlKey || event.metaKey;
-    if (!isSelectingSeveral && editedNote?.id !== idea.id) openIdeas.open([idea.id]);
+    if (isPlainClick(event) && editedNote?.id !== idea.id) openIdeas.open([idea.id]);
   };
   return (
     <Box
       flow="row"
-      width={idea.width === undefined ? "80-" : "fill"}
+      width={idea.width === undefined ? `${largestCardSteps}-` : "fill"}
       title={t("idea.open")}
       onClick={openPeek}
       className="cursor-pointer c7-align gap-3 px-3 py-2"

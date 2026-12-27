@@ -18,10 +18,12 @@ Then open <http://localhost:7412>. While working on the app, use `npm run dev` i
 
 ## Use it
 
-- **Write:** double-click empty space, or right-click and choose *New note*. Notes are markdown. Double-click a note to edit it.
+- **Write:** double-click empty space, or right-click and choose *New note*. Notes are markdown. Double-click a note to edit it on the canvas. Text saves itself, and one undo takes back everything written in one go.
+- **Read and study:** select a note and press Enter to open it as a document. It is either *Interact* or *Edit*; Ctrl + E switches, Escape goes back. In Edit, the last toolbar button before the help wraps the selected text into a short summary. In Interact, click a summary to open it. Ctrl + Shift + `+` and `-` open and close all of them.
+- **Move a detail out:** in a document, right-click a wrap and choose *Turn into an idea*. The text moves to a new idea next to the note, and a link stays in its place. Click the link to peek inside.
 - **Link:** drag from a dot on a note's edge to another note.
 - **Wrap:** select notes and press Ctrl + −. They become one idea with a summary. Click it to peek inside, or press Enter to go in; Escape goes back up.
-- **Find:** press Ctrl + F. It searches this canvas and everything inside its ideas. Enter goes to the next match and opens the ideas on the way.
+- **Find:** press Ctrl + F. It searches this canvas and everything inside its ideas. Enter goes to the next match and opens the ideas on the way. In a document it searches that text only.
 - The right-click menu lists every command with its keys.
 
 ## Don't change the port

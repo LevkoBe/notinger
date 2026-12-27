@@ -1,6 +1,5 @@
 import type { Note } from "../data/data";
 import { breadcrumbOf, notesOn, pathBelow } from "./canvases";
-import { contentIdsOf } from "./contents";
 
 type IsOpen = (id: string) => boolean;
 
@@ -10,11 +9,6 @@ function ideasOn(canvasId: string, notes: readonly Note[]): Note[] {
 
 export function nextIdeasToOpen(ideas: readonly Note[], notes: readonly Note[], isOpen: IsOpen): string[] {
   return ideas.flatMap((idea) => (isOpen(idea.id) ? nextIdeasToOpen(ideasOn(idea.id, notes), notes, isOpen) : [idea.id]));
-}
-
-export function everyIdeaIn(ids: readonly string[], notes: readonly Note[]): string[] {
-  const contentIds = contentIdsOf(ids, notes);
-  return notes.filter(({ id, kind }) => kind === "idea" && contentIds.has(id)).map(({ id }) => id);
 }
 
 export function nearestShownCanvas(

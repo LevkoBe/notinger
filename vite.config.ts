@@ -4,6 +4,14 @@ import tailwindcss from "@tailwindcss/vite";
 
 const addressThatOwnsTheNotes = { host: "localhost", port: 7412, strictPort: true };
 
+const radixDependenciesWithEsModules = [
+  "react-remove-scroll",
+  "react-remove-scroll-bar",
+  "react-style-singleton",
+  "use-callback-ref",
+  "use-sidecar",
+];
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
@@ -16,7 +24,10 @@ export default defineConfig({
   preview: addressThatOwnsTheNotes,
   test: {
     environment: "jsdom",
-    alias: { "react-compiler-runtime": "react/compiler-runtime" },
+    alias: [
+      { find: "react-compiler-runtime", replacement: "react/compiler-runtime" },
+      ...radixDependenciesWithEsModules.map((name) => ({ find: new RegExp(`^${name}$`), replacement: `${name}/dist/es2015/index.js` })),
+    ],
     server: { deps: { inline: [/c7one-dev/] } },
   },
 });

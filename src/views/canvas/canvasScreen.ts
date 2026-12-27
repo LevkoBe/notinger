@@ -2,7 +2,7 @@ import { createContext, useContext } from "react";
 import type { Point, WhiteboardView } from "@levkobe/c7one-dev/whiteboard";
 import type { NotebookCommands } from "../../commands/commands";
 import type { Link, Note } from "../../data/data";
-import type { OpenIdeas } from "./useOpenIdeas";
+import type { Folds } from "../folds/folds";
 
 export interface CanvasSelection {
   canvasId: string | undefined;
@@ -14,17 +14,22 @@ export interface EditedNote {
   mergeKey?: string;
 }
 
-export interface CanvasScreen {
+export interface DraftNote {
+  note: Note;
+  savedId?: string;
+}
+
+export interface CanvasScreen extends Folds {
   screenCanvasId: string | undefined;
   notes: readonly Note[];
   links: readonly Link[];
   commands: NotebookCommands;
-  openIdeas: OpenIdeas;
   selection: CanvasSelection;
   select: (canvasId: string | undefined, selectedIds: readonly string[]) => void;
-  draftNote: Note | undefined;
+  draft: DraftNote | undefined;
   startNote: (canvasId: string | undefined, at: Point) => void;
-  finishDraft: (text: string) => void;
+  saveDraft: (text: string, mergeKey: string) => void;
+  finishDraft: (text: string, mergeKey: string | undefined) => void;
   editedNote: EditedNote | undefined;
   editNote: (note: EditedNote | undefined) => void;
   labelledLinkId: string | undefined;

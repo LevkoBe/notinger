@@ -1,22 +1,21 @@
-import { useState } from "react";
 import { AppShell } from "@levkobe/c7one-dev";
-import { AppSettings, CanvasBreadcrumb, FindButton, HistoryButtons, OpenView, SaveFailureToast } from "./views/views";
+import { AppSettings, FindButton, HistoryButtons, OpenView, PlaceBreadcrumb, SaveFailureToast, useFindOpening } from "./views/views";
 
 export function App() {
-  const [isFindOpen, setIsFindOpen] = useState(false);
+  const findOpening = useFindOpening();
   return (
     <AppShell
-      logo={<CanvasBreadcrumb />}
+      logo={<PlaceBreadcrumb />}
       headerActions={
         <>
-          <FindButton isFindOpen={isFindOpen} onFindOpenChange={setIsFindOpen} />
+          <FindButton {...findOpening} />
           <HistoryButtons />
         </>
       }
       showSettings
       settingsRenderAppSettings={() => <AppSettings />}
     >
-      <OpenView isFindOpen={isFindOpen} onFindOpenChange={setIsFindOpen} />
+      <OpenView {...findOpening} />
       <SaveFailureToast />
     </AppShell>
   );

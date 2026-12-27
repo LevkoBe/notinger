@@ -4,6 +4,7 @@ import {
   ClipboardPaste,
   Copy,
   CornerLeftUp,
+  FileText,
   FilePlus,
   FoldVertical,
   Group,
@@ -19,7 +20,7 @@ import {
   ZoomOut,
 } from "lucide-react";
 import type { Note } from "../../data/data";
-import { everyIdeaIn, nextIdeasToOpen, notesOn, visibleLinksOn, type VisibleLink } from "../../derived/derived";
+import { contentsOf, wrapIdsOf, nextIdeasToOpen, notesOn, visibleLinksOn, type VisibleLink } from "../../derived/derived";
 import type { useI18n } from "../../i18n/i18n";
 import type { CanvasScreen, CanvasSelection } from "./canvasScreen";
 
@@ -103,7 +104,12 @@ export class CanvasEntries {
     if (this.selectedNotes.length !== 1) return [];
     const [{ id, kind }] = this.selectedNotes;
     const edit = () => screen.editNote({ id });
-    if (kind === "note") return [{ label: t("note.edit"), icon: Pencil, shortcut: "Enter", onSelect: edit }];
+    if (kind === "note") {
+      return [
+        { label: t("note.openAsDocument"), icon: FileText, shortcut: "Enter", onSelect: () => screen.enter(id) },
+        { label: t("note.edit"), icon: Pencil, onSelect: edit },
+      ];
+    }
     return [
       { label: t("idea.enter"), icon: LogIn, shortcut: "Enter", onSelect: () => screen.enter(id) },
       { label: t("idea.editSummary"), icon: Pencil, onSelect: edit },
@@ -112,12 +118,22 @@ export class CanvasEntries {
 
   private get openEntry(): ItemEntry {
     const { openIdeas, notes } = this.screen;
-    return this.entryOpening(nextIdeasToOpen(this.selectedIdeas, notes, openIdeas.isOpen), this.t("idea.open"), "Ctrl++");
+    const ideaIds = nextIdeasToOpen(this.selectedIdeas, notes, openIdeas.isOpen);
+    return {
+      label: this.t("idea.open"),
+      icon: UnfoldVertical,
+      shortcut: "Ctrl++",
+      disabled: ideaIds.length === 0,
+      onSelect: () => openIdeas.open(ideaIds),
+    };
   }
 
   private get closeOrWrapEntry(): ItemEntry {
-    const openIds = this.selectedIdeaIds.filter(this.screen.openIdeas.isOpen);
-    if (openIds.length > 0) return this.entryClosing(openIds, this.t("idea.close"), "Ctrl+-");
+    const { openIdeas } = this.screen;
+    const openIds = this.selectedIdeaIds.filter(openIdeas.isOpen);
+    if (openIds.length > 0) {
+      return { label: this.t("idea.close"), icon: FoldVertical, shortcut: "Ctrl+-", onSelect: () => openIdeas.close(openIds) };
+    }
     const isAlreadyWrapped = this.selectedNotes.length === 1 && this.selectedIdeas.length === 1;
     return {
       label: this.t("idea.wrap"),
@@ -137,25 +153,41 @@ export class CanvasEntries {
   }
 
   private get everythingEntries(): ItemEntry[] {
-    const { openIdeas, notes } = this.screen;
+    const { openIdeas, openWraps, notes } = this.screen;
     const affectedNotes = this.selectedNotes.length > 0 ? this.selectedNotes : this.notesHere;
-    const ideaIds = everyIdeaIn(affectedNotes.map(({ id }) => id), notes);
-    const closedIds = ideaIds.filter((id) => !openIdeas.isOpen(id));
-    const openIds = ideaIds.filter(openIdeas.isOpen);
+    const contents = contentsOf(affectedNotes.map(({ id }) => id), notes);
+    const ideaIds = contents.filter(({ kind }) => kind === "idea").map(({ id }) => id);
+    const wrappedNotes = contents.filter((note) => note.kind === "note" && wrapIdsOf(note).length > 0);
+    const foldStates = [...ideaIds.map(openIdeas.isOpen), ...wrappedNotes.flatMap((note) => this.wrapStatesIn(note))];
+    const setOpenWraps = (openIdsIn: (note: Note) => readonly string[]) =>
+      openWraps.setOpenIds(Object.fromEntries(wrappedNotes.map((note) => [note.id, openIdsIn(note)])));
     return [
-      this.entryOpening(closedIds, this.t("idea.openEverything"), "Ctrl+Shift++"),
-      this.entryClosing(openIds, this.t("idea.closeEverything"), "Ctrl+Shift+-"),
+      {
+        label: this.t("idea.openEverything"),
+        icon: UnfoldVertical,
+        shortcut: "Ctrl+Shift++",
+        disabled: foldStates.every((isOpen) => isOpen),
+        onSelect: () => {
+          openIdeas.open(ideaIds);
+          setOpenWraps(wrapIdsOf);
+        },
+      },
+      {
+        label: this.t("idea.closeEverything"),
+        icon: FoldVertical,
+        shortcut: "Ctrl+Shift+-",
+        disabled: !foldStates.some((isOpen) => isOpen),
+        onSelect: () => {
+          openIdeas.close(ideaIds);
+          setOpenWraps(() => []);
+        },
+      },
     ];
   }
 
-  private entryOpening(ideaIds: readonly string[], label: string, shortcut: Shortcut): ItemEntry {
-    const onSelect = () => this.screen.openIdeas.open(ideaIds);
-    return { label, icon: UnfoldVertical, shortcut, disabled: ideaIds.length === 0, onSelect };
-  }
-
-  private entryClosing(ideaIds: readonly string[], label: string, shortcut: Shortcut): ItemEntry {
-    const onSelect = () => this.screen.openIdeas.close(ideaIds);
-    return { label, icon: FoldVertical, shortcut, disabled: ideaIds.length === 0, onSelect };
+  private wrapStatesIn(note: Note): boolean[] {
+    const openIds = this.screen.openWraps.openIdsIn(note.id);
+    return wrapIdsOf(note).map((wrapId) => openIds.includes(wrapId));
   }
 
   private get unwrapEntries(): ItemEntry[] {

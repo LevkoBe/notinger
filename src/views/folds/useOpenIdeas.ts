@@ -1,5 +1,6 @@
-import { copyWithOnlyKeys, copyWithoutKeys, useLocalStorageState } from "@levkobe/c7one-dev";
+import { copyWithoutKeys } from "@levkobe/c7one-dev";
 import type { Note } from "../../data/data";
+import { useSavedValueByNote } from "./useSavedValueByNote";
 
 type PeekWidthByIdea = Readonly<Record<string, number>>;
 
@@ -14,9 +15,7 @@ export interface OpenIdeas {
 const defaultPeekWidth = 480;
 
 export function useOpenIdeas(notes: readonly Note[]): OpenIdeas {
-  const [peekWidthByIdea, setPeekWidthByIdea] = useLocalStorageState<PeekWidthByIdea>("notinger-open-ideas", (saved) =>
-    copyWithOnlyKeys(saved ?? {}, notes.map(({ id }) => id)),
-  );
+  const [peekWidthByIdea, setPeekWidthByIdea] = useSavedValueByNote<number>("notinger-open-ideas", notes);
   return {
     peekWidthByIdea,
     isOpen: (id) => id in peekWidthByIdea,

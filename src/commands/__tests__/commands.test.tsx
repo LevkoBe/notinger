@@ -141,3 +141,44 @@ describe("copy and paste", () => {
     expect(tables()).toEqual(before);
   });
 });
+
+describe("turning a wrap into an idea", () => {
+  const nestedWraps = ':::wrap{#w summary="Why [it] works"}\nBecause :wrap[of this]{#in summary="reasons"}.\n:::';
+  const text = `Before\n\n${nestedWraps}\n\nAfter :wrap[x]{#other summary="y"}`;
+
+  const ideasOn = (canvasId?: string) => notesOn(canvasId, notebook.current().notes).filter(({ kind }) => kind === "idea");
+
+  it("moves the detail with its nested wraps, leaves a link, and is one step to undo", () => {
+    const outer = wrap(a, b);
+    notebook.perform(({ commands }) => commands.edit(a, text));
+    const before = tables();
+    notebook.perform(({ commands }) => commands.turnWrapIntoIdea(a, "w"));
+
+    const [idea] = ideasOn(outer);
+    expect(idea.text).toBe("Why [it] works");
+    expect(notesOn(idea.id, notebook.current().notes).map((note) => note.text)).toEqual(['Because :wrap[of this]{#in summary="reasons"}.']);
+    expect(notebook.noteById(a).text).toBe(`Before\n\n[Why \\[it\\] works](#/${idea.id})\n\nAfter :wrap[x]{#other summary="y"}`);
+    undo();
+    expect(tables()).toEqual(before);
+  });
+
+  it("places every idea to the right of the note, over nothing", () => {
+    notebook.perform(({ commands }) => commands.edit(a, text));
+    notebook.perform(({ commands }) => commands.turnWrapIntoIdea(a, "w"));
+    notebook.perform(({ commands }) => commands.turnWrapIntoIdea(a, "other"));
+    const [first, second] = ideasOn();
+    const note = notebook.noteById(a);
+    const besideNote = notebook.noteById(b);
+    for (const idea of [first, second]) {
+      expect(idea.x).toBeGreaterThan(note.x + note.width!);
+      expect(idea.y).toBeGreaterThan(besideNote.y + 320);
+    }
+    expect(second.y).toBeGreaterThan(first.y + 40);
+  });
+
+  it("does nothing for a wrap that is gone", () => {
+    const before = tables();
+    notebook.perform(({ commands }) => commands.turnWrapIntoIdea(a, "gone"));
+    expect(tables()).toEqual(before);
+  });
+});

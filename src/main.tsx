@@ -6,12 +6,20 @@ import "./index.css";
 import { App } from "./App";
 import { DataProvider } from "./data/data";
 import { translators } from "./i18n/i18n";
+import { loadMarkdownEditor } from "./views/views";
 
 function askBrowserToKeepNotes() {
   navigator.storage.persist().catch(() => undefined);
 }
 
+function loadEditorAheadOfNeed() {
+  const loadQuietly = () => void loadMarkdownEditor().catch(() => undefined);
+  if ("requestIdleCallback" in window) requestIdleCallback(loadQuietly);
+  else setTimeout(loadQuietly, 1000);
+}
+
 askBrowserToKeepNotes();
+loadEditorAheadOfNeed();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

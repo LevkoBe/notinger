@@ -33,17 +33,17 @@ function renderCanvasItem({ note }: CanvasItem) {
 export function CanvasView({ canvasId }: { canvasId: string | undefined }) {
   const { t } = useI18n();
   const screen = useCanvasScreen();
-  const { notes, links, commands, openIdeas, selection, select, draftNote } = screen;
+  const { notes, links, commands, openIdeas, selection, select, draft } = screen;
   const { peekWidthByIdea } = openIdeas;
 
   const items = useMemo(() => {
-    const shownNotes = notesOn(canvasId, draftNote ? [...notes, draftNote] : notes);
+    const shownNotes = notesOn(canvasId, draft ? [...notes.filter(({ id }) => id !== draft.savedId), draft.note] : notes);
     return shownNotes.map((note): CanvasItem => {
       const { id, x, y, width } = note;
       const peekWidth = note.kind === "idea" ? peekWidthByIdea[id] : undefined;
       return { id, note, x, y, width: peekWidth ?? width, isRaised: peekWidth !== undefined };
     });
-  }, [canvasId, notes, draftNote, peekWidthByIdea]);
+  }, [canvasId, notes, draft, peekWidthByIdea]);
   const visibleLinks = useMemo(() => visibleLinksOn(canvasId, notes, links), [canvasId, notes, links]);
 
   const isActive = selection.canvasId === canvasId;

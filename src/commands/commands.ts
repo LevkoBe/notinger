@@ -1,2 +1,2 @@
-export { newNoteWidth, NotebookCommands } from "./NotebookCommands";
+export { NotebookCommands } from "./NotebookCommands";
 export { useNotebookCommands } from "./useNotebookCommands";

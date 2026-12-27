@@ -11,21 +11,21 @@ export type CanvasScreenHandle = Pick<CanvasScreen, "goTo">;
 
 interface CanvasScreenViewProps {
   canvasId: string | undefined;
-  addressedNoteId: string | undefined;
+  noteToShowId?: string;
   onEnter: CanvasScreen["enter"];
-  screenRef: Ref<CanvasScreenHandle>;
+  screenRef?: Ref<CanvasScreenHandle>;
 }
 
-export function CanvasScreenView({ canvasId, addressedNoteId, onEnter, screenRef }: CanvasScreenViewProps) {
+export function CanvasScreenView({ canvasId, noteToShowId, onEnter, screenRef }: CanvasScreenViewProps) {
   const { t } = useI18n();
   const screen = useCanvasScreenState({ screenCanvasId: canvasId, enter: onEnter });
   const { selection, goTo, links, labelledLinkId, labelLink, commands } = screen;
 
-  useShortcuts([...new CanvasEntries(screen, t, selection).all, ...entriesKeepingBrowserZoom]);
+  useShortcuts(() => [...new CanvasEntries(screen, t, selection).all, ...entriesKeepingBrowserZoom]);
   useImperativeHandle(screenRef, () => ({ goTo }));
   useEffect(() => {
-    if (addressedNoteId) goTo(addressedNoteId);
-  }, [addressedNoteId]);
+    if (noteToShowId) goTo(noteToShowId);
+  }, [noteToShowId]);
 
   const labelledLink = links.find(({ id }) => id === labelledLinkId);
   return (

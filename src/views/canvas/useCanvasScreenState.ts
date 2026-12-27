@@ -1,11 +1,11 @@
 import { useMemo, useRef, useState } from "react";
 import { withUnixLineEnds } from "@levkobe/c7one-dev";
 import type { WhiteboardView } from "@levkobe/c7one-dev/whiteboard";
-import { useRows, type Note } from "../../data/data";
-import { newNoteWidth, useNotebookCommands } from "../../commands/commands";
-import { clippingOf, nearestShownCanvas, noteByIdOf, notesOn, pathBetween, visibleLinksOn, type Clipping } from "../../derived/derived";
-import type { CanvasScreen, CanvasSelection, EditedNote } from "./canvasScreen";
-import { useOpenIdeas } from "./useOpenIdeas";
+import { useRows } from "../../data/data";
+import { useNotebookCommands } from "../../commands/commands";
+import { clippingOf, nearestShownCanvas, newNoteWidth, noteByIdOf, notesOn, pathBetween, visibleLinksOn, type Clipping } from "../../derived/derived";
+import { useFolds } from "../folds/folds";
+import type { CanvasScreen, CanvasSelection, DraftNote, EditedNote } from "./canvasScreen";
 
 interface CanvasScreenOptions {
   screenCanvasId: string | undefined;
@@ -20,9 +20,10 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
   const notes = useRows("notes");
   const links = useRows("links");
   const commands = useNotebookCommands();
-  const openIdeas = useOpenIdeas(notes);
+  const { openIdeas, openWraps } = useFolds();
   const viewByCanvasRef = useRef(new Map<string | undefined, WhiteboardView>());
-  const [draftNote, setDraftNote] = useState<Note>();
+  const [draft, setDraft] = useState<DraftNote>();
+  const savedDraftIdRef = useRef<string>(undefined);
   const [editedNote, editNote] = useState<EditedNote>();
   const [labelledLinkId, labelLink] = useState<string>();
   const [lastSelection, setLastSelection] = useState<CanvasSelection>({ canvasId: screenCanvasId, selectedIds: [] });
@@ -53,23 +54,38 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
     for (const { id, parentId } of [...ideasOnTheWay, note]) viewByCanvasRef.current.get(parentId)?.reveal(id);
   };
 
+  const startNote: CanvasScreen["startNote"] = (parentId, { x, y }) => {
+    select(parentId, []);
+    savedDraftIdRef.current = undefined;
+    setDraft({ note: { id: draftNoteId, kind: "note", text: "", parentId, x, y, width: newNoteWidth } });
+  };
+  const saveDraft: CanvasScreen["saveDraft"] = (text, mergeKey) => {
+    if (!draft) return;
+    if (savedDraftIdRef.current) commands.edit(savedDraftIdRef.current, text, mergeKey);
+    else if (text.trim() !== "") savedDraftIdRef.current = commands.create(draft.note.parentId, draft.note, text, mergeKey);
+    setDraft({ note: { ...draft.note, text }, savedId: savedDraftIdRef.current });
+  };
+  const finishDraft: CanvasScreen["finishDraft"] = (text, mergeKey) => {
+    const savedId = savedDraftIdRef.current;
+    setDraft(undefined);
+    if (!draft || !savedId) return;
+    if (text.trim() === "") commands.delete({ noteIds: [savedId], mergeKey });
+    else select(draft.note.parentId, [savedId]);
+  };
+
   return {
     screenCanvasId,
     notes,
     links,
     commands,
     openIdeas,
+    openWraps,
     selection,
     select,
-    draftNote,
-    startNote: (parentId, { x, y }) => {
-      select(parentId, []);
-      setDraftNote({ id: draftNoteId, kind: "note", text: "", parentId, x, y, width: newNoteWidth });
-    },
-    finishDraft: (text) => {
-      setDraftNote(undefined);
-      if (draftNote && text) select(draftNote.parentId, [commands.create(draftNote.parentId, draftNote, text)]);
-    },
+    draft,
+    startNote,
+    saveDraft,
+    finishDraft,
     editedNote,
     editNote,
     labelledLinkId,

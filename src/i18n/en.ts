@@ -15,6 +15,10 @@ export const en = {
 
   "note.edit": "Edit",
   "note.text": "Note text",
+  "note.openAsDocument": "Open as document",
+  "note.empty": "Empty note",
+
+  "wrap.turnIntoIdea": "Turn into an idea",
 
   "idea.untitled": "Untitled idea",
   "idea.summary": "Summary",
@@ -32,6 +36,7 @@ export const en = {
   "link.label": "Label the link",
   "link.labelField": "Label",
   "link.saveLabel": "Save",
+  "link.deleted": "(deleted)",
 
   "find.open": "Find",
 

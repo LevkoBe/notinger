@@ -1,26 +1,10 @@
-import { C7OneProvider, ToastProvider } from "@levkobe/c7one-dev";
-import { IndexedDbSource } from "@levkobe/c7one-dev/data";
-import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { imitateBrowser, openApp, selectedIds, stopImitatingBrowser, storageSettled } from "../../__tests__/testApp";
 import { openNotebook } from "../../__tests__/testNotebook";
-import { App } from "../../App";
-import { useNotebookCommands, type NotebookCommands } from "../../commands/commands";
-import { DataProvider } from "../../data/data";
-import { translators } from "../../i18n/i18n";
 
-class IdleResizeObserver {
-  observe() {}
-  unobserve() {}
-  disconnect() {}
-}
-
-let commands: NotebookCommands;
+let app: Awaited<ReturnType<typeof openApp>>;
 let ids: { graphs: string; trees: string; avl: string; loose: string };
-
-function CommandsProbe() {
-  commands = useNotebookCommands();
-  return null;
-}
 
 async function saveNestedNotes(databaseName: string) {
   const notebook = await openNotebook(databaseName);
@@ -36,42 +20,24 @@ async function saveNestedNotes(databaseName: string) {
   const trees = wrapAs("Trees", avl);
   const graphs = wrapAs("Graphs", trees);
   const loose = create("Work-life balance", 900);
-  await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+  await storageSettled();
   notebook.close();
   return { graphs, trees, avl, loose };
 }
 
 beforeEach(async () => {
-  vi.stubGlobal("ResizeObserver", IdleResizeObserver);
-  vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
-  localStorage.clear();
-  location.hash = "";
+  await imitateBrowser();
   const databaseName = crypto.randomUUID();
   ids = await saveNestedNotes(databaseName);
-  render(
-    <C7OneProvider defaultLocale="en" translators={translators}>
-      <ToastProvider>
-        <DataProvider source={new IndexedDbSource(databaseName)}>
-          <App />
-          <CommandsProbe />
-        </DataProvider>
-      </ToastProvider>
-    </C7OneProvider>,
-  );
-  await waitFor(() => expect(document.querySelector("[data-c7-whiteboard]")).not.toBeNull());
+  app = await openApp(databaseName);
 });
 
-afterEach(() => {
-  cleanup();
-  vi.unstubAllGlobals();
-});
+afterEach(stopImitatingBrowser);
 
 const field = () => screen.getByRole("textbox", { name: "Find" });
 const bar = () => within(screen.getByRole("search"));
 const status = () => bar().getByRole("status").textContent;
 const whiteboardCount = () => document.querySelectorAll("[data-c7-whiteboard]").length;
-const selectedIds = () =>
-  [...document.querySelectorAll("[data-c7-selected]")].map((item) => item.getAttribute("data-c7-whiteboard-item"));
 
 function find(text: string) {
   fireEvent.keyDown(document.body, { key: "f", code: "KeyF", ctrlKey: true });
@@ -109,9 +75,9 @@ describe("Find", () => {
 
   it("follows edits made while it is open", async () => {
     find("balance");
-    act(() => commands.edit(ids.loose, "Rest"));
+    app.perform(({ commands }) => commands.edit(ids.loose, "Rest"));
     await waitFor(() => expect(status()).toBe("1 match"));
-    act(() => commands.edit(ids.trees, "Balanced trees"));
+    app.perform(({ commands }) => commands.edit(ids.trees, "Balanced trees"));
     await waitFor(() => expect(status()).toBe("2 matches"));
     expect(bar().getByText("AVL keeps its balance").closest("button")!.textContent).toContain("Graphs › Balanced trees");
   });

@@ -11,7 +11,7 @@ function noteOf(id: string, kind: Note["kind"], parentId?: string): Note {
 }
 
 const notes = [
-  noteOf("a", "note"),
+  { ...noteOf("a", "note"), text: 'one :wrap[two :wrap[three]{#in summary="i"}]{#out summary="o"}' },
   noteOf("b", "note"),
   noteOf("outer", "idea"),
   noteOf("inner", "idea", "outer"),
@@ -20,19 +20,21 @@ const notes = [
 const wrap = vi.fn(() => "new idea");
 const open = vi.fn();
 const close = vi.fn();
+const setOpenIds = vi.fn();
 const enter = vi.fn();
 const select = vi.fn();
 const editNote = vi.fn();
 const view = { zoomIn: vi.fn(), zoomOut: vi.fn(), fit: vi.fn(), reveal: vi.fn(), centre: () => ({ x: 0, y: 0 }) };
 beforeEach(() => vi.clearAllMocks());
 
-function press(shortcut: Shortcut, { selectedIds = [] as string[], openIds = [] as string[], canvasId = undefined as string | undefined }) {
+function press(shortcut: Shortcut, { selectedIds = [] as string[], openIds = [] as string[], openWrapIds = [] as string[], canvasId = undefined as string | undefined }) {
   const screen: Partial<CanvasScreen> = {
     screenCanvasId: undefined,
     notes,
     links: [],
     commands: { wrap } as Partial<NotebookCommands> as NotebookCommands,
     openIdeas: { peekWidthByIdea: {}, isOpen: (id) => openIds.includes(id), open, close, resizePeek: vi.fn() },
+    openWraps: { openIdsIn: () => openWrapIds, setOpenIds },
     select,
     editNote,
     enter,
@@ -79,6 +81,29 @@ describe("Ctrl + +", () => {
     press("Ctrl+Shift++", {});
     expect(open).toHaveBeenLastCalledWith(["outer", "inner", "other"]);
   });
+});
+
+describe("the wraps of the selected cards", () => {
+  it("open and close together with the ideas", () => {
+    press("Ctrl+Shift++", { selectedIds: ["a", "b"] });
+    expect(setOpenIds).toHaveBeenLastCalledWith({ a: ["out", "in"] });
+    press("Ctrl+Shift+-", { selectedIds: ["a", "b"], openWrapIds: ["in"] });
+    expect(setOpenIds).toHaveBeenLastCalledWith({ a: [] });
+  });
+
+  it("change nothing when they are as asked already", () => {
+    press("Ctrl+Shift++", { selectedIds: ["a"], openWrapIds: ["in", "out"] });
+    press("Ctrl+Shift+-", { selectedIds: ["a"] });
+    press("Ctrl+Shift++", { selectedIds: ["b"] });
+    expect(setOpenIds).not.toHaveBeenCalled();
+  });
+});
+
+it("Enter opens a note or an idea", () => {
+  press("Enter", { selectedIds: ["a"] });
+  expect(enter).toHaveBeenLastCalledWith("a");
+  press("Enter", { selectedIds: ["outer"] });
+  expect(enter).toHaveBeenLastCalledWith("outer");
 });
 
 describe("Esc", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Link, Note } from "../../data/data";
-import { breadcrumbOf, everyIdeaIn, markdownOf, matchesIn, nearestShownCanvas, nextIdeasToOpen, visibleLinksOn } from "../derived";
+import { breadcrumbOf, contentsOf, markdownOf, matchesIn, nearestShownCanvas, nextIdeasToOpen, visibleLinksOn } from "../derived";
 
 function noteOf(id: string, parentId?: string, place: { x?: number; y?: number } = {}): Note {
   const kind = id === id.toUpperCase() ? "idea" : "note";
@@ -121,8 +121,8 @@ describe("open ideas", () => {
     expect(nextIdeasToOpen(trees, notes, openIds("TREES", "AVL"))).toEqual([]);
   });
 
-  it("finds every idea at any depth", () => {
-    expect(everyIdeaIn(["TREES", "graph"], notes)).toEqual(["TREES", "AVL"]);
+  it("finds everything inside, at any depth", () => {
+    expect(contentsOf(["TREES", "graph"], notes).map(({ id }) => id)).toEqual(["TREES", "AVL", "balance", "rotation", "leaf", "graph"]);
   });
 
   it("falls back to the nearest canvas on screen", () => {

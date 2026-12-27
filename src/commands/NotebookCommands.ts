@@ -1,7 +1,8 @@
+import { extractWrap, hashHrefOf } from "@levkobe/c7one-dev";
 import type { Point, WhiteboardMove } from "@levkobe/c7one-dev/whiteboard";
 import { rowsInTreeOrder, type History, type TableWriter } from "@levkobe/c7one-dev/data";
 import type { Link, NewLink, NewNote, Note } from "../data/data";
-import { contentIdsOf, notesOn, type Clipping } from "../derived/derived";
+import { contentIdsOf, freePlaceRightOf, newNoteWidth, notesOn, type Clipping } from "../derived/derived";
 
 export interface NotebookAccess {
   readTables: () => { notes: readonly Note[]; links: readonly Link[] };
@@ -13,9 +14,9 @@ export interface NotebookAccess {
 interface Deletion {
   noteIds: readonly string[];
   linkIds?: readonly string[];
+  mergeKey?: string;
 }
 
-export const newNoteWidth = 260;
 const defaultIdeaWidth = 160;
 
 function topLeftOf(notes: readonly Note[]): Point {
@@ -32,8 +33,10 @@ function centreOf(notes: readonly Note[]): Point {
 export class NotebookCommands {
   constructor(private readonly access: NotebookAccess) {}
 
-  create(canvasId: string | undefined, { x, y }: Point, text: string): string {
-    return this.access.noteTable.insert({ kind: "note", text, parentId: canvasId, x, y, width: newNoteWidth }).id;
+  create(canvasId: string | undefined, { x, y }: Point, text: string, mergeKey?: string): string {
+    const insertNote = () =>
+      this.access.noteTable.insert({ kind: "note", text, parentId: canvasId, x, y, width: newNoteWidth }).id;
+    return this.access.inOneStep(insertNote, { mergeKey });
   }
 
   edit(id: string, text: string, mergeKey?: string): void {
@@ -60,14 +63,17 @@ export class NotebookCommands {
     this.access.linkTable.update(id, { label: label || undefined });
   }
 
-  delete({ noteIds, linkIds = [] }: Deletion): void {
+  delete({ noteIds, linkIds = [], mergeKey }: Deletion): void {
     const removedNoteIds = contentIdsOf(noteIds, this.notes);
     const isRemoved = ({ id, fromId, toId }: Link) =>
       linkIds.includes(id) || removedNoteIds.has(fromId) || removedNoteIds.has(toId);
-    this.access.inOneStep(() => {
-      for (const { id } of this.links.filter(isRemoved)) this.access.linkTable.remove(id);
-      for (const id of removedNoteIds) this.access.noteTable.remove(id);
-    });
+    this.access.inOneStep(
+      () => {
+        for (const { id } of this.links.filter(isRemoved)) this.access.linkTable.remove(id);
+        for (const id of removedNoteIds) this.access.noteTable.remove(id);
+      },
+      { mergeKey },
+    );
   }
 
   wrap(noteIds: readonly string[], mergeKey?: string): string {
@@ -95,6 +101,19 @@ export class NotebookCommands {
         return contents.map(({ id }) => id);
       }),
     );
+  }
+
+  turnWrapIntoIdea(noteId: string, wrapId: string): void {
+    const note = this.notes.find(({ id }) => id === noteId);
+    const wrap = note && extractWrap(note.text, wrapId);
+    if (!wrap) return;
+    const { parentId } = note;
+    const place = freePlaceRightOf(note, notesOn(parentId, this.notes));
+    this.access.inOneStep(() => {
+      const idea = this.access.noteTable.insert({ kind: "idea", text: wrap.summary, parentId, ...place });
+      this.create(idea.id, { x: 0, y: 0 }, wrap.detail);
+      this.access.noteTable.update(noteId, { text: wrap.textWithLinkTo(hashHrefOf(idea.id)) });
+    });
   }
 
   paste(canvasId: string | undefined, { notes, links }: Clipping, at: Point): string[] {

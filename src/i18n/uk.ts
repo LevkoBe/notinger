@@ -18,6 +18,10 @@ export const uk: Translation<typeof en, "uk"> = {
 
   "note.edit": "Редагувати",
   "note.text": "Текст нотатки",
+  "note.openAsDocument": "Відкрити як документ",
+  "note.empty": "Порожня нотатка",
+
+  "wrap.turnIntoIdea": "Перетворити на ідею",
 
   "idea.untitled": "Ідея без назви",
   "idea.summary": "Підсумок",
@@ -37,6 +41,7 @@ export const uk: Translation<typeof en, "uk"> = {
   "link.label": "Підписати зв’язок",
   "link.labelField": "Підпис",
   "link.saveLabel": "Зберегти",
+  "link.deleted": "(видалено)",
 
   "find.open": "Знайти",
 

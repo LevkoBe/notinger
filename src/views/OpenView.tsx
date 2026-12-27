@@ -1,9 +1,14 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Box, EmptyMessage, useHashRoute, useIsMobile } from "@levkobe/c7one-dev";
 import { useDataStatus, useIsLoaded, useRow } from "../data/data";
 import { useI18n } from "../i18n/i18n";
 import { CanvasScreenView, type CanvasScreenHandle } from "./canvas/canvas";
-import { FindPanel } from "./find/find";
+import { DocumentView } from "./document/document";
+import { FindPanel, type FindOpening } from "./find/find";
+import { FoldsProvider } from "./folds/folds";
+import { PeekIdeaContext } from "./ideaLinks/ideaLinks";
+import { IdeaPeekModal } from "./IdeaPeekModal";
+import { usePreviousValue } from "./usePreviousValue";
 
 function OpenFailure() {
   const { t } = useI18n();
@@ -27,27 +32,20 @@ function UnknownAddress() {
   );
 }
 
-interface OpenViewProps {
-  isFindOpen: boolean;
-  onFindOpenChange: (isOpen: boolean) => void;
+type Enter = (id: string | undefined) => void;
+
+interface OpenCanvasProps extends FindOpening {
+  canvasId: string | undefined;
+  noteToShowId: string | undefined;
+  onEnter: Enter;
 }
 
-function OpenCanvas({ isFindOpen, onFindOpenChange }: OpenViewProps) {
+function OpenCanvas({ canvasId, noteToShowId, onEnter, isFindOpen, onFindOpenChange }: OpenCanvasProps) {
   const screenRef = useRef<CanvasScreenHandle>(null);
-  const [id, navigate] = useHashRoute();
   const isMobile = useIsMobile();
-  const addressed = useRow("notes", id);
-  if (id && !addressed) return <UnknownAddress />;
-  const canvasId = addressed?.kind === "note" ? addressed.parentId : addressed?.id;
   return (
     <Box flow={isMobile ? "column" : "row"} width="fill" height="fill">
-      <CanvasScreenView
-        key={canvasId}
-        screenRef={screenRef}
-        canvasId={canvasId}
-        addressedNoteId={addressed?.kind === "note" ? addressed.id : undefined}
-        onEnter={(enteredId) => navigate(enteredId ?? "")}
-      />
+      <CanvasScreenView key={canvasId} screenRef={screenRef} canvasId={canvasId} noteToShowId={noteToShowId} onEnter={onEnter} />
       <FindPanel
         open={isFindOpen}
         isAboveCanvas={isMobile}
@@ -59,6 +57,43 @@ function OpenCanvas({ isFindOpen, onFindOpenChange }: OpenViewProps) {
   );
 }
 
-export function OpenView(props: OpenViewProps) {
-  return useIsLoaded() ? <OpenCanvas {...props} /> : <OpenFailure />;
+function OpenPlace({ id, onEnter, ...findOpening }: FindOpening & { id: string; onEnter: Enter }) {
+  const place = useRow("notes", id);
+  const previousPlace = useRow("notes", usePreviousValue(id));
+  if (id && !place) return <UnknownAddress />;
+  if (place?.kind === "note") {
+    return <DocumentView key={id} {...findOpening} note={place} onLeave={() => onEnter(place.parentId)} />;
+  }
+  const isBackFromDocument = previousPlace?.kind === "note" && previousPlace.parentId === place?.id;
+  return (
+    <OpenCanvas
+      {...findOpening}
+      canvasId={place?.id}
+      noteToShowId={isBackFromDocument ? previousPlace.id : undefined}
+      onEnter={onEnter}
+    />
+  );
+}
+
+function OpenNotebook(findOpening: FindOpening) {
+  const [id, navigate] = useHashRoute();
+  const enter: Enter = (enteredId) => navigate(enteredId ?? "");
+  const [peekedIdeaId, setPeekedIdeaId] = useState<string>();
+  const stopPeeking = () => setPeekedIdeaId(undefined);
+  const enterFromPeek: Enter = (enteredId) => {
+    stopPeeking();
+    enter(enteredId);
+  };
+  return (
+    <FoldsProvider>
+      <PeekIdeaContext value={setPeekedIdeaId}>
+        <OpenPlace {...findOpening} id={id} onEnter={enter} />
+        <IdeaPeekModal ideaId={peekedIdeaId} onClose={stopPeeking} onEnter={enterFromPeek} />
+      </PeekIdeaContext>
+    </FoldsProvider>
+  );
+}
+
+export function OpenView(findOpening: FindOpening) {
+  return useIsLoaded() ? <OpenNotebook {...findOpening} /> : <OpenFailure />;
 }
