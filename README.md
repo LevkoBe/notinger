@@ -1,6 +1,6 @@
 # Notinger
 
-A local note app for complex material: notes on an endless canvas, linked and wrapped into ideas. The plan is in [docs/plan/](docs/plan/).
+A local note app for complex material: notes on an endless canvas, linked and wrapped into ideas. The plan is in [docs/plan/](docs/plan/). What can go wrong, and when it gets slow, is in [docs/limits.md](docs/limits.md).
 
 ## Run it
 
