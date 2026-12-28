@@ -34,6 +34,10 @@ So the port is fixed in `vite.config.ts`, for `dev` and `preview` alike. If some
 
 If the port ever has to change: **export a backup** in the settings first, change the port, then import the file at the new address.
 
+## Ready-made notes
+
+`seeds/` holds files to import. `c7one.json` is a conspectus of the C7ONE course: one idea per level, with schemes and questions. After the import the notes are yours to edit, and the file stays as it was.
+
 ## Backup
 
-Settings → Backup. **Export notes** saves every note and link into one file, `notinger-<date>.json`. **Import a backup file** replaces everything with a file's contents, and can be undone until the page is closed. The Export and Import buttons at the top of the settings are for the look only, not for notes. The notes exist only in this browser, so export now and then.
+Settings → Backup. **Export notes** saves every note and link into one file, `notinger-<date>.json`. **Import a file** adds a file's notes to the canvas you have open, inside a new idea named after the file. Your own notes don't change, and one undo takes the import back. To restore a lost notebook, import its file on the empty first canvas, then right-click the new idea and choose *Unwrap*. The Export and Import buttons at the top of the settings are for the look only, not for notes. The notes exist only in this browser, so export now and then.

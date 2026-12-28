@@ -29,6 +29,11 @@ function overlaps(area: Area, otherArea: Area): boolean {
   );
 }
 
+export function freePlaceOn(notesOnCanvas: readonly Note[]): Point {
+  const [rightmostNote] = [...notesOnCanvas].sort((note, otherNote) => otherNote.x - note.x);
+  return rightmostNote ? freePlaceRightOf(rightmostNote, notesOnCanvas) : { x: 0, y: 0 };
+}
+
 export function freePlaceRightOf(note: Note, notesOnSameCanvas: readonly Note[]): Point {
   const takenAreas = notesOnSameCanvas.map(areaOf);
   const { x, y, width } = areaOf(note);

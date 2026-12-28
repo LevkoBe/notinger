@@ -122,7 +122,7 @@ abstract class Agent {
 
 ## 7. Backup
 
-Settings has Export and Import, from v1. Notes that exist only in one browser need a way out from the first day. The file holds every table with its version, so an old backup still loads after the schema changes. Import replaces everything, as one undo step.
+Settings has Export and Import, from v1. Notes that exist only in one browser need a way out from the first day. The file holds every table with its version, so an old backup still loads after the schema changes. Import adds the file as a new idea on the open canvas, as one undo step. It gives every note a new id, so the same file can be imported twice. Restoring a lost notebook is an import followed by Unwrap.
 
 ## 8. How we know v1 and v2 work
 

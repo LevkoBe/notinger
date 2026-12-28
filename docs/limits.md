@@ -11,7 +11,7 @@ What can go wrong, at what size, and what to do about it. Measured on 2026-12-27
 | 1 | **The notes have one copy, in one browser.** Clearing site data, a lost browser profile, a broken disk or a new computer deletes them. Nothing reminds you to export. | Export every week you write, to a folder that is synced or on another disk. | Automatic backup to a folder you choose once. Simpler first step: show "last export: 12 days ago". |
 | 2 | **"Open every level" can lock you out.** It opens every idea at once, and the app remembers that. From about 5,000 notes the app then fails to start. The notes are safe. | Below 1,000 notes, ignore this. Above, select a few ideas before pressing Ctrl + Shift + `+`. [How to get back in](#locked-out). | Limit how many ideas open at once. |
 | 3 | **Two tabs overwrite each other.** If the same note is being edited in two tabs, the last save wins and the other text disappears without a warning. | Edit a note in one tab only. Different notes in different tabs are fine. | Warn when a note changes elsewhere while you edit it. |
-| 4 | **Deleting is final once the page is closed.** Undo lives in memory, and there is no trash. A deleted idea takes everything inside with it. | Undo before closing. Later, only a backup helps, and importing it replaces *all* notes. | A trash, or importing a backup next to the current notes. |
+| 4 | **Deleting is final once the page is closed.** Undo lives in memory, and there is no trash. A deleted idea takes everything inside with it. | Undo before closing. Later, only a backup helps: import it and move the lost notes out of the new idea. | A trash. |
 | 5 | **The browser may be allowed to clear the notes** when the disk is nearly full. The app asks it not to, but ignores the answer. | Check once: in the app press F12, open Console, run `await navigator.storage.persisted()`. `true` is good. `false` makes risk 1 more important. | Show the answer next to the backup settings. |
 
 Of the fixes, 1 is worth doing before v3. The rest can wait for their size or for the first time they annoy you.
@@ -63,9 +63,9 @@ Beyond 10,000 notes nothing was measured. All notes are kept in memory (about 13
 - **Running out of space.** 10,000 notes take about 6 MB. The browser offered 11 GB in the test.
 - **Closing the tab while typing.** The text is saved on the way out. Tested in the real app.
 - **A save that fails.** The app shows a message and takes the change back, so what you see is what is stored.
-- **The backup itself.** 10,000 notes were exported (12.5 MB, 1 s) and imported into an empty browser, and came back identical.
+- **The backup itself.** 10,000 notes were exported (12.5 MB, 1 s) and an import adds them back in 0.3 s. Texts, places and lines stay the same, and every note gets a new id.
 - **Another program on port 7412.** The app refuses to start instead of opening empty.
-- **Undo after an import.** It restores the previous notes until the page is closed.
+- **An import.** It adds an idea and changes none of your notes. One undo takes it back until the page is closed.
 
 ## Small known gaps
 

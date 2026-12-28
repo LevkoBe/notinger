@@ -2,7 +2,15 @@ import { extractWrap, hashHrefOf } from "@levkobe/c7one-dev";
 import type { Point, WhiteboardMove } from "@levkobe/c7one-dev/whiteboard";
 import { rowsInTreeOrder, type History, type TableWriter } from "@levkobe/c7one-dev/data";
 import type { Link, NewLink, NewNote, Note } from "../data/data";
-import { contentIdsOf, freePlaceRightOf, newNoteWidth, notesOn, type Clipping } from "../derived/derived";
+import {
+  contentIdsOf,
+  freePlaceOn,
+  freePlaceRightOf,
+  newNoteWidth,
+  notesOn,
+  withNewIds,
+  type Clipping,
+} from "../derived/derived";
 
 export interface NotebookAccess {
   readTables: () => { notes: readonly Note[]; links: readonly Link[] };
@@ -116,24 +124,30 @@ export class NotebookCommands {
     });
   }
 
-  paste(canvasId: string | undefined, { notes, links }: Clipping, at: Point): string[] {
-    const notesByDepth = rowsInTreeOrder(notes, "parentId");
-    const corner = topLeftOf(notesByDepth.filter(({ depth }) => depth === 0).map(({ row }) => row));
-    const newIdById = new Map<string, string>();
+  paste(canvasId: string | undefined, clipping: Clipping, at: Point): string[] {
+    const { notes, links } = withNewIds(clipping);
+    const topNotes = rowsInTreeOrder(notes, "parentId").flatMap(({ row, depth }) => (depth === 0 ? [row] : []));
+    const topIds = new Set(topNotes.map(({ id }) => id));
+    const corner = topLeftOf(topNotes);
+    const placeOnCanvas = (note: Note): Note => ({
+      ...note,
+      parentId: canvasId,
+      x: note.x - corner.x + at.x,
+      y: note.y - corner.y + at.y,
+    });
+    this.access.inOneStep(() => {
+      this.access.noteTable.insertRows(notes.map((note) => (topIds.has(note.id) ? placeOnCanvas(note) : note)));
+      this.access.linkTable.insertRows(links);
+    });
+    return [...topIds];
+  }
+
+  importInto(canvasId: string | undefined, summary: string, clipping: Clipping): string {
+    const place = freePlaceOn(notesOn(canvasId, this.notes));
     return this.access.inOneStep(() => {
-      const pastedIds = notesByDepth.flatMap(({ row: { id, ...note }, depth }) => {
-        const isInsideIdea = depth > 0;
-        const place = isInsideIdea
-          ? { parentId: newIdById.get(note.parentId!) }
-          : { parentId: canvasId, x: note.x - corner.x + at.x, y: note.y - corner.y + at.y };
-        const { id: newId } = this.access.noteTable.insert({ ...note, ...place });
-        newIdById.set(id, newId);
-        return isInsideIdea ? [] : [newId];
-      });
-      for (const { fromId, toId, label } of links) {
-        this.access.linkTable.insert({ fromId: newIdById.get(fromId)!, toId: newIdById.get(toId)!, label });
-      }
-      return pastedIds;
+      const idea = this.access.noteTable.insert({ kind: "idea", text: summary, parentId: canvasId, ...place });
+      this.paste(idea.id, clipping, { x: 0, y: 0 });
+      return idea.id;
     });
   }
 

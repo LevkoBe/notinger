@@ -3,7 +3,7 @@ import { withUnixLineEnds } from "@levkobe/c7one-dev";
 import type { WhiteboardView } from "@levkobe/c7one-dev/whiteboard";
 import { useRows } from "../../data/data";
 import { useNotebookCommands } from "../../commands/commands";
-import { clippingOf, nearestShownCanvas, newNoteWidth, noteByIdOf, notesOn, pathBetween, visibleLinksOn, type Clipping } from "../../derived/derived";
+import { clippingOf, nearestShownCanvas, newNoteWidth, noteByIdOf, notesOn, pathBetween, visibleLinksOn, type CopiedClipping } from "../../derived/derived";
 import { useFolds } from "../folds/folds";
 import type { CanvasScreen, CanvasSelection, DraftNote, EditedNote } from "./canvasScreen";
 
@@ -14,7 +14,7 @@ interface CanvasScreenOptions {
 
 const draftNoteId = "draft";
 
-let lastClippingInThisTab: Clipping | undefined;
+let lastClippingInThisTab: CopiedClipping | undefined;
 
 export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOptions): CanvasScreen {
   const notes = useRows("notes");

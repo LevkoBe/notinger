@@ -1,0 +1,2042 @@
+{
+  "notes": {
+    "version": 1,
+    "data": [
+      {
+        "id": "c7one-start",
+        "kind": "note",
+        "text": "# C7ONE, folded\n\nThe crash course in `c7one-dev/docs/course` as a conspectus. Each level is an idea: click to peek, Enter to go in.\n\nInside: **the idea**, concept notes, a **scheme**, **files**, and questions. Say the answer first, then click the question.\n\nRead in number order. The rows below are the tiers. Lines have no direction, so read their labels.",
+        "x": 0,
+        "y": 0,
+        "width": 480
+      },
+      {
+        "id": "c7one-seven",
+        "kind": "note",
+        "text": "## The 7 C's\n\n- **Configuration**: design is data: tokens, presets ([1](#/c7one-l1))\n- **Centralization**: one provider owns the look ([2](#/c7one-l2))\n- **Control**: every value readable and writable at runtime ([2](#/c7one-l2))\n- **Consistency**: shared tokens, coherent apps ([3](#/c7one-l3))\n- **Composition**: UI from layered parts ([4](#/c7one-l4), [10](#/c7one-l10))\n- **Customization**: users can adjust it too ([6](#/c7one-l6))\n- **Canvas**: a layout system of panels ([7](#/c7one-l7), [8](#/c7one-l8), [9](#/c7one-l9))",
+        "x": 530,
+        "y": 0,
+        "width": 560
+      },
+      {
+        "id": "c7one-doors",
+        "kind": "idea",
+        "text": "Map: one door per room",
+        "x": 1330,
+        "y": 40
+      },
+      {
+        "id": "c7one-extend",
+        "kind": "idea",
+        "text": "Map: where to extend",
+        "x": 1330,
+        "y": 140
+      },
+      {
+        "id": "c7one-t3",
+        "kind": "note",
+        "text": "**Tier 3: compositions**\n\nWire many parts into one drop-in. They may import from any lower tier.",
+        "x": 0,
+        "y": 460,
+        "width": 300
+      },
+      {
+        "id": "c7one-l6",
+        "kind": "idea",
+        "text": "L6 Settings",
+        "x": 1930,
+        "y": 490
+      },
+      {
+        "id": "c7one-l9",
+        "kind": "idea",
+        "text": "L9 Canvas III: AppShell",
+        "x": 2460,
+        "y": 490
+      },
+      {
+        "id": "c7one-t2",
+        "kind": "note",
+        "text": "**Tier 2: capabilities**\n\nWhole features. A capability never imports another one.",
+        "x": 0,
+        "y": 630,
+        "width": 300
+      },
+      {
+        "id": "c7one-l7",
+        "kind": "idea",
+        "text": "L7 Canvas I: static panels",
+        "x": 2060,
+        "y": 660
+      },
+      {
+        "id": "c7one-l8",
+        "kind": "idea",
+        "text": "L8 Canvas II: the panel tree",
+        "x": 2330,
+        "y": 660
+      },
+      {
+        "id": "c7one-l10",
+        "kind": "idea",
+        "text": "L10 Capabilities",
+        "x": 2740,
+        "y": 660
+      },
+      {
+        "id": "c7one-t1",
+        "kind": "note",
+        "text": "**Tier 1: components**\n\nSix layers. Each imports only from itself and lower layers.",
+        "x": 0,
+        "y": 800,
+        "width": 300
+      },
+      {
+        "id": "c7one-l4",
+        "kind": "idea",
+        "text": "L4 Components",
+        "x": 1440,
+        "y": 830
+      },
+      {
+        "id": "c7one-t0",
+        "kind": "note",
+        "text": "**Tier 0: foundations**\n\nTokens, provider, collections, i18n, utils. Everything stands on them.",
+        "x": 0,
+        "y": 970,
+        "width": 300
+      },
+      {
+        "id": "c7one-l0",
+        "kind": "idea",
+        "text": "L0 Setup: the workbench",
+        "x": 360,
+        "y": 1000
+      },
+      {
+        "id": "c7one-l1",
+        "kind": "idea",
+        "text": "L1 Tokens and injection",
+        "x": 640,
+        "y": 1000
+      },
+      {
+        "id": "c7one-l2",
+        "kind": "idea",
+        "text": "L2 The provider",
+        "x": 920,
+        "y": 1000
+      },
+      {
+        "id": "c7one-l3",
+        "kind": "idea",
+        "text": "L3 Presets, themes, shapes",
+        "x": 1160,
+        "y": 1000
+      },
+      {
+        "id": "c7one-l5",
+        "kind": "idea",
+        "text": "L5 Services: text and saving",
+        "x": 1650,
+        "y": 1000
+      },
+      {
+        "id": "c7one-l1-scheme",
+        "kind": "idea",
+        "text": "Scheme: the path of a token value",
+        "x": 0,
+        "y": 337,
+        "parentId": "c7one-l1"
+      },
+      {
+        "id": "c7one-l2-scheme",
+        "kind": "idea",
+        "text": "Scheme: the provider as a hub",
+        "x": 0,
+        "y": 319,
+        "parentId": "c7one-l2"
+      },
+      {
+        "id": "c7one-l3-scheme",
+        "kind": "idea",
+        "text": "Scheme: the class tree",
+        "x": 0,
+        "y": 346,
+        "parentId": "c7one-l3"
+      },
+      {
+        "id": "c7one-l4-scheme",
+        "kind": "idea",
+        "text": "Scheme: the layers",
+        "x": 0,
+        "y": 319,
+        "parentId": "c7one-l4"
+      },
+      {
+        "id": "c7one-l6-scheme",
+        "kind": "idea",
+        "text": "Scheme: what a dragged slider does",
+        "x": 0,
+        "y": 319,
+        "parentId": "c7one-l6"
+      },
+      {
+        "id": "c7one-l8-scheme",
+        "kind": "idea",
+        "text": "Scheme: pure functions, one thin provider",
+        "x": 0,
+        "y": 346,
+        "parentId": "c7one-l8"
+      },
+      {
+        "id": "c7one-l9-scheme",
+        "kind": "idea",
+        "text": "Scheme: from the slot to the canvas",
+        "x": 0,
+        "y": 319,
+        "parentId": "c7one-l9"
+      },
+      {
+        "id": "c7one-l10-scheme",
+        "kind": "idea",
+        "text": "Scheme: what may import what",
+        "x": 0,
+        "y": 292,
+        "parentId": "c7one-l10"
+      },
+      {
+        "id": "c7one-l0-idea",
+        "kind": "note",
+        "text": "# Level 0\n\nC7ONE is a **library**: it can't run by itself. A second project, the **consumer**, installs it, imports its styles and renders its components.\n\nSetting that up once gives every later experiment a place to live.",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l0",
+        "width": 340
+      },
+      {
+        "id": "c7one-l0-files",
+        "kind": "note",
+        "text": "## Files\n\n- `c7one-lab`: the test bench: one page per feature, opened with `?test=<id>`\n- `c7one-sandbox`: a small demo consumer\n- `my-workbench`: your own bench for the course",
+        "x": 0,
+        "y": 319,
+        "parentId": "c7one-l0",
+        "width": 340
+      },
+      {
+        "id": "c7one-l0-three-steps",
+        "kind": "note",
+        "text": "## A consumer does three things\n\n1. **Installs** the library.\n2. **Imports its stylesheet**, which brings the look.\n3. **Wraps itself in the provider**, which makes the look changeable at runtime.\n\n:::wrap{#nothing-else summary=\"Is anything else required?\"}\nOnly Tailwind, because the components are styled with its utility classes. The consumer's build generates them.\n:::",
+        "x": 490,
+        "y": 0,
+        "parentId": "c7one-l0",
+        "width": 400
+      },
+      {
+        "id": "c7one-l0-provider",
+        "kind": "note",
+        "text": "## The provider in one tag\n\n```tsx\n<C7OneProvider storageKey=\"workbench\">\n  <App />\n</C7OneProvider>\n```\n\nIt writes the token values onto `<html>` as inline styles.\n\n:::wrap{#storage-key summary=\"storageKey keeps the user's changes\"}\nThey are saved in `localStorage` under this key. Without it nothing survives a reload.\n:::",
+        "x": 490,
+        "y": 375,
+        "parentId": "c7one-l0",
+        "width": 360
+      },
+      {
+        "id": "c7one-l0-css",
+        "kind": "note",
+        "text": "## Two lines of CSS\n\n```css\n@import \"@levkobe/c7one-dev/styles\";\n@import \"tailwindcss\";\n```\n\n:::wrap{#line-1 summary=\"Line 1 is the look\"}\nIt holds the default value of every token and registers the token-backed classes, such as `bg-bg-base`.\n:::\n\n:::wrap{#line-2 summary=\"Line 2 is the engine\"}\nIt generates the utility classes the components use. Without it there are values, but nothing applies them.\n:::",
+        "x": 1040,
+        "y": 0,
+        "parentId": "c7one-l0",
+        "width": 360
+      },
+      {
+        "id": "c7one-l0-link",
+        "kind": "note",
+        "text": "## Why file:../c7one-dev\n\n`npm install ../c7one-dev` makes a **link** to the library folder, not a copy. Rebuild the library, and the consumer has the change.\n\n:::wrap{#registry summary=\"A registry install would be a snapshot\"}\nIt would fetch a published version, frozen at the moment of publishing.\n:::",
+        "x": 1040,
+        "y": 375,
+        "parentId": "c7one-l0",
+        "width": 330
+      },
+      {
+        "id": "c7one-l0-plugin",
+        "kind": "note",
+        "text": "## The step people forget\n\n`tailwindcss()` has to be in the `plugins` of `vite.config.ts`.\n\n:::wrap{#why-unstyled summary=\"Without it, everything is unstyled\"}\nInstalling Tailwind only makes it available. The plugin runs it: it scans the code and writes the CSS for the classes it finds. Without it every class is named and none exists.\n:::",
+        "x": 1550,
+        "y": 0,
+        "parentId": "c7one-l0",
+        "width": 330
+      },
+      {
+        "id": "c7one-l0-check-1",
+        "kind": "note",
+        "text": "## Check yourself\n\n:::wrap{#q1 summary=\"Which two CSS imports does a consuming app need, and what does each bring?\"}\n`@levkobe/c7one-dev/styles` brings the default token values and registers the token-backed classes. `tailwindcss` brings the engine that generates the classes. Either one alone is half a setup.\n:::\n\n:::wrap{#q2 summary=\"What does C7OneProvider put into the DOM when it mounts?\"}\nAn inline `style` on `<html>` with every token as a CSS variable. Components read them through `var()`. That style *is* the running configuration.\n:::",
+        "x": 2030,
+        "y": 0,
+        "parentId": "c7one-l0",
+        "width": 430
+      },
+      {
+        "id": "c7one-l0-check-2",
+        "kind": "note",
+        "text": "## More questions\n\n:::wrap{#q3 summary=\"Why do the consumers in this workspace depend on file:../c7one-dev instead of a published version?\"}\nThe link always shows the working copy: edit, rebuild, see it. A published version is a frozen snapshot.\n:::\n\n:::wrap{#q4 summary=\"Tailwind is installed but the app is completely unstyled. What is the likely cause?\"}\n`tailwindcss()` is missing from the Vite plugins. The classes are named in the code, but no CSS is generated for any of them, so everything is plain, not just one part.\n:::",
+        "x": 2030,
+        "y": 375,
+        "parentId": "c7one-l0",
+        "width": 430
+      },
+      {
+        "id": "c7one-l1-idea",
+        "kind": "note",
+        "text": "# Level 1\n\n**All design is data.** A design decision gets a name, and its value lives in one place. Components use the name, never the value.\n\n> Every visual property is a CSS variable on `<html>`, and components read it through `var()`.\n\nEverything else in the library stands on this sentence.",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l1",
+        "width": 480
+      },
+      {
+        "id": "c7one-l1-files",
+        "kind": "note",
+        "text": "## Files\n\n- `context/C7OneProvider/inject.ts`: writes variables, and the light or dark `color-scheme`, to `<html>`\n- `styles/index.css`: `@theme` defaults and the `c7-*` utilities\n- `context/tokens/registry.ts`: the library's list of tokens",
+        "x": 0,
+        "y": 442,
+        "parentId": "c7one-l1",
+        "width": 340
+      },
+      {
+        "id": "c7one-l1-why-css",
+        "kind": "note",
+        "text": "## Why CSS variables\n\n| Values live in | A change costs |\n| --- | --- |\n| a JS theme object | a re-render of every reader |\n| CSS-in-JS | a re-render and new styles |\n| **CSS variables** | a repaint by the browser |\n\n:::wrap{#no-react summary=\"React isn't involved at all\"}\nThe value sits in the browser's style engine, not in component state. No render runs and nothing is compared. These are two separate systems, and tokens live in the faster, global one.\n:::",
+        "x": 630,
+        "y": 0,
+        "parentId": "c7one-l1",
+        "width": 450
+      },
+      {
+        "id": "c7one-l1-tree-shaking",
+        "kind": "note",
+        "text": "## A new token can be invisible\n\nTailwind only emits the `@theme` entries it sees **used**. A token nobody refers to yet is dropped, with no error.\n\n:::wrap{#config-differs summary=\"A token passed in config isn't dropped\"}\nThe provider writes it to `<html>` at runtime, so Tailwind never decides about it.\n:::",
+        "x": 630,
+        "y": 375,
+        "parentId": "c7one-l1",
+        "width": 330
+      },
+      {
+        "id": "c7one-l1-inherit",
+        "kind": "note",
+        "text": "## They reach everything\n\nA variable on `<html>` is inherited by every element. No props, no wiring: the DOM itself distributes it.\n\n:::wrap{#strings summary=\"The price: they are only strings\"}\nThere is no type safety in CSS, and JS has to parse a number out of them, as the panels do with `--split-margin`. The library adds types on top with `token()`.\n:::",
+        "x": 1230,
+        "y": 0,
+        "parentId": "c7one-l1",
+        "width": 330
+      },
+      {
+        "id": "c7one-l1-inject",
+        "kind": "note",
+        "text": "## The one trick\n\n```ts\ndocument.documentElement\n  .style.setProperty(name, value);\n```\n\n`injectVar` and `injectVars` do this and nothing else. Every theme, slider and preset ends here.",
+        "x": 1230,
+        "y": 375,
+        "parentId": "c7one-l1",
+        "width": 340
+      },
+      {
+        "id": "c7one-l1-two-sources",
+        "kind": "note",
+        "text": "## Two sources of a value\n\n1. **Defaults** in `@theme`, in the stylesheet.\n2. **Live values** from the provider, inline on `<html>`.\n\nThe inline value wins.\n\n:::wrap{#why-wins summary=\"Why the inline value wins\"}\nThat's the CSS cascade: an inline style outranks a stylesheet rule.\n:::\n\n:::wrap{#why-defaults summary=\"Why have defaults at all\"}\nThe page looks right before any JavaScript runs, and Tailwind learns from `@theme` which classes to generate.\n:::",
+        "x": 1720,
+        "y": 0,
+        "parentId": "c7one-l1",
+        "width": 470
+      },
+      {
+        "id": "c7one-l1-semantic",
+        "kind": "note",
+        "text": "## Names are roles\n\n`--color-bg-elevated`, not `--gray-900`.\n\nThe component says what it **is**. The theme decides what that **looks like**.\n\n:::wrap{#twelve summary=\"The 12 colour roles\"}\n- background: `base`, `elevated`, `overlay`\n- text: `primary`, `muted`, `disabled`\n- `accent`, `border`, `shadow`\n- `success`, `warning`, `error`\n:::",
+        "x": 1720,
+        "y": 375,
+        "parentId": "c7one-l1",
+        "width": 330
+      },
+      {
+        "id": "c7one-l1-check-1",
+        "kind": "note",
+        "text": "## Check yourself\n\n:::wrap{#q1 summary=\"What are the two sources of a token's value, and which one wins at runtime?\"}\nThe defaults in `@theme`, and the inline style the provider writes on `<html>`. The inline style wins, because in the cascade it outranks a stylesheet rule.\n:::\n\n:::wrap{#q2 summary=\"Why does changing a token cause no React re-render?\"}\nThe value lives in the browser's style engine, not in React state. `setProperty` causes a repaint. Only components that call `useC7One()` re-render, and that's because the provider's state changed.\n:::\n\n:::wrap{#q3 summary=\"What is the difference between adding a token to @theme and passing it in config?\"}\n`@theme` is a compile-time default: there at first paint, and Tailwind builds classes from it. `config` is written at runtime, when the provider mounts.\n:::",
+        "x": 2340,
+        "y": 0,
+        "parentId": "c7one-l1",
+        "width": 430
+      },
+      {
+        "id": "c7one-l1-check-2",
+        "kind": "note",
+        "text": "## More questions\n\n:::wrap{#q4 summary=\"Why can injectVar be called the most important function in the library?\"}\nEvery change of the look ends in the same call. It's the single seam between the library's data and what the browser shows.\n:::\n\n:::wrap{#q5 summary=\"Why is a colour token named --color-bg-elevated and not --color-gray-900?\"}\nThe name states a role. A theme can fill the role with any colour, so one component fits every theme. A literal name would bake one value in.\n:::",
+        "x": 2340,
+        "y": 375,
+        "parentId": "c7one-l1",
+        "width": 430
+      },
+      {
+        "id": "c7one-l1-scheme-theme",
+        "kind": "note",
+        "text": "**`@theme`** in `styles/index.css`\n\nthe defaults",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l1-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l1-scheme-provider",
+        "kind": "note",
+        "text": "**`C7OneProvider`**\n\nthe live values",
+        "x": 0,
+        "y": 190,
+        "parentId": "c7one-l1-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l1-scheme-inject",
+        "kind": "note",
+        "text": "**`injectVars()`**",
+        "x": 430,
+        "y": 190,
+        "parentId": "c7one-l1-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l1-scheme-html",
+        "kind": "note",
+        "text": "**inline style on `<html>`**",
+        "x": 860,
+        "y": 190,
+        "parentId": "c7one-l1-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l1-scheme-classes",
+        "kind": "note",
+        "text": "**Tailwind classes**\n\n`bg-bg-base`, `text-accent`",
+        "x": 860,
+        "y": 0,
+        "parentId": "c7one-l1-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l1-scheme-component",
+        "kind": "note",
+        "text": "**a component**",
+        "x": 1290,
+        "y": 0,
+        "parentId": "c7one-l1-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l2-idea",
+        "kind": "note",
+        "text": "# Level 2\n\nLevel 1 says how a value reaches the screen. The provider decides **what the value is** and lets you change it.\n\nIt holds one flat record of every token's value, and one hook reads and writes all of it: `useC7One()`.",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l2",
+        "width": 340
+      },
+      {
+        "id": "c7one-l2-files",
+        "kind": "note",
+        "text": "## Files\n\n- `C7OneProvider/C7OneProvider.tsx`: composes everything; `useC7One`, `useCollection`\n- `C7OneProvider/useCore.ts`: the edits, the layers, the setters\n- `tokens/token.ts`: `token()` and the six types\n- `tokens/registry.ts`: the library's tokens\n- `utils/useLocalStorageState.ts`: loads once, saves only changes",
+        "x": 0,
+        "y": 424,
+        "parentId": "c7one-l2",
+        "width": 520
+      },
+      {
+        "id": "c7one-l2-registry",
+        "kind": "note",
+        "text": "## The registry\n\n```ts\ntoken(\"accent\", \"color\", \"#e3ba64\")\ntoken(\"radius\", \"size\", \"0.66rem\")\n```\n\nOne list: name, type, default.\n\n:::wrap{#type-decides summary=\"The type decides, the name never does\"}\nThe type builds the CSS name (`color` gives `--color-accent`, any other type `--radius`) and picks the settings control. Nothing reads a type back out of a name.\n:::\n\n:::wrap{#types summary=\"There are six types\"}\n`color`, `size`, `time`, `number`, `choice`, `text`.\n:::",
+        "x": 670,
+        "y": 0,
+        "parentId": "c7one-l2",
+        "width": 360
+      },
+      {
+        "id": "c7one-l2-saving",
+        "kind": "note",
+        "text": "## Only edits are saved\n\nA default changed in code reaches every returning user who never touched that token.\n\n:::wrap{#whole-record summary=\"Saving the whole record would freeze it\"}\nEvery value would stay as it was at the first save, even the ones the user never chose.\n:::\n\n:::wrap{#force summary=\"To reset everyone, change the storageKey\"}\nA new key has no saved edits. Raising `SCHEMA_VERSION` resets the saved data of every app, so it's only for a changed shape of the data.\n:::",
+        "x": 670,
+        "y": 375,
+        "parentId": "c7one-l2",
+        "width": 410
+      },
+      {
+        "id": "c7one-l2-api",
+        "kind": "note",
+        "text": "## The API\n\n- **`valueByToken`**: every live value\n- **`editByToken`**: only what the user changed\n- **`setToken`, `setTokens`**: write one, write many\n- **`clearTokens`**: drop the user's edits\n- **`collectionByName`**: presets, themes, shapes\n- **`randomize`**: roll every collection that can",
+        "x": 1230,
+        "y": 0,
+        "parentId": "c7one-l2",
+        "width": 400
+      },
+      {
+        "id": "c7one-l2-why",
+        "kind": "note",
+        "text": "## What it adds over injectVar\n\n`<html>` already holds every value. What it can't do is **tell JavaScript that one changed**.\n\n:::wrap{#who-needs summary=\"Who needs to be told\"}\nA chart that takes colours as strings, a drawing on `<canvas>`, the panels that compute from `--split-margin`.\n:::\n\n:::wrap{#cost summary=\"What it costs\"}\nA second copy of the values, a re-render of every component that calls `useC7One()`, and ownership: a value written straight to `<html>` is lost at the next change.\n:::",
+        "x": 1230,
+        "y": 323,
+        "parentId": "c7one-l2",
+        "width": 340
+      },
+      {
+        "id": "c7one-l2-layers",
+        "kind": "note",
+        "text": "## Four layers, the last one wins\n\n1. definition defaults\n2. `config`\n3. the collections' starting values\n4. **the user's edits**\n\n:::wrap{#starting-values summary=\"What a collection adds at the start\"}\nThe themes collection follows the system: if it prefers light and the default theme is dark, the colours start inverted.\n:::\n\n:::wrap{#preset-is-edit summary=\"An applied preset is an edit too\"}\nSo picking a theme and dragging a slider land in the same layer, and are saved the same way.\n:::",
+        "x": 1780,
+        "y": 0,
+        "parentId": "c7one-l2",
+        "width": 410
+      },
+      {
+        "id": "c7one-l2-motion",
+        "kind": "note",
+        "text": "## It also sets up\n\n- the page's light or dark `color-scheme`, from the background;\n- animations: a spring made from `--transition-speed` and `--motion-bounce`, respecting reduced motion;\n- the language, through `I18nProvider` ([Level 5](#/c7one-l5)).",
+        "x": 1780,
+        "y": 375,
+        "parentId": "c7one-l2",
+        "width": 330
+      },
+      {
+        "id": "c7one-l2-check-1",
+        "kind": "note",
+        "text": "## Check yourself\n\n:::wrap{#q1 summary=\"Where does the visual state live: in React, in the DOM, or in both?\"}\nIn both, and React state is the source. One effect writes it onto `<html>`. The browser paints from there, and JavaScript reads the React copy.\n:::\n\n:::wrap{#q2 summary=\"Which four layers make up the live value of a token, and which wins?\"}\nDefinition defaults, `config`, the collections' starting values, the user's edits. Later layers win, so edits win.\n:::\n\n:::wrap{#q3 summary=\"Does a returning user see a config value you changed after their last visit?\"}\nYes, unless they changed that token themselves. Only edits are saved, and the rest is rebuilt from the code. A new `storageKey` forces it on everyone.\n:::",
+        "x": 2340,
+        "y": 0,
+        "parentId": "c7one-l2",
+        "width": 430
+      },
+      {
+        "id": "c7one-l2-check-2",
+        "kind": "note",
+        "text": "## More questions\n\n:::wrap{#q4 summary=\"Why does the provider save the user's edits and not every value?\"}\nSaving everything would freeze each value at the first save, so new defaults would never arrive.\n:::\n\n:::wrap{#q5 summary=\"Why do the canvas panels need the provider, while the outer gap of AppShell doesn't?\"}\nThe panels decide in JavaScript from the margin: card styling on or off, and the width of the handle. The gap is plain CSS, `inset: var(--split-margin)`.\n:::\n\n:::wrap{#q6 summary=\"What does it take to add a token to the library?\"}\nTwo lines: an entry in `registry.ts` and the same default in `@theme`. Setters, saving and settings pick it up.\n:::",
+        "x": 2340,
+        "y": 375,
+        "parentId": "c7one-l2",
+        "width": 430
+      },
+      {
+        "id": "c7one-l2-scheme-registry",
+        "kind": "note",
+        "text": "**registry**\n\ndefaults",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l2-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l2-scheme-config",
+        "kind": "note",
+        "text": "**`config`**\n\nthe app's values",
+        "x": 0,
+        "y": 190,
+        "parentId": "c7one-l2-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l2-scheme-storage",
+        "kind": "note",
+        "text": "**`localStorage`**\n\nsaved edits",
+        "x": 0,
+        "y": 380,
+        "parentId": "c7one-l2-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l2-scheme-provider",
+        "kind": "note",
+        "text": "**`C7OneProvider`**\n\none record, one owner",
+        "x": 430,
+        "y": 190,
+        "parentId": "c7one-l2-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l2-scheme-inject",
+        "kind": "note",
+        "text": "**`injectVars()`**\n\nto `<html>`",
+        "x": 860,
+        "y": 0,
+        "parentId": "c7one-l2-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l2-scheme-hook",
+        "kind": "note",
+        "text": "**`useC7One()`**\n\nany component",
+        "x": 860,
+        "y": 380,
+        "parentId": "c7one-l2-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l3-idea",
+        "kind": "note",
+        "text": "# Level 3\n\nA **preset** is a named set of token values. A **collection** is a named list of presets, plus how picking works.\n\nBecause a look is shared data, every component and every app that uses it looks coherent for free. That's Consistency.",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l3",
+        "width": 340
+      },
+      {
+        "id": "c7one-l3-files",
+        "kind": "note",
+        "text": "## Files\n\n- `collections/TokenCollection.ts`: the base: picking, saving, randomizing\n- `collections/FullSetCollection.ts`: a fixed list, a remembered pick\n- `collections/themes/`: themes, factories, light and dark\n- `collections/shapes/`: shapes and `randomShape`\n- `collections/presets/`: presets of any tokens\n- `utils/colors.ts`: pure colour maths",
+        "x": 0,
+        "y": 451,
+        "parentId": "c7one-l3",
+        "width": 590
+      },
+      {
+        "id": "c7one-l3-two-ways",
+        "kind": "note",
+        "text": "## Two ways of picking\n\n| `TokenCollection` | `FullSetCollection` |\n| --- | --- |\n| any tokens | a fixed list, all of them |\n| presets stack | a pick replaces the last |\n| on while its values are live | remembers its last pick |\n\n:::wrap{#off summary=\"What turning a preset off does\"}\nIts tokens go back to their definition defaults.\n:::",
+        "x": 740,
+        "y": 0,
+        "parentId": "c7one-l3",
+        "width": 420
+      },
+      {
+        "id": "c7one-l3-factories",
+        "kind": "note",
+        "text": "## Themes from a function\n\n- `colorTheme(hue)` turns one hue into 12 roles. Same hue, same theme.\n- `randomTheme(freedom)` rolls one.\n\n:::wrap{#freedom summary=\"What freedom means\"}\nAt 0 the colours share hue groups and similar saturation. At 100 every token gets its own random hue. Lightness always suits the role.\n:::",
+        "x": 740,
+        "y": 375,
+        "parentId": "c7one-l3",
+        "width": 340
+      },
+      {
+        "id": "c7one-l3-three",
+        "kind": "note",
+        "text": "## The library's three\n\n- **`presets`**: any tokens. `prism` is one token, `unicorn` a whole look.\n- **`themes`**: all 12 colours.\n- **`shapes`**: 8 tokens, such as radius, border, font, speed.\n\n:::wrap{#names summary=\"The built-in names\"}\n**Presets:** prism, unicorn, old newspaper, engraved.\n\n**Themes:** default, forest, midnight, rose, slate, deep-fog, energetic, stone.\n\n**Shapes:** classic, neo, glass, minimal.\n:::",
+        "x": 1310,
+        "y": 0,
+        "parentId": "c7one-l3",
+        "width": 350
+      },
+      {
+        "id": "c7one-l3-class",
+        "kind": "note",
+        "text": "## A collection is a class\n\nFields are data, methods behaviour. A subclass overrides what differs.\n\n```tsx\nclass Ocean extends ThemeCollection {\n  readonly presetByName =\n    { ...builtInThemeByName, ocean };\n}\n```\n\n:::wrap{#why-class summary=\"Why the provider takes classes, not objects\"}\nA live collection needs the provider's store, and each mounted app has its own. A class describes the collection, and the provider makes it complete.\n:::",
+        "x": 1310,
+        "y": 375,
+        "parentId": "c7one-l3",
+        "width": 570
+      },
+      {
+        "id": "c7one-l3-dark",
+        "kind": "note",
+        "text": "## One dark version is enough\n\nBuilt-in themes are dark. The light side is **derived**: `invertLightness` flips a colour's lightness and keeps its hue.\n\n:::wrap{#fit summary=\"When a theme is flipped\"}\nWhen its darkness disagrees with the page. Picking a dark theme on a light page writes the inverted colours.\n:::\n\n:::wrap{#twice summary=\"Flipping twice changes nothing\"}\nThe operation is exact, so `invert()` can go back and forth without drifting.\n:::",
+        "x": 2030,
+        "y": 0,
+        "parentId": "c7one-l3",
+        "width": 340
+      },
+      {
+        "id": "c7one-l3-extend",
+        "kind": "note",
+        "text": "## Replace or add\n\n`collections={[Ocean, Density]}`\n\n- extends a library class: **replaces** it;\n- anything else: **added**, with its own settings section.\n\n:::wrap{#mixed summary=\"Where a mixed look goes\"}\nInto presets. A theme holds only colours and a shape only shape tokens, so either can be swapped without touching the other.\n:::",
+        "x": 2030,
+        "y": 375,
+        "parentId": "c7one-l3",
+        "width": 340
+      },
+      {
+        "id": "c7one-l3-check-1",
+        "kind": "note",
+        "text": "## Check yourself\n\n:::wrap{#q1 summary=\"Why must a theme set every colour, while a preset may set any tokens?\"}\nA pick replaces the previous theme. A partial one would keep some old colours, so the same theme would look different depending on what came before. Presets are layers on top, so they may be partial.\n:::\n\n:::wrap{#q2 summary=\"What does activeNames of the themes collection hold after a random theme, a manual tweak, and an invert?\"}\nNothing after a random theme, because it has no name. A tweak and an invert keep the name: a full set reports its last pick, and an inverted theme is the same theme.\n:::\n\n:::wrap{#q3 summary=\"Why does a FullSetCollection have only one active preset although no code forbids two?\"}\nEvery preset in it writes the whole token list, so the second pick overwrites all of the first.\n:::",
+        "x": 2520,
+        "y": 0,
+        "parentId": "c7one-l3",
+        "width": 500
+      },
+      {
+        "id": "c7one-l3-check-2",
+        "kind": "note",
+        "text": "## More questions\n\n:::wrap{#q4 summary=\"Why does the provider take collection classes instead of objects?\"}\nA collection needs its store from the start, and the store belongs to one mounted provider. A class can be completed with it every time.\n:::\n\n:::wrap{#q5 summary=\"Why can every theme factory return only dark palettes?\"}\n`fit` inverts a palette whenever it disagrees with the page, and the inversion is exact. One version is enough for both sides.\n:::\n\n:::wrap{#q6 summary=\"What does freedom control in randomTheme?\"}\nHow far hues and saturation may drift from shared values. 0 gives related colours, 100 independent ones. Lightness stays right for each role.\n:::",
+        "x": 2520,
+        "y": 375,
+        "parentId": "c7one-l3",
+        "width": 430
+      },
+      {
+        "id": "c7one-l3-scheme-base",
+        "kind": "note",
+        "text": "**`TokenCollection`**\n\npresets stack",
+        "x": 430,
+        "y": 0,
+        "parentId": "c7one-l3-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l3-scheme-preset",
+        "kind": "note",
+        "text": "**`PresetCollection`**",
+        "x": 0,
+        "y": 190,
+        "parentId": "c7one-l3-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l3-scheme-full",
+        "kind": "note",
+        "text": "**`FullSetCollection`**\n\nevery preset sets every token",
+        "x": 430,
+        "y": 190,
+        "parentId": "c7one-l3-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l3-scheme-theme",
+        "kind": "note",
+        "text": "**`ThemeCollection`**\n\n12 colours, `invert()`",
+        "x": 430,
+        "y": 380,
+        "parentId": "c7one-l3-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l3-scheme-shape",
+        "kind": "note",
+        "text": "**`ShapeCollection`**\n\n8 shape tokens",
+        "x": 860,
+        "y": 380,
+        "parentId": "c7one-l3-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l3-scheme-provider",
+        "kind": "note",
+        "text": "**the provider**\n\none shared store",
+        "x": 860,
+        "y": 0,
+        "parentId": "c7one-l3-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l4-idea",
+        "kind": "note",
+        "text": "# Level 4\n\nUI is built from layered parts. A component names **roles**, never values, so every theme reaches it for free.\n\nIt exists only if it adds a **shape** or a **behaviour**. Any other difference is a prop, a class or a token.",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l4",
+        "width": 340
+      },
+      {
+        "id": "c7one-l4-files",
+        "kind": "note",
+        "text": "## Files\n\n- `0-primitives/sizing.ts`: turns `width=\"40-\"` into static CSS\n- `2-shapes/Surface/Surface.tsx`: the pattern most components follow\n- `utils/cn.ts`: joins classes, the last one wins\n- `utils/wrapUnlessElement.tsx`: text gets the default look, an element passes through\n- `styles/index.css`: the `c7-*` utilities",
+        "x": 0,
+        "y": 424,
+        "parentId": "c7one-l4",
+        "width": 550
+      },
+      {
+        "id": "c7one-l4-layers",
+        "kind": "note",
+        "text": "## Six layers\n\n- **0 primitives**: `Box`, `Unit`\n- **1 elements**: `Icon`, `Label`, `Badge`\n- **2 shapes**: `Surface`, `Item`, `Bar`\n- **3 controls**: `Button`, `Input`, `Modal`\n- **4 lists**: `Menu`, `Select`, `Form`, `Table`\n- **5 widgets**: `ThemeToggleButton`, `FindBar`\n\nImports only go down. Of the six, only widgets may call `useC7One()`.",
+        "x": 700,
+        "y": 0,
+        "parentId": "c7one-l4",
+        "width": 560
+      },
+      {
+        "id": "c7one-l4-owner",
+        "kind": "note",
+        "text": "## Who owns the structure\n\n- **is the content**: `children`\n- **appears once**: one prop per part\n- **repeats per item**: `items` + `slots`\n- **wires the app**: one provider tag\n\n:::wrap{#goal summary=\"The aim behind the table\"}\nThe consumer writes as little as possible. Anything repeated for each item means the API is wrong.\n:::",
+        "x": 700,
+        "y": 367,
+        "parentId": "c7one-l4",
+        "width": 380
+      },
+      {
+        "id": "c7one-l4-box-unit",
+        "kind": "note",
+        "text": "## Box and Unit\n\n- **`Box`** is a container: it lays out children, and it's the only thing that animates.\n- **`Unit`** is a leaf that can't be taken apart.\n\n:::wrap{#animate-leaf summary=\"To animate a leaf, wrap it in a Box\"}\nOnly the primitives layer creates motion elements, and `check:boundaries` enforces it.\n:::\n\n:::wrap{#scroll summary=\"Only a Box with a bounded height scrolls\"}\nA Box that hugs its content never clips it.\n:::",
+        "x": 1410,
+        "y": 0,
+        "parentId": "c7one-l4",
+        "width": 410
+      },
+      {
+        "id": "c7one-l4-classname",
+        "kind": "note",
+        "text": "## className comes last\n\n`cn()` puts the caller's classes at the end, so they win: `p-2` **replaces** the built-in `p-5`.\n\n:::wrap{#merge summary=\"Plain joining couldn't do that\"}\nBoth classes would stay in the list, and the order in the stylesheet would decide. `tailwind-merge` knows they set the same thing and drops the earlier one.\n:::",
+        "x": 1410,
+        "y": 375,
+        "parentId": "c7one-l4",
+        "width": 340
+      },
+      {
+        "id": "c7one-l4-size",
+        "kind": "note",
+        "text": "## One size per axis\n\n- omitted: hug the content; **`\"fill\"`**: take the free space\n- **`\"40+\"`**: fill, at least 40\n- **`\"40-\"`**: hug, at most 40\n- **`\"fill<40\"`**: fill, at most 40\n- **`\"40\"`**: exactly 40\n\n:::wrap{#steps summary=\"A bare number counts spacing steps\"}\nOne step is `--spacing`, a quarter of a rem. Other lengths carry a unit: `\"200px\"`. It all becomes static CSS, with no hooks.\n:::",
+        "x": 1970,
+        "y": 0,
+        "parentId": "c7one-l4",
+        "width": 480
+      },
+      {
+        "id": "c7one-l4-selected",
+        "kind": "note",
+        "text": "## One selected look\n\nTabs, menu rows and sidebar links share a shape, `Item`, and a look, `c7-selected`.\n\n:::wrap{#why-three summary=\"Why they are still three components\"}\nThey differ in ARIA role and in keyboard behaviour, which the platform dictates.\n:::",
+        "x": 1970,
+        "y": 375,
+        "parentId": "c7one-l4",
+        "width": 330
+      },
+      {
+        "id": "c7one-l4-check-1",
+        "kind": "note",
+        "text": "## Check yourself\n\n:::wrap{#q1 summary=\"Why can you re-theme a component that never names a colour?\"}\nIt names variables through classes. The theme changes the variables on `<html>`, and every class that reads them follows.\n:::\n\n:::wrap{#q2 summary=\"What does tailwind-merge do that joining strings can't?\"}\nIt resolves conflicts: a later class replaces an earlier one that sets the same thing. In `Surface` a caller's `p-2` replaces `p-5`.\n:::\n\n:::wrap{#q3 summary=\"When does a new component earn its place?\"}\nWhen it adds a shape or a behaviour. Other semantics go into `as`, other looks into look props, `className` and tokens.\n:::",
+        "x": 2600,
+        "y": 0,
+        "parentId": "c7one-l4",
+        "width": 430
+      },
+      {
+        "id": "c7one-l4-check-2",
+        "kind": "note",
+        "text": "## More questions\n\n:::wrap{#q4 summary=\"What is the difference between Box and Unit, and which one may animate?\"}\n`Box` holds composed children and may animate. `Unit` is an inseparable leaf with plain CSS inside. To animate a leaf, wrap it in a `Box`.\n:::\n\n:::wrap{#q5 summary=\"What do the widths fill, 40- and fill<60 mean?\"}\n`fill` takes the free space. `40-` hugs the content up to 40 steps. `fill<60` fills up to 60 steps, and a parent with `c7-align` centres it.\n:::\n\n:::wrap{#q6 summary=\"What are the touchpoints of a new component, and what catches a wrong layer?\"}\nThe file, in the lowest layer that can hold it, and the door of its folder. The upper doors re-export it. `check:boundaries` fails when a layer imports from above.\n:::",
+        "x": 2600,
+        "y": 375,
+        "parentId": "c7one-l4",
+        "width": 430
+      },
+      {
+        "id": "c7one-l4-check-3",
+        "kind": "note",
+        "text": "## More questions\n\n:::wrap{#q7 summary=\"Why are a tab, a menu row and a sidebar link one shape but three components?\"}\nThey share `Item` and `c7-selected`. Their ARIA roles and keyboard behaviour differ, so each keeps its own behaviour.\n:::",
+        "x": 2600,
+        "y": 750,
+        "parentId": "c7one-l4",
+        "width": 430
+      },
+      {
+        "id": "c7one-l4-scheme-w",
+        "kind": "note",
+        "text": "**5 widgets**\n\nknow the provider",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l4-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l4-scheme-l",
+        "kind": "note",
+        "text": "**4 lists**\n\nrender entries",
+        "x": 430,
+        "y": 0,
+        "parentId": "c7one-l4-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l4-scheme-c",
+        "kind": "note",
+        "text": "**3 controls**\n\none behaviour each",
+        "x": 860,
+        "y": 0,
+        "parentId": "c7one-l4-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l4-scheme-s",
+        "kind": "note",
+        "text": "**2 shapes**\n\nsurfaces and rows",
+        "x": 860,
+        "y": 190,
+        "parentId": "c7one-l4-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l4-scheme-e",
+        "kind": "note",
+        "text": "**1 elements**\n\nstatic leaves",
+        "x": 430,
+        "y": 190,
+        "parentId": "c7one-l4-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l4-scheme-p",
+        "kind": "note",
+        "text": "**0 primitives**\n\n`Box` and `Unit`",
+        "x": 0,
+        "y": 190,
+        "parentId": "c7one-l4-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l5-idea",
+        "kind": "note",
+        "text": "# Level 5\n\nTwo small services that everything leans on:\n\n- **i18n**: every text the library writes goes through a lookup.\n- **Persistence**: nothing is saved without a `storageKey`, and everything saved carries a version.",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l5",
+        "width": 340
+      },
+      {
+        "id": "c7one-l5-files",
+        "kind": "note",
+        "text": "## Files\n\n- `i18n/I18nContext.tsx`: the provider, `t` and `tn`\n- `i18n/createI18n.ts`: an app's typed texts\n- `i18n/pluralForms.ts`: the plural forms each locale must define\n- `i18n/locales/`: `en`, `uk`, `de`\n- `utils/persist.ts`: the envelope and `SCHEMA_VERSION`",
+        "x": 0,
+        "y": 353,
+        "parentId": "c7one-l5",
+        "width": 410
+      },
+      {
+        "id": "c7one-l5-t",
+        "kind": "note",
+        "text": "## t: look a text up\n\n`t(\"settings.title\")`\n\nIt asks the app's texts, then the library's, and falls back to the key itself.\n\n:::wrap{#reword summary=\"So an app can reword the library\"}\nA text under the same key in the app's dictionary wins. No component has to change.\n:::\n\n:::wrap{#no-provider summary=\"It works without a provider\"}\nThe hook `useLibI18n()` then answers in English.\n:::",
+        "x": 560,
+        "y": 0,
+        "parentId": "c7one-l5",
+        "width": 340
+      },
+      {
+        "id": "c7one-l5-envelope",
+        "kind": "note",
+        "text": "## The envelope\n\n```json\n{ \"version\": 6, \"data\": … }\n```\n\nLoading compares the version. If it isn't the current one, the data is ignored and the defaults return.\n\n:::wrap{#policy summary=\"That is the whole migration policy\"}\nReject and reset. For a personal system, one clean reset is cheaper than migration code kept forever.\n:::\n\n:::wrap{#records summary=\"An app's own records are different\"}\nTables in `capabilities/data` have a version each and may carry a `migrate` function.\n:::",
+        "x": 560,
+        "y": 375,
+        "parentId": "c7one-l5",
+        "width": 480
+      },
+      {
+        "id": "c7one-l5-tn",
+        "kind": "note",
+        "text": "## tn: count things\n\n`tn(\"data.rows\", 3)` gives «3 рядки», and 5 gives «5 рядків».\n\n:::wrap{#who-decides summary=\"The browser picks the form\"}\n`Intl.PluralRules` knows the rules of every language: one, few, many, other. The library reads `data.rows.few` and falls back to `.other`.\n:::",
+        "x": 1190,
+        "y": 0,
+        "parentId": "c7one-l5",
+        "width": 340
+      },
+      {
+        "id": "c7one-l5-locales",
+        "kind": "note",
+        "text": "## Locales are a closed list\n\nThe library speaks `en`, `uk` and `de`. `en.ts` defines the keys, and every other locale must match them, or the code doesn't compile.\n\n:::wrap{#app-texts summary=\"An app adds its own with createI18n\"}\n`createI18n({ en, uk })` gives a typed `useI18n` and the `translators` for the provider. Adding a new language to the list means editing the library.\n:::",
+        "x": 1680,
+        "y": 0,
+        "parentId": "c7one-l5",
+        "width": 340
+      },
+      {
+        "id": "c7one-l5-check-1",
+        "kind": "note",
+        "text": "## Check yourself\n\n:::wrap{#q1 summary=\"Why may a component use i18n, but not a capability?\"}\ni18n is tier 0, below the components, and imports point down. A capability is tier 2, above them.\n:::\n\n:::wrap{#q2 summary=\"What does tn leave to the browser, and why?\"}\nChoosing the plural form of a number. `Intl.PluralRules` has the rules of every language, and hand-written ones would be wrong somewhere.\n:::",
+        "x": 2170,
+        "y": 0,
+        "parentId": "c7one-l5",
+        "width": 430
+      },
+      {
+        "id": "c7one-l5-check-2",
+        "kind": "note",
+        "text": "## More questions\n\n:::wrap{#q3 summary=\"What is the library's migration policy for its own saved state?\"}\nA changed shape raises `SCHEMA_VERSION`, and older data is ignored once, so the defaults return.\n:::\n\n:::wrap{#q4 summary=\"When does loadVersioned return null, and what happens then?\"}\nWhen nothing is stored, the JSON is broken, the version differs, or storage throws. The caller uses its defaults.\n:::",
+        "x": 2170,
+        "y": 375,
+        "parentId": "c7one-l5",
+        "width": 430
+      },
+      {
+        "id": "c7one-l6-idea",
+        "kind": "note",
+        "text": "# Level 6\n\nLevel 2 gives control to developers. `SettingsPanel` gives it to **users**, with almost no code.\n\nThe developer chooses which knobs are visible, and the user turns them. That's Customization.",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l6",
+        "width": 340
+      },
+      {
+        "id": "c7one-l6-files",
+        "kind": "note",
+        "text": "## Files\n\n- `settings/SettingsPanel/`: the panel and `SettingsModalButton`\n- `settings/controls/defaultControlByType.ts`: token type to control\n- `settings/PresetSample.tsx`: a preset drawn with its own tokens\n- `settings/CollectionSection.tsx`: one section per collection\n- `settings/useLookPart.ts`: export and import of the look\n- `components/5-widgets/`: the ready-made widgets",
+        "x": 0,
+        "y": 424,
+        "parentId": "c7one-l6",
+        "width": 560
+      },
+      {
+        "id": "c7one-l6-control",
+        "kind": "note",
+        "text": "## The type picks the control\n\n- **`color`**: colour picker\n- **`size`, `time`, `number`**: slider\n- **`choice`**: select\n- **`text`**: text field\n\n:::wrap{#no-guess summary=\"Nothing is guessed\"}\nA listed token without a definition throws. A text field would be a guess, and a missing declaration is a mistake worth hearing about.\n:::",
+        "x": 710,
+        "y": 0,
+        "parentId": "c7one-l6",
+        "width": 380
+      },
+      {
+        "id": "c7one-l6-replace",
+        "kind": "note",
+        "text": "## Replacing a part\n\n- `controlByType`: the control of a type;\n- `preset`: how every preset is drawn;\n- `widgetByCollection`: something special inside a section. Themes get a hue slider by default.",
+        "x": 710,
+        "y": 375,
+        "parentId": "c7one-l6",
+        "width": 340
+      },
+      {
+        "id": "c7one-l6-sample",
+        "kind": "note",
+        "text": "## A preset draws itself\n\n`PresetSample` sets the preset's values as variables **on itself**. The ordinary styles then draw it in the preset's own colours, border and font.\n\n:::wrap{#missing summary=\"Tokens the preset doesn't set\"}\nThey come from the page, so a preset of one token looks like the current theme with that one difference.\n:::",
+        "x": 1240,
+        "y": 0,
+        "parentId": "c7one-l6",
+        "width": 340
+      },
+      {
+        "id": "c7one-l6-widgets",
+        "kind": "note",
+        "text": "## Ready-made widgets\n\n`ThemeToggleButton`, `RandomizeButton` and `ThemeHueSlider` talk to a collection themselves. The consumer only places them.",
+        "x": 1240,
+        "y": 375,
+        "parentId": "c7one-l6",
+        "width": 330
+      },
+      {
+        "id": "c7one-l6-lists",
+        "kind": "note",
+        "text": "## Two lists say what to show\n\n```tsx\n<SettingsPanel\n  collections={[\"themes\"]}\n  tokens={[\"--radius\"]}\n/>\n```\n\n:::wrap{#omitted summary=\"Leaving collections out shows them all\"}\nAn empty list shows none.\n:::\n\n:::wrap{#covered summary=\"A covered token isn't shown twice\"}\nIf a shown collection already has the token, its loose control is dropped.\n:::",
+        "x": 1730,
+        "y": 0,
+        "parentId": "c7one-l6",
+        "width": 350
+      },
+      {
+        "id": "c7one-l6-check-1",
+        "kind": "note",
+        "text": "## Check yourself\n\n:::wrap{#q1 summary=\"How does SettingsPanel know which control a new token needs?\"}\nIt finds the token's definition and maps its `type` through `controlByType`. The name and the value play no part.\n:::\n\n:::wrap{#q2 summary=\"Why does a token without a definition throw?\"}\nWithout a type there is nothing to decide from. A default control would hide the missing declaration.\n:::\n\n:::wrap{#q3 summary=\"Why does showing the themes collection remove single colour tokens from the loose ones?\"}\nThe themes section already has a control for each of its 12 colours, so they would appear twice.\n:::",
+        "x": 2230,
+        "y": 0,
+        "parentId": "c7one-l6",
+        "width": 430
+      },
+      {
+        "id": "c7one-l6-check-2",
+        "kind": "note",
+        "text": "## More questions\n\n:::wrap{#q4 summary=\"How does an app add its own section of named presets?\"}\nIt passes a collection class to the provider. The panel shows every collection by default, with samples, Save, and Random when the class has `random`.\n:::\n\n:::wrap{#q5 summary=\"Which tier is SettingsPanel, and why may it import from four areas?\"}\nTier 3, a composition. Wiring lower tiers together is its job, and imports may point down into any of them.\n:::\n\n:::wrap{#q6 summary=\"What is the difference between replacing a control and adding a new type of control?\"}\nReplacing is the app's choice, through `controlByType`. A new type belongs to the library: it's declared in `token.ts`, and nothing compiles until it has a control.\n:::",
+        "x": 2230,
+        "y": 375,
+        "parentId": "c7one-l6",
+        "width": 430
+      },
+      {
+        "id": "c7one-l6-scheme-slider",
+        "kind": "note",
+        "text": "**slider**\n\nin `SettingsPanel`",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l6-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l6-scheme-set",
+        "kind": "note",
+        "text": "**`setToken()`**",
+        "x": 430,
+        "y": 0,
+        "parentId": "c7one-l6-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l6-scheme-state",
+        "kind": "note",
+        "text": "**provider state**\n\nthe user's edits",
+        "x": 860,
+        "y": 0,
+        "parentId": "c7one-l6-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l6-scheme-inject",
+        "kind": "note",
+        "text": "**`injectVars()`**",
+        "x": 860,
+        "y": 190,
+        "parentId": "c7one-l6-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l6-scheme-html",
+        "kind": "note",
+        "text": "**`<html>`**",
+        "x": 430,
+        "y": 190,
+        "parentId": "c7one-l6-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l6-scheme-paint",
+        "kind": "note",
+        "text": "**the browser repaints**",
+        "x": 0,
+        "y": 190,
+        "parentId": "c7one-l6-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l7-idea",
+        "kind": "note",
+        "text": "# Level 7\n\nThe canvas arranges the screen into resizable regions. There are **two separate systems**, and this is the simpler one.\n\nThe developer writes the layout as JSX. The user can resize it, but not rearrange it.",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l7",
+        "width": 340
+      },
+      {
+        "id": "c7one-l7-files",
+        "kind": "note",
+        "text": "## Files\n\n- `panels/Panels/`: `PanelRoot`, `PanelSplit`, `PanelLeaf`\n- `context/PanelContext.tsx`: which leaves are visible",
+        "x": 0,
+        "y": 346,
+        "parentId": "c7one-l7",
+        "width": 340
+      },
+      {
+        "id": "c7one-l7-tree",
+        "kind": "note",
+        "text": "## The tree is the JSX\n\n```tsx\n<PanelRoot>\n  <PanelSplit defaultRatio={0.6}>\n    <PanelLeaf id=\"editor\">…</PanelLeaf>\n    <PanelLeaf id=\"files\">…</PanelLeaf>\n  </PanelSplit>\n</PanelRoot>\n```\n\nA split has exactly two children. More regions mean splits inside splits.",
+        "x": 490,
+        "y": 0,
+        "parentId": "c7one-l7",
+        "width": 390
+      },
+      {
+        "id": "c7one-l7-two-systems",
+        "kind": "note",
+        "text": "## Static or dynamic\n\n| | Static | Dynamic |\n| --- | --- | --- |\n| declared as | JSX | data |\n| user can | resize | split, close, move |\n| needs a provider | no | yes |\n\nThe dynamic one is [Level 8](#/c7one-l8).",
+        "x": 490,
+        "y": 361,
+        "parentId": "c7one-l7",
+        "width": 400
+      },
+      {
+        "id": "c7one-l7-thin",
+        "kind": "note",
+        "text": "## Thin wrappers\n\nThe dragging is done by `react-resizable-panels`. This system is the only reason the library depends on it.\n\n:::wrap{#persist summary=\"A storageKey keeps the dragged size\"}\nIt's handed to that package as its `autoSaveId`, so the package saves it.\n:::",
+        "x": 1040,
+        "y": 0,
+        "parentId": "c7one-l7",
+        "width": 340
+      },
+      {
+        "id": "c7one-l7-visibility",
+        "kind": "note",
+        "text": "## Shown or hidden is separate\n\n`usePanelVisibility(id)` gives `visible`, `show`, `hide` and `toggle` to anything inside `PanelRoot`.\n\n:::wrap{#two-concerns summary=\"Why it isn't part of the tree\"}\nStructure and presence are different questions. A header button can hide a panel without knowing where it sits.\n:::",
+        "x": 1530,
+        "y": 0,
+        "parentId": "c7one-l7",
+        "width": 340
+      },
+      {
+        "id": "c7one-l7-check-1",
+        "kind": "note",
+        "text": "## Check yourself\n\n:::wrap{#q1 summary=\"What is the difference between the static and the dynamic panels?\"}\nStatic: a split tree written as JSX, which users can resize. Dynamic: a tree kept in state, which users can split, close, collapse and fill.\n:::\n\n:::wrap{#q2 summary=\"Why is the visibility of a panel kept apart from the panel tree?\"}\nThey are different concerns. Hiding a panel from a button shouldn't need to touch or repeat the layout.\n:::",
+        "x": 2020,
+        "y": 0,
+        "parentId": "c7one-l7",
+        "width": 430
+      },
+      {
+        "id": "c7one-l7-check-2",
+        "kind": "note",
+        "text": "## More questions\n\n:::wrap{#q3 summary=\"Which dependency exists only because of the static panels?\"}\n`react-resizable-panels`. The dynamic system uses flex and its own drag handles.\n:::\n\n:::wrap{#q4 summary=\"Why do the static panels work without C7OneProvider?\"}\nThey read no token in JavaScript. CSS resolves their classes, and their only state is visibility.\n:::",
+        "x": 2020,
+        "y": 375,
+        "parentId": "c7one-l7",
+        "width": 430
+      },
+      {
+        "id": "c7one-l8-idea",
+        "kind": "note",
+        "text": "# Level 8\n\nUsers can rearrange these panels at runtime. Changing a nested structure is where bugs breed, so the changes are **pure functions**: a tree goes in, a new tree comes out.\n\nReact only shows the current tree and passes events on.",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l8",
+        "width": 340
+      },
+      {
+        "id": "c7one-l8-files",
+        "kind": "note",
+        "text": "## Files\n\n- `panels/WindowContext.tsx`: the pure functions, then the provider\n- `panels/DynamicPanels/`: rendering, drag handles, split buttons\n- `panels/WindowSelector.tsx`: the picker in an empty leaf",
+        "x": 0,
+        "y": 451,
+        "parentId": "c7one-l8",
+        "width": 340
+      },
+      {
+        "id": "c7one-l8-model",
+        "kind": "note",
+        "text": "## Leaves and groups\n\n- A **leaf** holds one window, or nothing yet.\n- A **group** holds N children and N−1 divider positions, in percent.\n\n:::wrap{#span summary=\"Where a child begins and ends\"}\nBetween the divider before it and the one after it. The positions are cumulative: 30 and 70 make three children of 30, 40 and 30.\n:::\n\n:::wrap{#window summary=\"What a window is\"}\nAn entry in a list the app provides: `id`, `title`, an optional icon, and the component to show.\n:::",
+        "x": 490,
+        "y": 0,
+        "parentId": "c7one-l8",
+        "width": 350
+      },
+      {
+        "id": "c7one-l8-close",
+        "kind": "note",
+        "text": "## Closing keeps the tree small\n\nClose one leaf of a pair, and the **survivor takes the group's place**.\n\n:::wrap{#otherwise summary=\"Otherwise groups of one would pile up\"}\nEach would add a useless level and more special cases.\n:::",
+        "x": 490,
+        "y": 375,
+        "parentId": "c7one-l8",
+        "width": 330
+      },
+      {
+        "id": "c7one-l8-divider",
+        "kind": "note",
+        "text": "## The divider rule\n\n**Moving divider *i* changes only its two neighbours.**\n\n:::wrap{#two-gains summary=\"It pays off twice\"}\nCorrect: no other panel moves. Fast: the others keep their reference, so React skips them.\n:::",
+        "x": 990,
+        "y": 0,
+        "parentId": "c7one-l8",
+        "width": 330
+      },
+      {
+        "id": "c7one-l8-collapse",
+        "kind": "note",
+        "text": "## Collapsing\n\nA collapsed leaf moves to the end of its group and becomes a strip as high as its header, 32 px. The others share the rest.",
+        "x": 990,
+        "y": 375,
+        "parentId": "c7one-l8",
+        "width": 330
+      },
+      {
+        "id": "c7one-l8-same-ref",
+        "kind": "note",
+        "text": "## Nothing changed, same object\n\nEvery function returns the **original node** when there is nothing to change.\n\n:::wrap{#why-same summary=\"Why it matters\"}\nReact compares references. The same one means there is nothing to render.\n:::",
+        "x": 1470,
+        "y": 0,
+        "parentId": "c7one-l8",
+        "width": 330
+      },
+      {
+        "id": "c7one-l8-primary",
+        "kind": "note",
+        "text": "## A reserved, empty window\n\n`PRIMARY_WINDOW_ID` marks a transparent slot. It keeps a region free for a canvas behind the panels, and never appears in the window picker.\n\nIt's used in [Level 9](#/c7one-l9).",
+        "x": 1470,
+        "y": 375,
+        "parentId": "c7one-l8",
+        "width": 330
+      },
+      {
+        "id": "c7one-l8-check-1",
+        "kind": "note",
+        "text": "## Check yourself\n\n:::wrap{#q1 summary=\"Why are the tree operations pure functions instead of changes in place?\"}\nThey can be tested without React, can't leave the state half-changed, and give a new tree that React can compare by reference.\n:::\n\n:::wrap{#q2 summary=\"What is the divider rule, and what is it good for?\"}\nMoving divider *i* changes only children *i* and *i+1*. Nothing else moves, and React can skip everything else.\n:::\n\n:::wrap{#q3 summary=\"What happens to a group of two when one leaf closes?\"}\nThe other leaf replaces the group. The tree stays small, with no groups of one.\n:::",
+        "x": 1950,
+        "y": 0,
+        "parentId": "c7one-l8",
+        "width": 430
+      },
+      {
+        "id": "c7one-l8-check-2",
+        "kind": "note",
+        "text": "## More questions\n\n:::wrap{#q4 summary=\"Why do the functions return the same reference when nothing changed?\"}\nSo React can stop there: the same reference means there is nothing to render.\n:::\n\n:::wrap{#q5 summary=\"What is PRIMARY_WINDOW_ID for?\"}\nA transparent slot that keeps a region free for the full-size canvas behind the panels.\n:::",
+        "x": 1950,
+        "y": 375,
+        "parentId": "c7one-l8",
+        "width": 430
+      },
+      {
+        "id": "c7one-l8-scheme-ui",
+        "kind": "note",
+        "text": "**`DynamicPanels`**\n\nshows the tree, reports events",
+        "x": 0,
+        "y": 190,
+        "parentId": "c7one-l8-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l8-scheme-provider",
+        "kind": "note",
+        "text": "**`WindowProvider`**\n\nholds the tree, saves it",
+        "x": 430,
+        "y": 190,
+        "parentId": "c7one-l8-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l8-scheme-split",
+        "kind": "note",
+        "text": "**`splitLeafInTree`**",
+        "x": 860,
+        "y": 0,
+        "parentId": "c7one-l8-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l8-scheme-close",
+        "kind": "note",
+        "text": "**`closeLeafInTree`**",
+        "x": 860,
+        "y": 190,
+        "parentId": "c7one-l8-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l8-scheme-collapse",
+        "kind": "note",
+        "text": "**`collapseLeafInTree`**\n\nand `expandLeafInTree`",
+        "x": 860,
+        "y": 380,
+        "parentId": "c7one-l8-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l8-scheme-move",
+        "kind": "note",
+        "text": "**`moveDividerInTree`**",
+        "x": 430,
+        "y": 380,
+        "parentId": "c7one-l8-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l8-scheme-init",
+        "kind": "note",
+        "text": "**`initTree`**\n\nfrom the declared layout",
+        "x": 430,
+        "y": 0,
+        "parentId": "c7one-l8-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l9-idea",
+        "kind": "note",
+        "text": "# Level 9\n\n`AppShell` is a finished frame for apps built around one large canvas: a header on top, your content filling the screen, panels floating above it.\n\nThe subtle part is telling the canvas **which part of it is visible**.",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l9",
+        "width": 340
+      },
+      {
+        "id": "c7one-l9-files",
+        "kind": "note",
+        "text": "## Files\n\n- `panels/AppShell/AppShell.tsx`: the frame and the conversion\n- `panels/PrimaryBoundsContext.tsx`: both contexts and `usePrimaryBounds()`\n- `panels/AppShell/MobileBottomSheet.tsx`: the sheet on a phone",
+        "x": 0,
+        "y": 424,
+        "parentId": "c7one-l9",
+        "width": 340
+      },
+      {
+        "id": "c7one-l9-anatomy",
+        "kind": "note",
+        "text": "## Three layers\n\n1. A header bar with your `logo` and `headerActions`.\n2. Your `children`, filling the work area.\n3. Floating panels above, with one transparent slot.\n\n:::wrap{#clicks summary=\"Clicks go through the slot\"}\nThe transparent region ignores the pointer, so the canvas behind it gets it. The split button turns that back on for itself.\n:::",
+        "x": 490,
+        "y": 0,
+        "parentId": "c7one-l9",
+        "width": 340
+      },
+      {
+        "id": "c7one-l9-mobile",
+        "kind": "note",
+        "text": "## On a phone\n\nUp to 767 px wide, the panels become a tab bar at the bottom. A tab opens a sheet over the canvas, which stays visible.",
+        "x": 490,
+        "y": 375,
+        "parentId": "c7one-l9",
+        "width": 330
+      },
+      {
+        "id": "c7one-l9-bounds",
+        "kind": "note",
+        "text": "## Where is the visible part?\n\n`usePrimaryBounds()` gives `x`, `y`, `width`, `height` and `ready`, in the canvas's own coordinates.\n\n:::wrap{#not-window summary=\"Why not half of window.innerWidth\"}\nPanels cover part of the screen. The middle of the window isn't the middle of what the user sees.\n:::\n\n:::wrap{#ready summary=\"ready starts as false\"}\nUntil the slot has been measured once. Use your own size until then.\n:::",
+        "x": 980,
+        "y": 0,
+        "parentId": "c7one-l9",
+        "width": 350
+      },
+      {
+        "id": "c7one-l9-actions",
+        "kind": "note",
+        "text": "## headerActions is the way out\n\n`showSettings` and `showThemeSwitcher` are shortcuts for common buttons. Anything else goes into `headerActions`, so the list of props doesn't grow with every wish.",
+        "x": 980,
+        "y": 375,
+        "parentId": "c7one-l9",
+        "width": 330
+      },
+      {
+        "id": "c7one-l9-margin",
+        "kind": "note",
+        "text": "## One token, two looks\n\n`--split-margin`\n\n- `0px`: seamless splits.\n- more than 0: floating cards, with the canvas between them.\n\n:::wrap{#token-not-prop summary=\"Why it's a token and not a prop\"}\nIt belongs to the look, so presets, users and saving can change it, and CSS and JavaScript read the same value.\n:::",
+        "x": 1480,
+        "y": 0,
+        "parentId": "c7one-l9",
+        "width": 340
+      },
+      {
+        "id": "c7one-l9-check-1",
+        "kind": "note",
+        "text": "## Check yourself\n\n:::wrap{#q1 summary=\"Why does a full-size canvas need usePrimaryBounds instead of window.innerWidth?\"}\nPanels cover part of it. The hook gives the visible region in the canvas's own coordinates, so things can be centred where the user sees them.\n:::\n\n:::wrap{#q2 summary=\"What are the two contexts of the coordinate pipeline for?\"}\nOne hands a callback down to the slot, which reports its measured rectangle. The other hands the converted rectangle down to the canvas.\n:::",
+        "x": 1970,
+        "y": 0,
+        "parentId": "c7one-l9",
+        "width": 430
+      },
+      {
+        "id": "c7one-l9-check-2",
+        "kind": "note",
+        "text": "## More questions\n\n:::wrap{#q3 summary=\"What does --split-margin change, and why is it a token?\"}\nThe gap: 0 is seamless, more makes floating cards. As a token it's part of the look, so presets, users and saving can change it.\n:::\n\n:::wrap{#q4 summary=\"AppShell imports from about five areas. Why is that fine for it, but not for a capability?\"}\nIt's a composition, and wiring lower tiers together is its job. A capability must stay usable alone.\n:::",
+        "x": 1970,
+        "y": 375,
+        "parentId": "c7one-l9",
+        "width": 430
+      },
+      {
+        "id": "c7one-l9-scheme-slot",
+        "kind": "note",
+        "text": "**the transparent slot**\n\nwatched by `ResizeObserver`",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l9-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l9-scheme-setter",
+        "kind": "note",
+        "text": "**`PrimaryRectSetterContext`**\n\na callback handed down",
+        "x": 430,
+        "y": 0,
+        "parentId": "c7one-l9-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l9-scheme-convert",
+        "kind": "note",
+        "text": "**`handlePrimaryRect()`**\n\nminus the work area's origin",
+        "x": 860,
+        "y": 0,
+        "parentId": "c7one-l9-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l9-scheme-bounds",
+        "kind": "note",
+        "text": "**`PrimaryBoundsContext`**\n\nthe result handed down",
+        "x": 860,
+        "y": 190,
+        "parentId": "c7one-l9-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l9-scheme-canvas",
+        "kind": "note",
+        "text": "**your canvas**\n\n`usePrimaryBounds()`",
+        "x": 430,
+        "y": 190,
+        "parentId": "c7one-l9-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l10-idea",
+        "kind": "note",
+        "text": "# Level 10\n\nA **capability** is a whole feature with a name, a folder and its own import path. It builds on tiers 0 and 1 and imports **no other capability**.\n\nMarkdown is the model to learn from.",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-l10",
+        "width": 340
+      },
+      {
+        "id": "c7one-l10-files",
+        "kind": "note",
+        "text": "## Files\n\n- `markdown/Markdown.tsx`: the renderer and its three layouts\n- `markdown/elementMap.tsx`: the default look of every element\n- `markdown/sections.ts`: grouping by headings\n- `markdown/callouts.ts`: labels and alerts\n- `markdown/presets/`: the four presets\n- `scripts/check-boundaries.mjs`: enforces the rule",
+        "x": 0,
+        "y": 397,
+        "parentId": "c7one-l10",
+        "width": 520
+      },
+      {
+        "id": "c7one-l10-rule",
+        "kind": "note",
+        "text": "## Never import a sibling\n\nNot even a type. `check:boundaries` fails if one does.\n\n:::wrap{#meet summary=\"When two have to meet, the app connects them\"}\n```tsx\n<Markdown components={{\n  code: HighlightedCode\n}} />\n```\n\nMarkdown and code don't know each other.\n:::\n\n:::wrap{#why-rule summary=\"What the rule buys\"}\nEach can be used, understood or removed alone.\n:::",
+        "x": 670,
+        "y": 0,
+        "parentId": "c7one-l10",
+        "width": 350
+      },
+      {
+        "id": "c7one-l10-scoped",
+        "kind": "note",
+        "text": "## Its tokens stay local\n\nMarkdown's `--md-*` tokens go on **its wrapper**, not on `<html>`. Two texts with different presets fit on one page.\n\nColours still come from the theme.",
+        "x": 670,
+        "y": 375,
+        "parentId": "c7one-l10",
+        "width": 330
+      },
+      {
+        "id": "c7one-l10-structure",
+        "kind": "note",
+        "text": "## It understands structure\n\n`sections.ts` groups the text by headings. The same source becomes a page, cards or slides.\n\n:::wrap{#presets summary=\"The four presets\"}\n`document` and `article` flow, `conspect` makes cards, `slides` makes slides.\n:::",
+        "x": 1170,
+        "y": 0,
+        "parentId": "c7one-l10",
+        "width": 340
+      },
+      {
+        "id": "c7one-l10-pure",
+        "kind": "note",
+        "text": "## Logic apart from React\n\n`sections.ts` and `callouts.ts` are pure and tested alone. The renderer stays thin.\n\nIt's the same split as in [Level 8](#/c7one-l8).",
+        "x": 1170,
+        "y": 375,
+        "parentId": "c7one-l10",
+        "width": 330
+      },
+      {
+        "id": "c7one-l10-callouts",
+        "kind": "note",
+        "text": "## It understands meaning\n\n`**Theorem:** …` isn't just bold: it becomes a callout with an icon.\n\n:::wrap{#colon summary=\"The colon is required\"}\nSo ordinary bold text is never taken for a label.\n:::\n\n:::wrap{#alerts summary=\"GitHub alerts work too\"}\n`> [!NOTE]`, and the same for tip, important, warning and caution.\n:::",
+        "x": 1660,
+        "y": 0,
+        "parentId": "c7one-l10",
+        "width": 340
+      },
+      {
+        "id": "c7one-l10-list",
+        "kind": "note",
+        "text": "## What exists today\n\n- **Text:** `markdown`, `markdown-editor`, `code`\n- **Records:** `data`, `progression`, `todo-list`\n- **Space:** `canvas`, `whiteboard`, `graph`, `drawing`, `dnd`\n- **Numbers:** `charts`\n\nEach is an import path: `@levkobe/c7one-dev/data`.\n\n:::wrap{#notinger summary=\"Notinger is built from them\"}\nThe canvas you're looking at is `whiteboard`, the notes are `markdown`, and they are stored through `data`.\n:::",
+        "x": 1660,
+        "y": 375,
+        "parentId": "c7one-l10",
+        "width": 460
+      },
+      {
+        "id": "c7one-l10-check-1",
+        "kind": "note",
+        "text": "## Check yourself\n\n:::wrap{#q1 summary=\"What makes markdown a capability and not just a component?\"}\nIt's a named feature with its own folder, import path and contract. It builds only on tiers 0 and 1, and it interprets the text instead of mapping it tag by tag.\n:::\n\n:::wrap{#q2 summary=\"Which two ideas go beyond literal rendering, and where do they live?\"}\nStructure in `sections.ts`, meaning in `callouts.ts`.\n:::\n\n:::wrap{#q3 summary=\"Why are callouts.ts and sections.ts pure and tested apart?\"}\nThey can be tested without React while the renderer stays thin, as with the panel tree and its provider.\n:::",
+        "x": 2270,
+        "y": 0,
+        "parentId": "c7one-l10",
+        "width": 430
+      },
+      {
+        "id": "c7one-l10-check-2",
+        "kind": "note",
+        "text": "## More questions\n\n:::wrap{#q4 summary=\"How is a markdown preset like a token preset, and how does it differ?\"}\nBoth are named sets of token values. Markdown's land on its own wrapper instead of `<html>`, and they also choose a layout.\n:::\n\n:::wrap{#q5 summary=\"Which touchpoints does a new capability have?\"}\nIts folder with `types.ts`, the code and its door; a file in `src/entries/`; an entry in `tsup.config.ts`; a path in the `exports` of `package.json`; a re-export from `src/index.ts`, unless it brings a package that not everyone needs; tests; and a clean `check:boundaries`.\n:::",
+        "x": 2270,
+        "y": 375,
+        "parentId": "c7one-l10",
+        "width": 430
+      },
+      {
+        "id": "c7one-l10-scheme-app",
+        "kind": "note",
+        "text": "**the app**\n\nconnects capabilities",
+        "x": 430,
+        "y": 0,
+        "parentId": "c7one-l10-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l10-scheme-md",
+        "kind": "note",
+        "text": "**markdown**",
+        "x": 0,
+        "y": 190,
+        "parentId": "c7one-l10-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l10-scheme-code",
+        "kind": "note",
+        "text": "**code**",
+        "x": 860,
+        "y": 190,
+        "parentId": "c7one-l10-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l10-scheme-comp",
+        "kind": "note",
+        "text": "**components**\n\ntier 1",
+        "x": 430,
+        "y": 380,
+        "parentId": "c7one-l10-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-l10-scheme-base",
+        "kind": "note",
+        "text": "**tokens, i18n, utils**\n\ntier 0",
+        "x": 430,
+        "y": 570,
+        "parentId": "c7one-l10-scheme",
+        "width": 240
+      },
+      {
+        "id": "c7one-doors-rule",
+        "kind": "note",
+        "text": "## One door per room\n\nA folder is a **room**. Its **door** is the file named after it: `tokens/tokens.ts`, `Select/Select.tsx`.\n\nThe door exports what others may use. Everything else in the room is private.\n\n:::wrap{#read summary=\"To learn what an area offers, read only doors\"}\nStart at `src/index.ts` and go down. Open a room to learn how it works, never what it offers.\n:::",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-doors",
+        "width": 360
+      },
+      {
+        "id": "c7one-doors-exceptions",
+        "kind": "note",
+        "text": "## Exceptions\n\n- `src/index.ts` and `src/entries/` are the doors to the outside.\n- `capabilities/` is a shelf without a door, so each one is imported on its own.\n- `__tests__/` isn't a room.\n\n:::wrap{#enforced summary=\"Who checks it\"}\n`npm run check:boundaries`. An import that skips a door fails.\n:::",
+        "x": 560,
+        "y": 0,
+        "parentId": "c7one-doors",
+        "width": 360
+      },
+      {
+        "id": "c7one-doors-map",
+        "kind": "note",
+        "text": "## The rooms in `src/`\n\n- **`context/`**: provider, tokens, collections\n- **`components/`**: the six layers\n- **`settings/`**: the settings panel\n- **`panels/`**: the canvas\n- **`capabilities/`**: the features\n- **`i18n/`, `utils/`**: the services",
+        "x": 0,
+        "y": 375,
+        "parentId": "c7one-doors",
+        "width": 440
+      },
+      {
+        "id": "c7one-extend-free",
+        "kind": "note",
+        "text": "## Nearly free: data\n\n- **an app's token**: `token()` in `tokenDefinitions`\n- **a library token**: a line in `registry.ts`, one in `@theme`\n- **a theme, shape or preset**: one entry\n- **a collection**: one class\n- **another control**: `controlByType`",
+        "x": 0,
+        "y": 0,
+        "parentId": "c7one-extend",
+        "width": 440
+      },
+      {
+        "id": "c7one-extend-costly",
+        "kind": "note",
+        "text": "## Needs the library: kinds\n\n- **a component**: its file and its room's door\n- **a locale**: plural forms, a dictionary, the list\n- **a token type**: `token.ts` and its control\n- **a panel operation**: a pure function, the provider, a button\n- **a capability**: a folder, an entry, an export",
+        "x": 560,
+        "y": 0,
+        "parentId": "c7one-extend",
+        "width": 440
+      },
+      {
+        "id": "c7one-extend-sense",
+        "kind": "note",
+        "text": "## The pattern\n\n**Data is cheap to add. A new kind isn't**, because the compiler makes you handle it everywhere.\n\n:::wrap{#good summary=\"That is on purpose\"}\nForgetting a place is a compile error, not a surprise at runtime.\n:::",
+        "x": 0,
+        "y": 375,
+        "parentId": "c7one-extend",
+        "width": 360
+      }
+    ]
+  },
+  "links": {
+    "version": 1,
+    "data": [
+      {
+        "id": "c7one-l0-three-steps--l0-css",
+        "fromId": "c7one-l0-three-steps",
+        "toId": "c7one-l0-css",
+        "label": "step 2"
+      },
+      {
+        "id": "c7one-l0-three-steps--l0-provider",
+        "fromId": "c7one-l0-three-steps",
+        "toId": "c7one-l0-provider",
+        "label": "step 3"
+      },
+      {
+        "id": "c7one-l0-css--l0-plugin",
+        "fromId": "c7one-l0-css",
+        "toId": "c7one-l0-plugin",
+        "label": "needs"
+      },
+      {
+        "id": "c7one-l1-why-css--l1-inherit",
+        "fromId": "c7one-l1-why-css",
+        "toId": "c7one-l1-inherit"
+      },
+      {
+        "id": "c7one-l1-inherit--l1-two-sources",
+        "fromId": "c7one-l1-inherit",
+        "toId": "c7one-l1-two-sources"
+      },
+      {
+        "id": "c7one-l1-scheme-theme--l1-scheme-classes",
+        "fromId": "c7one-l1-scheme-theme",
+        "toId": "c7one-l1-scheme-classes",
+        "label": "default"
+      },
+      {
+        "id": "c7one-l1-scheme-provider--l1-scheme-inject",
+        "fromId": "c7one-l1-scheme-provider",
+        "toId": "c7one-l1-scheme-inject",
+        "label": "calls"
+      },
+      {
+        "id": "c7one-l1-scheme-inject--l1-scheme-html",
+        "fromId": "c7one-l1-scheme-inject",
+        "toId": "c7one-l1-scheme-html",
+        "label": "setProperty"
+      },
+      {
+        "id": "c7one-l1-scheme-html--l1-scheme-classes",
+        "fromId": "c7one-l1-scheme-html",
+        "toId": "c7one-l1-scheme-classes",
+        "label": "overrides the default"
+      },
+      {
+        "id": "c7one-l1-scheme-classes--l1-scheme-component",
+        "fromId": "c7one-l1-scheme-classes",
+        "toId": "c7one-l1-scheme-component",
+        "label": "resolved value"
+      },
+      {
+        "id": "c7one-l2-api--l2-layers",
+        "fromId": "c7one-l2-api",
+        "toId": "c7one-l2-layers",
+        "label": "setters write layer 4"
+      },
+      {
+        "id": "c7one-l2-scheme-registry--l2-scheme-provider",
+        "fromId": "c7one-l2-scheme-registry",
+        "toId": "c7one-l2-scheme-provider",
+        "label": "first"
+      },
+      {
+        "id": "c7one-l2-scheme-config--l2-scheme-provider",
+        "fromId": "c7one-l2-scheme-config",
+        "toId": "c7one-l2-scheme-provider",
+        "label": "then"
+      },
+      {
+        "id": "c7one-l2-scheme-storage--l2-scheme-provider",
+        "fromId": "c7one-l2-scheme-storage",
+        "toId": "c7one-l2-scheme-provider",
+        "label": "on top"
+      },
+      {
+        "id": "c7one-l2-scheme-provider--l2-scheme-inject",
+        "fromId": "c7one-l2-scheme-provider",
+        "toId": "c7one-l2-scheme-inject",
+        "label": "after each change"
+      },
+      {
+        "id": "c7one-l2-scheme-hook--l2-scheme-provider",
+        "fromId": "c7one-l2-scheme-hook",
+        "toId": "c7one-l2-scheme-provider",
+        "label": "reads and sets"
+      },
+      {
+        "id": "c7one-l2-scheme-provider--l2-scheme-storage",
+        "fromId": "c7one-l2-scheme-provider",
+        "toId": "c7one-l2-scheme-storage",
+        "label": "edits only"
+      },
+      {
+        "id": "c7one-l3-two-ways--l3-three",
+        "fromId": "c7one-l3-two-ways",
+        "toId": "c7one-l3-three",
+        "label": "used by"
+      },
+      {
+        "id": "c7one-l3-three--l3-dark",
+        "fromId": "c7one-l3-three",
+        "toId": "c7one-l3-dark",
+        "label": "themes"
+      },
+      {
+        "id": "c7one-l3-class--l3-extend",
+        "fromId": "c7one-l3-class",
+        "toId": "c7one-l3-extend",
+        "label": "passed to the provider"
+      },
+      {
+        "id": "c7one-l3-scheme-preset--l3-scheme-base",
+        "fromId": "c7one-l3-scheme-preset",
+        "toId": "c7one-l3-scheme-base",
+        "label": "extends the one above"
+      },
+      {
+        "id": "c7one-l3-scheme-full--l3-scheme-base",
+        "fromId": "c7one-l3-scheme-full",
+        "toId": "c7one-l3-scheme-base",
+        "label": "extends the one above"
+      },
+      {
+        "id": "c7one-l3-scheme-theme--l3-scheme-full",
+        "fromId": "c7one-l3-scheme-theme",
+        "toId": "c7one-l3-scheme-full",
+        "label": "extends the one above"
+      },
+      {
+        "id": "c7one-l3-scheme-shape--l3-scheme-full",
+        "fromId": "c7one-l3-scheme-shape",
+        "toId": "c7one-l3-scheme-full",
+        "label": "extends the one above"
+      },
+      {
+        "id": "c7one-l3-scheme-provider--l3-scheme-base",
+        "fromId": "c7one-l3-scheme-provider",
+        "toId": "c7one-l3-scheme-base",
+        "label": "creates each with the store"
+      },
+      {
+        "id": "c7one-l4-layers--l4-box-unit",
+        "fromId": "c7one-l4-layers",
+        "toId": "c7one-l4-box-unit",
+        "label": "layer 0"
+      },
+      {
+        "id": "c7one-l4-box-unit--l4-size",
+        "fromId": "c7one-l4-box-unit",
+        "toId": "c7one-l4-size",
+        "label": "both take it"
+      },
+      {
+        "id": "c7one-l4-scheme-w--l4-scheme-l",
+        "fromId": "c7one-l4-scheme-w",
+        "toId": "c7one-l4-scheme-l",
+        "label": "5 imports 4"
+      },
+      {
+        "id": "c7one-l4-scheme-l--l4-scheme-c",
+        "fromId": "c7one-l4-scheme-l",
+        "toId": "c7one-l4-scheme-c",
+        "label": "4 imports 3"
+      },
+      {
+        "id": "c7one-l4-scheme-c--l4-scheme-s",
+        "fromId": "c7one-l4-scheme-c",
+        "toId": "c7one-l4-scheme-s",
+        "label": "3 imports 2"
+      },
+      {
+        "id": "c7one-l4-scheme-s--l4-scheme-e",
+        "fromId": "c7one-l4-scheme-s",
+        "toId": "c7one-l4-scheme-e",
+        "label": "2 imports 1"
+      },
+      {
+        "id": "c7one-l4-scheme-e--l4-scheme-p",
+        "fromId": "c7one-l4-scheme-e",
+        "toId": "c7one-l4-scheme-p",
+        "label": "1 imports 0"
+      },
+      {
+        "id": "c7one-l5-t--l5-tn",
+        "fromId": "c7one-l5-t",
+        "toId": "c7one-l5-tn",
+        "label": "with a number"
+      },
+      {
+        "id": "c7one-l6-lists--l6-sample",
+        "fromId": "c7one-l6-lists",
+        "toId": "c7one-l6-sample",
+        "label": "each preset"
+      },
+      {
+        "id": "c7one-l6-control--l6-replace",
+        "fromId": "c7one-l6-control",
+        "toId": "c7one-l6-replace",
+        "label": "swap it"
+      },
+      {
+        "id": "c7one-l6-scheme-slider--l6-scheme-set",
+        "fromId": "c7one-l6-scheme-slider",
+        "toId": "c7one-l6-scheme-set",
+        "label": "drag"
+      },
+      {
+        "id": "c7one-l6-scheme-set--l6-scheme-state",
+        "fromId": "c7one-l6-scheme-set",
+        "toId": "c7one-l6-scheme-state",
+        "label": "adds an edit"
+      },
+      {
+        "id": "c7one-l6-scheme-state--l6-scheme-inject",
+        "fromId": "c7one-l6-scheme-state",
+        "toId": "c7one-l6-scheme-inject",
+        "label": "effect"
+      },
+      {
+        "id": "c7one-l6-scheme-inject--l6-scheme-html",
+        "fromId": "c7one-l6-scheme-inject",
+        "toId": "c7one-l6-scheme-html",
+        "label": "writes"
+      },
+      {
+        "id": "c7one-l6-scheme-html--l6-scheme-paint",
+        "fromId": "c7one-l6-scheme-html",
+        "toId": "c7one-l6-scheme-paint",
+        "label": "var()"
+      },
+      {
+        "id": "c7one-l7-tree--l7-thin",
+        "fromId": "c7one-l7-tree",
+        "toId": "c7one-l7-thin",
+        "label": "resized by"
+      },
+      {
+        "id": "c7one-l8-model--l8-divider",
+        "fromId": "c7one-l8-model",
+        "toId": "c7one-l8-divider",
+        "label": "rule 1"
+      },
+      {
+        "id": "c7one-l8-model--l8-close",
+        "fromId": "c7one-l8-model",
+        "toId": "c7one-l8-close",
+        "label": "rule 3"
+      },
+      {
+        "id": "c7one-l8-scheme-ui--l8-scheme-provider",
+        "fromId": "c7one-l8-scheme-ui",
+        "toId": "c7one-l8-scheme-provider",
+        "label": "user events"
+      },
+      {
+        "id": "c7one-l8-scheme-init--l8-scheme-provider",
+        "fromId": "c7one-l8-scheme-init",
+        "toId": "c7one-l8-scheme-provider",
+        "label": "first tree"
+      },
+      {
+        "id": "c7one-l8-scheme-provider--l8-scheme-split",
+        "fromId": "c7one-l8-scheme-provider",
+        "toId": "c7one-l8-scheme-split",
+        "label": "split"
+      },
+      {
+        "id": "c7one-l8-scheme-provider--l8-scheme-close",
+        "fromId": "c7one-l8-scheme-provider",
+        "toId": "c7one-l8-scheme-close",
+        "label": "close"
+      },
+      {
+        "id": "c7one-l8-scheme-provider--l8-scheme-collapse",
+        "fromId": "c7one-l8-scheme-provider",
+        "toId": "c7one-l8-scheme-collapse",
+        "label": "minimize"
+      },
+      {
+        "id": "c7one-l8-scheme-provider--l8-scheme-move",
+        "fromId": "c7one-l8-scheme-provider",
+        "toId": "c7one-l8-scheme-move",
+        "label": "drag"
+      },
+      {
+        "id": "c7one-l9-anatomy--l9-bounds",
+        "fromId": "c7one-l9-anatomy",
+        "toId": "c7one-l9-bounds",
+        "label": "the slot is measured"
+      },
+      {
+        "id": "c7one-l9-anatomy--l9-mobile",
+        "fromId": "c7one-l9-anatomy",
+        "toId": "c7one-l9-mobile",
+        "label": "small screen"
+      },
+      {
+        "id": "c7one-l9-scheme-slot--l9-scheme-setter",
+        "fromId": "c7one-l9-scheme-slot",
+        "toId": "c7one-l9-scheme-setter",
+        "label": "rect in the window"
+      },
+      {
+        "id": "c7one-l9-scheme-setter--l9-scheme-convert",
+        "fromId": "c7one-l9-scheme-setter",
+        "toId": "c7one-l9-scheme-convert",
+        "label": "calls"
+      },
+      {
+        "id": "c7one-l9-scheme-convert--l9-scheme-bounds",
+        "fromId": "c7one-l9-scheme-convert",
+        "toId": "c7one-l9-scheme-bounds",
+        "label": "rect in the canvas"
+      },
+      {
+        "id": "c7one-l9-scheme-bounds--l9-scheme-canvas",
+        "fromId": "c7one-l9-scheme-bounds",
+        "toId": "c7one-l9-scheme-canvas",
+        "label": "reads"
+      },
+      {
+        "id": "c7one-l10-structure--l10-pure",
+        "fromId": "c7one-l10-structure",
+        "toId": "c7one-l10-pure",
+        "label": "is pure"
+      },
+      {
+        "id": "c7one-l10-scheme-app--l10-scheme-md",
+        "fromId": "c7one-l10-scheme-app",
+        "toId": "c7one-l10-scheme-md",
+        "label": "uses"
+      },
+      {
+        "id": "c7one-l10-scheme-app--l10-scheme-code",
+        "fromId": "c7one-l10-scheme-app",
+        "toId": "c7one-l10-scheme-code",
+        "label": "passes HighlightedCode"
+      },
+      {
+        "id": "c7one-l10-scheme-md--l10-scheme-comp",
+        "fromId": "c7one-l10-scheme-md",
+        "toId": "c7one-l10-scheme-comp",
+        "label": "imports the one below"
+      },
+      {
+        "id": "c7one-l10-scheme-code--l10-scheme-comp",
+        "fromId": "c7one-l10-scheme-code",
+        "toId": "c7one-l10-scheme-comp",
+        "label": "imports the one below"
+      },
+      {
+        "id": "c7one-l10-scheme-comp--l10-scheme-base",
+        "fromId": "c7one-l10-scheme-comp",
+        "toId": "c7one-l10-scheme-base",
+        "label": "imports the one below"
+      },
+      {
+        "id": "c7one-l0--l1",
+        "fromId": "c7one-l0",
+        "toId": "c7one-l1"
+      },
+      {
+        "id": "c7one-l1--l2",
+        "fromId": "c7one-l1",
+        "toId": "c7one-l2"
+      },
+      {
+        "id": "c7one-l2--l3",
+        "fromId": "c7one-l2",
+        "toId": "c7one-l3"
+      },
+      {
+        "id": "c7one-l3--l4",
+        "fromId": "c7one-l3",
+        "toId": "c7one-l4"
+      },
+      {
+        "id": "c7one-l4--l5",
+        "fromId": "c7one-l4",
+        "toId": "c7one-l5"
+      },
+      {
+        "id": "c7one-l5--l6",
+        "fromId": "c7one-l5",
+        "toId": "c7one-l6"
+      },
+      {
+        "id": "c7one-l6--l7",
+        "fromId": "c7one-l6",
+        "toId": "c7one-l7"
+      },
+      {
+        "id": "c7one-l7--l8",
+        "fromId": "c7one-l7",
+        "toId": "c7one-l8"
+      },
+      {
+        "id": "c7one-l8--l9",
+        "fromId": "c7one-l8",
+        "toId": "c7one-l9"
+      },
+      {
+        "id": "c7one-l9--l10",
+        "fromId": "c7one-l9",
+        "toId": "c7one-l10"
+      }
+    ]
+  }
+}

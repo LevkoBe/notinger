@@ -150,7 +150,7 @@ Everywhere: Ctrl + Z and Ctrl + Shift + Z undo and redo, Ctrl + F finds.
 
 ## 9. Backup
 
-Everything lives in this browser on this device. Settings has **Export** (one file with all notes and links) and **Import**, which replaces what's there and can be undone.
+Everything lives in this browser on this device. Settings has **Export** (one file with all notes and links) and **Import**, which adds a file's notes to the open canvas as a new idea. It never changes the notes that are there, and can be undone.
 
 ## 10. Not planned
 

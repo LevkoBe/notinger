@@ -35,14 +35,4 @@ describe("backup", () => {
     expect(reopenedCopy.current().notes).toEqual(notes);
     expect(reopenedCopy.current().links).toEqual(links);
   });
-
-  it("replaces what was there, and one undo brings it back", async () => {
-    const emptyBackup = fileContentOf(await openNotebook("empty"));
-    const notebook = await openNotebookWithLinkedIdea("replaced");
-    const { notes, links } = notebook.current();
-    act(() => void notebook.current().backup.restoreBackup(emptyBackup));
-    expect([notebook.current().notes, notebook.current().links]).toEqual([[], []]);
-    act(() => notebook.current().history.undo());
-    expect([notebook.current().notes, notebook.current().links]).toEqual([notes, links]);
-  });
 });
