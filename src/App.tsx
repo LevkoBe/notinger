@@ -1,8 +1,19 @@
 import { AppShell } from "@levkobe/c7one-dev";
-import { AppSettings, FindButton, HistoryButtons, OpenView, PlaceBreadcrumb, SaveFailureToast, useFindOpening } from "./views/views";
+import {
+  AppSettings,
+  ExportReminder,
+  FindButton,
+  HistoryButtons,
+  OpenView,
+  PlaceBreadcrumb,
+  SaveFailureToast,
+  useFindOpening,
+  useNotebookExport,
+} from "./views/views";
 
 export function App() {
   const findOpening = useFindOpening();
+  const notebookExport = useNotebookExport();
   return (
     <AppShell
       logo={<PlaceBreadcrumb />}
@@ -10,10 +21,11 @@ export function App() {
         <>
           <FindButton {...findOpening} />
           <HistoryButtons />
+          <ExportReminder {...notebookExport} />
         </>
       }
       showSettings
-      settingsRenderAppSettings={() => <AppSettings />}
+      settingsRenderAppSettings={() => <AppSettings notebookExport={notebookExport} />}
     >
       <OpenView {...findOpening} />
       <SaveFailureToast />

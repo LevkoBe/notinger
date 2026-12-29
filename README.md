@@ -30,7 +30,7 @@ So you read the main thought first and go deeper only where you want to.
 
 **Protected:** text is saved while you type, even if you close the tab in the middle of a word. Every action can be undone. If a save fails, the app says so. It was measured with 10,000 notes, and stays quick up to about 2,000.
 
-**Not protected:** the notes exist **once, in one browser, on one computer**. Clearing the browser's data deletes them. There's no sync and no trash, and undo ends when the page is closed. **So export a backup every week you write.**
+**Not protected:** the notes exist **once, in one browser, on one computer**. Clearing the browser's data deletes them. There's no sync and no trash, and undo ends when the page is closed. **So export a backup every week you write.** A button beside the settings reminds you.
 
 Your notes never leave your computer. The numbers, the risks and the ways out are in [docs/limits.md](docs/limits.md).
 

@@ -1,8 +1,9 @@
 import { Box, Label, LocaleSelect } from "@levkobe/c7one-dev";
 import { appLocales, useI18n } from "../i18n/i18n";
 import { BackupSettings } from "./BackupSettings";
+import type { NotebookExport } from "./useNotebookExport";
 
-export function AppSettings() {
+export function AppSettings({ notebookExport }: { notebookExport: NotebookExport }) {
   const { t } = useI18n();
   return (
     <Box flow="column" width="fill" className="gap-6">
@@ -10,7 +11,7 @@ export function AppSettings() {
         <Label>{t("locale.label")}</Label>
         <LocaleSelect locales={appLocales} />
       </Box>
-      <BackupSettings />
+      <BackupSettings {...notebookExport} />
     </Box>
   );
 }

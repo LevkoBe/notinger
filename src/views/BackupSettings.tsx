@@ -1,10 +1,11 @@
 import { useId, useState, type ChangeEvent } from "react";
-import { Body, Box, Button, dayKeyOf, downloadJson, FileInput, hashHrefOf, Icon, Label, ModalClose, parseJsonOrNull, useHashRoute } from "@levkobe/c7one-dev";
+import { Body, Box, Button, FileInput, hashHrefOf, Icon, Label, ModalClose, parseJsonOrNull, useHashRoute } from "@levkobe/c7one-dev";
 import { Download } from "lucide-react";
 import { useNotebookCommands } from "../commands/commands";
-import { useBackup, useIsLoaded, useRow } from "../data/data";
+import { useBackup, useRow } from "../data/data";
 import { canvasIdShowing } from "../derived/derived";
 import { useI18n } from "../i18n/i18n";
+import type { NotebookExport } from "./useNotebookExport";
 
 interface ImportedIdea {
   id: string;
@@ -44,15 +45,12 @@ function ImportResult({ importedIdea }: { importedIdea: ImportedIdea | null }) {
   );
 }
 
-export function BackupSettings() {
+export function BackupSettings({ canExport, exportNotes }: NotebookExport) {
   const { t } = useI18n();
-  const isLoaded = useIsLoaded();
-  const { readBackup } = useBackup();
   const importIntoOpenCanvas = useImportIntoOpenCanvas();
   const [importedIdea, setImportedIdea] = useState<ImportedIdea | null>();
   const fileInputId = useId();
 
-  const exportBackup = () => downloadJson(readBackup(), `notinger-${dayKeyOf(new Date())}.json`);
   const importChosenFile = async ({ target }: ChangeEvent<HTMLInputElement>) => {
     const file = target.files?.[0];
     if (!file) return;
@@ -64,7 +62,7 @@ export function BackupSettings() {
     <Box flow="column" width="fill" className="gap-3">
       <Label>{t("backup.title")}</Label>
       <Body muted>{t("backup.description")}</Body>
-      <Button size="sm" variant="secondary" disabled={!isLoaded} onClick={exportBackup}>
+      <Button size="sm" variant="secondary" disabled={!canExport} onClick={exportNotes}>
         <Icon icon={Download} />
         {t("backup.export")}
       </Button>
@@ -73,7 +71,7 @@ export function BackupSettings() {
       <FileInput
         id={fileInputId}
         accept="application/json"
-        disabled={!isLoaded}
+        disabled={!canExport}
         error={importedIdea === null}
         onChange={(event) => void importChosenFile(event)}
       />

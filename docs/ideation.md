@@ -8,7 +8,7 @@ Raw thoughts, unsorted.
 
 ## Issues
 
-- [ ] Nothing reminds you to export, and the notes have only one copy → iteration 1.
+- [ ] The notes have only one copy. The app reminds you to export after a week, but it still depends on you → automatic backup.
 - [ ] "Open every level" on a very large notebook (from about 5,000 notes) can keep the app from starting. [The way out](limits.md#locked-out).
 - [ ] The same note edited in two tabs: the last save wins, without a warning.
 - [ ] No trash: a deletion is final once the page is closed.
@@ -25,8 +25,9 @@ Raw thoughts, unsorted.
 
 **First, for safety.** This is the first change to how notes are stored.
 
-- [ ] Show "last export: 12 days ago" on the settings button when it's been long.
-- [ ] Give the stored tables a `version` and a `migrate`, and test them with an old backup.
+- [x] Show "last export: 12 days ago" when it's been long: a button beside the settings that exports.
+- [x] Test that notes stored and exported today (version 1) still open after every change to the tables.
+- [ ] Raise the tables' `version` with the first change to them, with a `migrate` if old notes need converting.
 
 **Databases.** A third kind of thing on a canvas, next to note and idea: rows with columns you define yourself.
 

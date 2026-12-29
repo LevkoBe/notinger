@@ -50,6 +50,8 @@ export const en = {
   "backup.title": "Backup",
   "backup.description": "Your notes live only in this browser. Export them now and then, and keep the file somewhere safe.",
   "backup.export": "Export notes",
+  "backup.lastExport.one": "Last export: {count} day ago",
+  "backup.lastExport.other": "Last export: {count} days ago",
   "backup.importLabel": "Import a file",
   "backup.wrongFile": "This file isn't a Notinger backup. Nothing was changed.",
   "backup.importDescription": "Its notes arrive inside a new idea on the open canvas. Your own notes don't change.",

@@ -8,7 +8,7 @@ What can go wrong, at what size, and what to do about it. Measured on 2026-12-27
 
 | | Risk | Do now | Fix in the app |
 | --- | --- | --- | --- |
-| 1 | **The notes have one copy, in one browser.** Clearing site data, a lost browser profile, a broken disk or a new computer deletes them. Nothing reminds you to export. | Export every week you write, to a folder that is synced or on another disk. | Automatic backup to a folder you choose once. Simpler first step: show "last export: 12 days ago". |
+| 1 | **The notes have one copy, in one browser.** Clearing site data, a lost browser profile, a broken disk or a new computer deletes them. After a week without an export, a button beside the settings reminds you. | Export every week you write, to a folder that is synced or on another disk. | Automatic backup to a folder you choose once. |
 | 2 | **"Open every level" can lock you out.** It opens every idea at once, and the app remembers that. From about 5,000 notes the app then fails to start. The notes are safe. | Below 1,000 notes, ignore this. Above, select a few ideas before pressing Ctrl + Shift + `+`. [How to get back in](#locked-out). | Limit how many ideas open at once. |
 | 3 | **Two tabs overwrite each other.** If the same note is being edited in two tabs, the last save wins and the other text disappears without a warning. | Edit a note in one tab only. Different notes in different tabs are fine. | Warn when a note changes elsewhere while you edit it. |
 | 4 | **Deleting is final once the page is closed.** Undo lives in memory, and there is no trash. A deleted idea takes everything inside with it. | Undo before closing. Later, only a backup helps: import it and move the lost notes out of the new idea. | A trash. |
@@ -70,6 +70,7 @@ Beyond 10,000 notes nothing was measured. All notes are kept in memory (about 13
 ## Small known gaps
 
 - The backup holds notes and links. Settings and what is open or closed aren't in it.
+- The reminder knows that a file was offered for download, not that you kept it.
 - Images aren't stored. A markdown image is only an address, so it disappears when the site removes it.
 - Closing the tab at the very moment of a huge change (several MB, such as a large import) isn't protected as typing is.
 - A link to a deleted idea stays in the text, dimmed.
@@ -78,7 +79,7 @@ Beyond 10,000 notes nothing was measured. All notes are kept in memory (about 13
 
 | Change | Risk | Rule |
 | --- | --- | --- |
-| The table fields in `src/data/schema.ts` | Existing notes no longer match the code. | Raise the table's `version` and add `migrate`. Export first. Neither exists yet, so the first change is the one to be careful with. |
+| The table fields in `src/data/schema.ts` | Existing notes no longer match the code. | Raise the table's `version` and add `migrate`. Export first. `olderNotebooks.test.tsx` checks that notes from version 1 still open; never edit `notebookAtVersion1.ts` to make it pass. |
 | The port, or `localhost` | The app opens empty. | See the [README](../README.md#dont-change-the-port). |
 | The database name `notinger` in `src/main.tsx` | The app opens empty. | Don't rename it, even when the app gets its final name. |
 | The library | `c7one-dev` is linked, not a fixed version, so its next build reaches the app at once. | After a library build, run `npm run test` and `npm run build` here. |

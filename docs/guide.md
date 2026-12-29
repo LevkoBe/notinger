@@ -58,6 +58,7 @@ Ctrl + F searches this canvas and everything inside its ideas. Enter goes to the
 Settings (the gear) → scroll down to *Backup*.
 
 - **Export notes** saves everything into `notinger-<date>.json`. The *Export* button at the top of the settings is for colours and shapes, not for notes.
+- **The reminder:** a week after the last export, a button beside the gear says how long ago it was. Click it to export. Until the first export, it says *Export notes*. It counts exports made in this browser.
 - **Import a file** adds its notes to the open canvas, inside a new idea. Your own notes don't change, and one undo removes them again.
 - **After losing everything:** import the last file on the empty canvas, then right-click the new idea → *Unwrap*.
 
@@ -121,6 +122,7 @@ Run `npm run test` first. Lines marked **T** are covered by it at least in part,
 
 **Backup**
 
+- [ ] In the private window, write the first note → *Export notes* appears beside the gear. Click it → a file is saved and the button leaves. **T**
 - [ ] Import `README.md` → "This file isn't a Notinger backup", and nothing changes. **T**
 - [ ] Export, then import that file → a new idea with a copy of everything. Undo → it's gone. **T**
 
