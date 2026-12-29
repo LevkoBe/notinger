@@ -1,0 +1,137 @@
+# Guide
+
+How to use Notinger, and at the end, [how to check that everything works](#check-everything).
+
+## First five minutes
+
+1. Double-click empty space and write something. Press Escape.
+2. Write a second note, and drag from a dot on the first one's edge to the second. Now they're linked.
+3. Drag over empty space around both, and press Ctrl + −. Type a few words and press Enter. You've made an **idea**.
+4. Click the idea to look inside. Close it with the ✕.
+5. Double-click empty space, paste a long text, press Escape, then Enter. It opens as a **document**.
+6. Press Ctrl + E to edit. Select a sentence, press Ctrl + −, type a summary, press Enter.
+7. Press Ctrl + E again. The sentence is now its summary. Click it.
+
+That's the whole app: write, connect, wrap, open.
+
+## Canvas
+
+- **Write:** double-click empty space. Double-click a note to edit it. A note left empty disappears.
+- **Move around:** the wheel scrolls, Ctrl + wheel zooms, Space + drag moves the canvas.
+- **Select:** click, or drag over empty space. Move with the mouse or the arrow keys. Drag a side edge to change the width.
+- **Link:** drag from a dot on a note's edge to another note. Click a line and press Enter to label it.
+- **Copy and paste** keeps links and arrangement. Text from elsewhere becomes a note.
+- **Right-click** shows every command with its keys.
+
+## Ideas
+
+An idea is a group of notes behind a summary. It's a canvas of its own.
+
+- **Wrap:** select notes, Ctrl + −. In the summary, Enter saves and Escape cancels.
+- **Look inside:** click it. You can edit in there. Several can be open at once.
+- **Go in:** select it and press Enter. Escape goes back up; so does the browser's Back button.
+- **Unwrap:** right-click → *Unwrap*. The notes return to this canvas.
+- One closed idea by itself is already wrapped, so Ctrl + − leaves it alone. Select a note with it to go one level deeper.
+- A line with a number, like `2×`, stands for several links to notes inside.
+
+## Documents
+
+Select a note and press Enter. A document is always in one of two modes, and Ctrl + E switches:
+
+- **Interact** is for reading. A click opens and closes wraps. The text can't change.
+- **Edit** is for writing. The toolbar formats the selected text, and its last button explains markdown.
+
+Escape leads from Edit to Interact, and from there to the canvas. One undo on the canvas takes back a whole editing session.
+
+## Wraps in text
+
+- **Make one** in Edit: select text, Ctrl + −, type the summary, press Enter. Wraps can lie inside wraps.
+- **Remove one:** place the cursor in it and press Ctrl + − again.
+- **Make it an idea:** in Interact, right-click the wrap → *Turn into an idea*. The text moves to a new idea beside the note and leaves a link.
+
+## Find
+
+Ctrl + F searches this canvas and everything inside its ideas. Enter goes to the next match and opens the ideas on the way. The `.*` button switches to regular expressions. In a document, it searches that text only.
+
+## Backup
+
+Settings (the gear) → scroll down to *Backup*.
+
+- **Export notes** saves everything into `notinger-<date>.json`. The *Export* button at the top of the settings is for colours and shapes, not for notes.
+- **Import a file** adds its notes to the open canvas, inside a new idea. Your own notes don't change, and one undo removes them again.
+- **After losing everything:** import the last file on the empty canvas, then right-click the new idea → *Unwrap*.
+
+## Keys
+
+| Keys | On a canvas | In a document |
+| --- | --- | --- |
+| Ctrl + − | Close the selected idea, or wrap the selection. Nothing selected: zoom out | Edit: wrap or unwrap. Interact: close the focused wrap |
+| Ctrl + + | Open the selected idea. Nothing selected: zoom in | Interact: open the focused wrap |
+| Ctrl + Shift + − / + | Close or open every level | Interact: close or open every wrap |
+| Enter | Open the note or idea; label the link | |
+| Escape | Clear the selection, then go up one level | Edit → Interact → canvas |
+| Ctrl + E | | Switch Edit and Interact |
+| Ctrl + B / I / K | | Bold, italic, link |
+| Ctrl + Shift + 8 / 7 / 9 | | List, numbered list, checklist |
+| Ctrl + C / X / V, Delete | Copy, cut, paste, delete | As in any text |
+| Ctrl + Z, Ctrl + Shift + Z | Undo, redo | Undo, redo |
+| Ctrl + F | Find | Find |
+
+The `=` key works as `+`.
+
+## Check everything
+
+About 15 minutes, after a larger change or a library update. Every line was tried in the real app by a script on 2026-12-29 and worked. How the themes look is for your eyes.
+
+**Before you start:** export your notes. Then use a private browser window: it has its own empty Notinger and forgets it when closed.
+
+Run `npm run test` first. Lines marked **T** are covered by it at least in part, so look at how they feel rather than whether they work.
+
+**Canvas**
+
+- [ ] Write three notes, one with `**bold**` → bold is shown.
+- [ ] Zoom with Ctrl + wheel, move with Space + drag → no jumps.
+- [ ] Link the notes in a row, and label one line → the label is on the line.
+- [ ] Delete the middle note → its lines go too. Undo → the note and both lines are back. **T**
+- [ ] Copy two linked notes and paste → the copy has its own line. **T**
+- [ ] Reload → everything is where it was.
+
+**Ideas**
+
+- [ ] Wrap two notes that are both linked to a third → one line, marked `2×`. **T**
+- [ ] Click the idea → its notes are inside. Move one → only that one moves.
+- [ ] Unwrap → same arrangement, both lines back. Undo → wrapped again. **T**
+- [ ] Wrap an idea together with a note, press Ctrl + Shift + `+` → both levels open. With Shift + `−` → both close. **T**
+- [ ] Enter an idea, then Escape → you're one level up.
+
+**Documents**
+
+- [ ] Open a note with Enter → it's in Interact. Ctrl + E → Edit. **T**
+- [ ] Try each toolbar button twice → the second press undoes the first.
+- [ ] Type `- a`, Enter, `b`, Tab → the list continues, and `b` moves in.
+- [ ] Wrap a sentence, and a word inside it. In Interact, open the outer one, then the inner one → each opens by itself.
+- [ ] Turn a wrap into an idea → a link is left, and a click on it shows the idea. Undo → the wrap is back. **T**
+- [ ] Type a word and reload at once → the word is there. **T**
+- [ ] Edit, leave the document, undo once → the whole session is gone. **T**
+
+**Find** (import `seeds/c7one.json` first)
+
+- [ ] Search `persist` → three matches with their places. Enter → the idea around the match opens. **T**
+- [ ] Switch on `.*` and search `pers.st` → the same matches.
+
+**Backup**
+
+- [ ] Import `README.md` → "This file isn't a Notinger backup", and nothing changes. **T**
+- [ ] Export, then import that file → a new idea with a copy of everything. Undo → it's gone. **T**
+
+**Look**
+
+- [ ] Switch to three themes, and click the last one again to make it dark → notes, lines, wraps and the editor all follow.
+- [ ] Switch to Ukrainian → menus, buttons and messages are in Ukrainian. Theme and setting names stay in English for now.
+- [ ] Make the window as narrow as a phone → you can read, open and enter.
+
+Something fails? Add a line to *Issues* in [ideation.md](ideation.md).
+
+## The real test
+
+Take a conspect that is hard to read today and rebuild it here. Leave it for a week, then reopen it. The main thought should be clear from the top level alone, and any detail a few clicks away. Whatever got in the way belongs in the *Inbox* of [ideation.md](ideation.md), and matters more than anything planned there.

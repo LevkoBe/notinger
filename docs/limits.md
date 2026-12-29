@@ -14,7 +14,7 @@ What can go wrong, at what size, and what to do about it. Measured on 2026-12-27
 | 4 | **Deleting is final once the page is closed.** Undo lives in memory, and there is no trash. A deleted idea takes everything inside with it. | Undo before closing. Later, only a backup helps: import it and move the lost notes out of the new idea. | A trash. |
 | 5 | **The browser may be allowed to clear the notes** when the disk is nearly full. The app asks it not to, but ignores the answer. | Check once: in the app press F12, open Console, run `await navigator.storage.persisted()`. `true` is good. `false` makes risk 1 more important. | Show the answer next to the backup settings. |
 
-Of the fixes, 1 is worth doing before v3. The rest can wait for their size or for the first time they annoy you.
+The fixes are planned in [ideation.md](ideation.md): the reminder for 1 in iteration 1, the others in iteration 2.
 
 ## When it gets slow
 
@@ -84,11 +84,12 @@ Beyond 10,000 notes nothing was measured. All notes are kept in memory (about 13
 | The library | `c7one-dev` is linked, not a fixed version, so its next build reaches the app at once. | After a library build, run `npm run test` and `npm run build` here. |
 | Going back to older code | Older code refuses a newer backup, but opens newer tables as they are and may misread them. | Keep the export made before the change. |
 
-## What the next stages add
+## What the next iterations add
 
-- **v3, AI agents:** note text leaves the computer for the first time, and an API key has to be kept somewhere. A key in browser storage can be read by any script on the page. An agent can also change many notes at once, so each of its actions must be one undo step.
-- **v4, flash cards:** review dates must be stored, which is probably the first `version` and `migrate`. Wraps are identified by an id in the text, and text pasted from outside can bring the same id twice.
-- **v5, sketches and databases:** pictures are far larger than text. The space and memory numbers above stop being valid, and so does keeping everything in one backup file.
+- **Databases and formulas:** the first change to the stored tables, so the first `version` and `migrate`. An imported file can contain formulas, so they must never run as code.
+- **AI agents:** note text leaves the computer for the first time, and an API key has to be kept somewhere. A key in browser storage can be read by any script on the page. An agent can also change many notes at once, so each of its actions must be one undo step.
+- **Flash cards:** review dates must be stored. Wraps are identified by an id in the text, and text pasted from outside can bring the same id twice.
+- **Images and sketches:** pictures are far larger than text. The space and memory numbers above stop being valid, and so does keeping everything in one backup file.
 
 ## Locked out
 
@@ -102,4 +103,4 @@ Tested with 5,000 notes: the app didn't start within 12 seconds before, and star
 
 ## How it was measured
 
-The built app in Chromium through Playwright, with a separate browser profile, never the real notes. Risks 1 and 5 weren't reproduced: they follow from how browsers store data and from the code. The section about the next stages is a forecast.
+The built app in Chromium through Playwright, with a separate browser profile, never the real notes. Risks 1 and 5 weren't reproduced: they follow from how browsers store data and from the code. The section about the next iterations is a forecast.

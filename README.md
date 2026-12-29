@@ -1,6 +1,38 @@
 # Notinger
 
-A local note app for complex material: notes on an endless canvas, linked and wrapped into ideas. The plan is in [docs/plan/](docs/plan/). What can go wrong, and when it gets slow, is in [docs/limits.md](docs/limits.md).
+**A note app for material that is too complex for plain text.**
+
+Plain notes put everything on one level: the main thought, the details and the exceptions all look alike, and you have to hold all of it at once. Notinger gives notes two more dimensions:
+
+- **Space.** Notes lie on an endless canvas. Where something is, and what it's connected to, carries meaning.
+- **Depth.** Any part can be wrapped into a few words and opened again when you need the detail. A page of text becomes one sentence, and ten notes become one tag.
+
+So you read the main thought first and go deeper only where you want to.
+
+## What makes it different
+
+- **One operation for everything.** Select some text or a group of notes, press Ctrl + −, and give it a short summary. It works the same way at both sizes, and as deep as you like.
+- **Wrapping never breaks connections.** A line to a wrapped note goes to its tag instead. Unwrap it, and every line is back where it was.
+- **Look inside without leaving.** A click opens an idea in place, with its contents live. Enter goes all the way in.
+- **Notes are markdown.** You can copy them into any other app. There's a toolbar and a guide for those who don't know markdown.
+
+## Compared with others
+
+| | Good at | What Notinger does differently |
+| --- | --- | --- |
+| [Notion](https://www.notion.com/product/features) | Pages, databases, working together | Notes have a place, not only an order. Everything works without a connection; Notion opens only [downloaded pages offline](https://www.notion.com/help/use-pages-offline), and only in its desktop and phone apps. |
+| [Obsidian](https://obsidian.md/canvas) | Your notes as plain files, a canvas, many plugins | Closing a group into a summary is the core of the app. In Obsidian's canvas, folding groups comes [from plugins](https://community.obsidian.md/plugins/canvas-folding). |
+| [Miro](https://help.miro.com/hc/en-us/articles/360017730973-Structuring-board-content) | Boards for teams, with frames and groups | Made for one person studying: long texts, and levels inside the text itself. |
+
+**Choose one of them instead** if you need to share notes, use them on several devices, or have databases today. Obsidian is also the safer choice if you want every note as a file on your disk.
+
+## Can I trust it with my notes?
+
+**Protected:** text is saved while you type, even if you close the tab in the middle of a word. Every action can be undone. If a save fails, the app says so. It was measured with 10,000 notes, and stays quick up to about 2,000.
+
+**Not protected:** the notes exist **once, in one browser, on one computer**. Clearing the browser's data deletes them. There's no sync and no trash, and undo ends when the page is closed. **So export a backup every week you write.**
+
+Your notes never leave your computer. The numbers, the risks and the ways out are in [docs/limits.md](docs/limits.md).
 
 ## Run it
 
@@ -12,32 +44,21 @@ cd ../notinger && npm install
 npm run build && npm run preview
 ```
 
-Then open <http://localhost:7412>. While working on the app, use `npm run dev` instead: same address, same notes.
+Then open <http://localhost:7412>. While working on the app, use `npm run dev` instead: same address, same notes. `npm run test` runs the tests.
 
-`npm run test` runs the tests.
-
-## Use it
-
-- **Write:** double-click empty space, or right-click and choose *New note*. Notes are markdown. Double-click a note to edit it on the canvas. Text saves itself, and one undo takes back everything written in one go.
-- **Read and study:** select a note and press Enter to open it as a document. It is either *Interact* or *Edit*; Ctrl + E switches, Escape goes back. In Edit, the last toolbar button before the help wraps the selected text into a short summary. In Interact, click a summary to open it. Ctrl + Shift + `+` and `-` open and close all of them.
-- **Move a detail out:** in a document, right-click a wrap and choose *Turn into an idea*. The text moves to a new idea next to the note, and a link stays in its place. Click the link to peek inside.
-- **Link:** drag from a dot on a note's edge to another note.
-- **Wrap:** select notes and press Ctrl + −. They become one idea with a summary. Click it to peek inside, or press Enter to go in; Escape goes back up.
-- **Find:** press Ctrl + F. It searches this canvas and everything inside its ideas. Enter goes to the next match and opens the ideas on the way. In a document it searches that text only.
-- The right-click menu lists every command with its keys.
+**To get a first impression,** open the settings, scroll down to Backup, and import `seeds/c7one.json`: 184 notes about the C7ONE library, folded into levels.
 
 ## Don't change the port
 
-The notes live in the browser's storage, and that storage belongs to one exact address, port included. On any other port, or on `127.0.0.1` instead of `localhost`, Notinger opens empty, as if the notes were lost. They aren't: they are still at the old address.
+The browser keeps the notes for one exact address, port included. On another port, or on `127.0.0.1` instead of `localhost`, Notinger opens empty, as if the notes were lost. They're still at the old address.
 
-So the port is fixed in `vite.config.ts`, for `dev` and `preview` alike. If something else uses it, the start fails instead of moving to another port. Stop the other program and start again.
+So the port is fixed in `vite.config.ts`. If another program uses it, Notinger doesn't start: stop that program and try again. If the port ever has to change, export a backup first and import it at the new address.
 
-If the port ever has to change: **export a backup** in the settings first, change the port, then import the file at the new address.
+## Documents
 
-## Ready-made notes
-
-`seeds/` holds files to import. `c7one.json` is a conspectus of the C7ONE course: one idea per level, with schemes and questions. After the import the notes are yours to edit, and the file stays as it was.
-
-## Backup
-
-Settings → Backup. **Export notes** saves every note and link into one file, `notinger-<date>.json`. **Import a file** adds a file's notes to the canvas you have open, inside a new idea named after the file. Your own notes don't change, and one undo takes the import back. To restore a lost notebook, import its file on the empty first canvas, then right-click the new idea and choose *Unwrap*. The Export and Import buttons at the top of the settings are for the look only, not for notes. The notes exist only in this browser, so export now and then.
+| | |
+| --- | --- |
+| [docs/guide.md](docs/guide.md) | How to use it, and how to check that everything works |
+| [docs/ideation.md](docs/ideation.md) | What's next, known issues, ideas |
+| [docs/design.md](docs/design.md) | How it works inside, and why |
+| [docs/limits.md](docs/limits.md) | What can go wrong, and when it gets slow |
