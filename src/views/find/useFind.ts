@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useRows } from "../../data/data";
 import { matchesIn, recordTextByDatabaseOf, type Match } from "../../derived/derived";
+import { useI18n } from "../../i18n/i18n";
 
 const noMatches: readonly Match[] = [];
 
@@ -11,6 +12,7 @@ interface FindOptions {
 }
 
 export function useFind({ isOpen, canvasId, onGoTo }: FindOptions) {
+  const { locale } = useI18n();
   const notes = useRows("notes");
   const columns = useRows("columns");
   const records = useRows("records");
@@ -19,9 +21,9 @@ export function useFind({ isOpen, canvasId, onGoTo }: FindOptions) {
   const matches = useMemo(
     () =>
       isOpen && pattern
-        ? matchesIn(canvasId, { notes, recordTextByDatabase: recordTextByDatabaseOf(columns, records) }, pattern)
+        ? matchesIn(canvasId, { notes, recordTextByDatabase: recordTextByDatabaseOf(columns, records, locale) }, pattern)
         : noMatches,
-    [isOpen, pattern, canvasId, notes, columns, records],
+    [isOpen, pattern, canvasId, notes, columns, records, locale],
   );
   const currentIndex = matches.findIndex(({ note }) => note.id === currentNoteId);
   const goTo = (noteId: string) => {

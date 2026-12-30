@@ -18,7 +18,7 @@ const draftNoteId = "draft";
 let lastClippingInThisTab: CopiedClipping | undefined;
 
 export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOptions): CanvasScreen {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const notes = useRows("notes");
   const links = useRows("links");
   const readTables = useReadEveryTable();
@@ -42,7 +42,7 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
   }, [lastSelection, screenCanvasId, notes, links, openIdeas.peekWidthByIdea]);
 
   const copy = (ids: readonly string[]) => {
-    const clipping = clippingOf(ids, readTables());
+    const clipping = clippingOf(ids, readTables(), locale);
     if (clipping.notes.length > 0) lastClippingInThisTab = clipping;
     return clipping.markdown;
   };

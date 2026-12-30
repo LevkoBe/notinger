@@ -1,6 +1,16 @@
 import { defineSchema, field, table, type RowArrangement } from "@levkobe/c7one-dev/data";
 
-export const columnKinds = ["text", "number", "boolean", "choice", "date", "reference"] as const;
+export const columnKinds = [
+  "text",
+  "number",
+  "boolean",
+  "choice",
+  "textList",
+  "date",
+  "datetime",
+  "duration",
+  "reference",
+] as const;
 
 export type ColumnKind = (typeof columnKinds)[number];
 
@@ -34,7 +44,7 @@ export const schema = defineSchema({
       referencedDatabaseId: field.ref("notes").optional(),
       position: field.number(),
     },
-    { version: 2 },
+    { version: 3 },
   ),
   records: table(
     {

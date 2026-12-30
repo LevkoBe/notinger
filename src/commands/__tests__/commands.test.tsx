@@ -109,7 +109,7 @@ describe("copy and paste", () => {
   it("pastes under new ids, with links, contents and arrangement", () => {
     const idea = wrap(a, b);
     const { notes, links } = notebook.current();
-    const clipping = clippingOf([idea, c], notebook.current());
+    const clipping = clippingOf([idea, c], notebook.current(), "en");
     const pastedIds = notebook.perform(({ commands }) => commands.paste(undefined, clipping, { x: 1000, y: 2000 }));
 
     const originalIds = new Set(notes.map(({ id }) => id));
@@ -133,7 +133,7 @@ describe("copy and paste", () => {
 
   it("leaves out links to notes that weren't copied, and is one step to undo", () => {
     const before = tables();
-    const clipping = clippingOf([a], notebook.current());
+    const clipping = clippingOf([a], notebook.current(), "en");
     notebook.perform(({ commands }) => commands.paste(undefined, clipping, { x: 0, y: 0 }));
     expect(notebook.current().links).toHaveLength(2);
     expect(notebook.current().notes).toHaveLength(4);

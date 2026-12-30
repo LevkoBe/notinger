@@ -42,7 +42,8 @@ Raw thoughts, unsorted.
 
 - [x] Create one, name it, add columns: text, number, yes/no, choice, date.
 - [x] A column that refers to another database.
-- [ ] The other field kinds of `lib`. `EditableTable` doesn't edit those yet.
+- [x] More types: date and time, tags, duration.
+- [ ] Later: repeat (once there is a calendar), colour and icon. `EditableTable` edits them already; each is a few lines.
 - [x] Shown as a table on the canvas; opened full-screen like a document.
 - [x] A second view: a board, grouped by a choice column (`lib`: `Board`).
 - [x] Sort and filter, remembered in named views.

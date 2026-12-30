@@ -6,6 +6,7 @@ import { openNotebook } from "../../__tests__/testNotebook";
 import type { NotebookTables } from "../data";
 import { backupAtVersion1, schemaAtVersion1 } from "./notebookAtVersion1";
 import { backupAtVersion2, schemaAtVersion2 } from "./notebookAtVersion2";
+import { backupWithBoards, schemaWithBoards } from "./notebookWithBoards";
 import { backupWithReferences, schemaWithReferences } from "./notebookWithReferences";
 import { backupWithViews, schemaWithViews } from "./notebookWithViews";
 
@@ -23,6 +24,7 @@ const olderNotebooks: OlderNotebook[] = [
   { name: "version 2, with a database", schema: schemaAtVersion2, backup: backupAtVersion2 },
   { name: "version 2, with a reference column and no views", schema: schemaWithReferences, backup: backupWithReferences },
   { name: "version 2, with views and no order of rows", schema: schemaWithViews, backup: backupWithViews },
+  { name: "version 2, with a board and an order of rows", schema: schemaWithBoards, backup: backupWithBoards },
 ];
 
 async function storeNotebook(databaseName: string, { schema, backup }: OlderNotebook) {

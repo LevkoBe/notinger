@@ -19,15 +19,17 @@ interface DatabaseViewProps extends FindOpening {
 }
 
 function useFoundRows(database: OpenDatabase, arrangedRows: readonly Row[], isFindOpen: boolean) {
+  const { locale } = useI18n();
   const { columns, records, labelByRecordId } = database;
   const [pattern, setPattern] = useState<RegExp | null>(null);
   const activePattern = isFindOpen ? pattern : null;
   const foundRows = useMemo(() => {
     if (!activePattern) return arrangedRows;
-    const foundRecords = records.filter((record) => hasNonEmptyMatch(recordText(record, columns, labelByRecordId), activePattern));
+    const context = { labelByRecordId, locale };
+    const foundRecords = records.filter((record) => hasNonEmptyMatch(recordText(record, columns, context), activePattern));
     const foundIds = new Set(foundRecords.map(({ id }) => id));
     return arrangedRows.filter(({ id }) => foundIds.has(id));
-  }, [activePattern, arrangedRows, records, columns, labelByRecordId]);
+  }, [activePattern, arrangedRows, records, columns, labelByRecordId, locale]);
   return { foundRows, isSearching: activePattern !== null, setPattern };
 }
 

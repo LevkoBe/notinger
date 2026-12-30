@@ -105,7 +105,7 @@ describe("the order of rows", () => {
 
   it("is kept by a copy, its markdown table and an exported file", async () => {
     move("d", "before", "a");
-    const clipping = clippingOf([databaseId], notebook.current());
+    const clipping = clippingOf([databaseId], notebook.current(), "en");
     expect([...clipping.markdown.matchAll(/^\| ([a-d]) /gm)].map(([, name]) => name).join("")).toBe("dabc");
     const [copyId] = notebook.perform(({ commands }) => commands.paste(undefined, clipping, { x: 900, y: 0 }));
     expect(namesIn(copyId, columnsOf(copyId, notebook.current().columns)[0].id)).toBe("dabc");

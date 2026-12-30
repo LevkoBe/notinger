@@ -81,7 +81,7 @@ describe("a database", () => {
   });
 
   it("is copied with its own columns and rows", () => {
-    const clipping = clippingOf([databaseId], notebook.current());
+    const clipping = clippingOf([databaseId], notebook.current(), "en");
     const [copyId] = notebook.perform(({ commands }) => commands.paste(undefined, clipping, { x: 900, y: 0 }));
     const copiedColumns = columnsOf(copyId, notebook.current().columns);
     const [copiedRecord] = records().filter((record) => record.databaseId === copyId);
@@ -91,14 +91,14 @@ describe("a database", () => {
   });
 
   it("is copied to other programs as a markdown table", () => {
-    expect(clippingOf([databaseId], notebook.current()).markdown).toBe(
+    expect(clippingOf([databaseId], notebook.current(), "en").markdown).toBe(
       "# Expenses\n\n| What | Amount | Kind |\n| --- | --- | --- |\n| Milk \\| bread | 40 |  |",
     );
   });
 
   it("is found by the text in its rows", () => {
     const { notes, columns: allColumns, records: allRecords } = notebook.current();
-    const searched = { notes, recordTextByDatabase: recordTextByDatabaseOf(allColumns, allRecords) };
+    const searched = { notes, recordTextByDatabase: recordTextByDatabaseOf(allColumns, allRecords, "en") };
     expect(matchesIn(undefined, searched, /bread/gu).map(({ note }) => note.id)).toEqual([databaseId]);
     expect(matchesIn(undefined, searched, /butter/gu)).toEqual([]);
   });

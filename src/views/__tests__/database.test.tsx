@@ -77,6 +77,30 @@ it("adds a reference column, picks a row by its name and opens the other databas
   await waitFor(() => expect(location.hash).toBe(`#/${shopsId}`));
 });
 
+it("adds a tags column, fills a cell in a dialog and keeps it after reopening", async () => {
+  const app = await openApp("with tags");
+  const id = app.perform(({ commands }) => commands.createDatabase(undefined, { x: 0, y: 0 }, "What"));
+  await app.goTo(id);
+  fireEvent.click(screen.getByRole("button", { name: "Add a column" }));
+  fireEvent.change(screen.getByRole("textbox", { name: "Name" }), { target: { value: "Labels" } });
+  await pickOption("Type", "Tags");
+  fireEvent.click(await screen.findByRole("button", { name: "Save" }));
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+
+  fireEvent.click(within(cells()[1]).getByRole("button"));
+  const input = await screen.findByRole("textbox", { name: "Labels" });
+  fireEvent.change(input, { target: { value: "home" } });
+  press("Enter", {}, input);
+  fireEvent.click(screen.getByRole("button", { name: "Save" }));
+  await waitFor(() => expect(cells()[1].textContent).toBe("home"));
+  expect(location.hash).toBe(`#/${id}`);
+  await storageSettled();
+  app.close();
+
+  await openApp("with tags");
+  await waitFor(() => expect(cells()[1].textContent).toBe("home"));
+});
+
 it("sorts a view of its own, opens it again next time and leaves the first view alone", async () => {
   const app = await openApp("with two views");
   const id = app.perform(({ commands }) => commands.createDatabase(undefined, { x: 0, y: 0 }, "What"));

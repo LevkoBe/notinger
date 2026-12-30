@@ -65,25 +65,25 @@ export function withNewIds({ notes, links, columns, records, views }: Clipping):
 
 type MarkdownTables = Pick<NotebookTables, "notes" | "columns" | "records">;
 
-export function markdownOf(ids: readonly string[], { notes, columns, records }: MarkdownTables): string {
-  const labelByRecordId = labelByRecordIdOf(referencedRecordsOf(columns, { columns, records }));
+export function markdownOf(ids: readonly string[], { notes, columns, records }: MarkdownTables, locale: string): string {
+  const context = { labelByRecordId: labelByRecordIdOf(referencedRecordsOf(columns, { columns, records })), locale };
   const blocksOf = (siblings: readonly Note[], headingLevel: number): string[] =>
     inReadingOrder(siblings).flatMap((note) => {
       if (note.kind === "note") return note.text;
       const heading = `${"#".repeat(Math.min(headingLevel, deepestHeading))} ${note.text || "…"}`;
       if (note.kind === "database") {
-        return [heading, markdownTableOf(columnsOf(note.id, columns), recordsOf(note.id, records), labelByRecordId)];
+        return [heading, markdownTableOf(columnsOf(note.id, columns), recordsOf(note.id, records), context)];
       }
       return [heading, ...blocksOf(notesOn(note.id, notes), headingLevel + 1)];
     });
   return blocksOf(notes.filter(({ id }) => ids.includes(id)), 1).join("\n\n");
 }
 
-export function clippingOf(ids: readonly string[], tables: NotebookTables): CopiedClipping {
+export function clippingOf(ids: readonly string[], tables: NotebookTables, locale: string): CopiedClipping {
   const { notes, links, columns, records, views } = tables;
   const contentIds = contentIdsOf(ids, notes);
   return {
-    markdown: markdownOf(ids, tables),
+    markdown: markdownOf(ids, tables, locale),
     notes: notes.filter(({ id }) => contentIds.has(id)),
     links: links.filter(({ fromId, toId }) => contentIds.has(fromId) && contentIds.has(toId)),
     columns: columns.filter(({ databaseId }) => contentIds.has(databaseId)),

@@ -41,8 +41,8 @@ function createShop(name: string) {
 function shownText(databaseId: string, opened = notebook) {
   const { columns, records } = opened.current();
   const ownColumns = columnsOf(databaseId, columns);
-  const labels = labelByRecordIdOf(referencedRecordsOf(ownColumns, { columns, records }));
-  return recordsOf(databaseId, opened).map((record) => recordText(record, ownColumns, labels));
+  const labelByRecordId = labelByRecordIdOf(referencedRecordsOf(ownColumns, { columns, records }));
+  return recordsOf(databaseId, opened).map((record) => recordText(record, ownColumns, { labelByRecordId, locale: "en" }));
 }
 
 function createDatabase(name: string, x: number) {
@@ -52,7 +52,7 @@ function createDatabase(name: string, x: number) {
 }
 
 function copy(ids: string[]) {
-  const clipping = clippingOf(ids, notebook.current());
+  const clipping = clippingOf(ids, notebook.current(), "en");
   const copyIds = notebook.perform(({ commands }) => commands.paste(undefined, clipping, { x: 2000, y: 0 }));
   const copyNamed = (name: string) => copyIds.find((id) => notebook.noteById(id).text === name)!;
   return { expensesCopyId: copyNamed("Expenses"), shopsCopyId: copyNamed("Shops") };
@@ -134,8 +134,8 @@ describe("a reference column", () => {
 
   it("shows the name in a copied markdown table and is found by it", () => {
     const { notes, columns, records } = notebook.current();
-    expect(clippingOf([expensesId], notebook.current()).markdown).toContain("| Milk | Silpo |");
-    const searched = { notes, recordTextByDatabase: recordTextByDatabaseOf(columns, records) };
+    expect(clippingOf([expensesId], notebook.current(), "en").markdown).toContain("| Milk | Silpo |");
+    const searched = { notes, recordTextByDatabase: recordTextByDatabaseOf(columns, records, "en") };
     expect(byId(matchesIn(undefined, searched, /Silpo/gu).map(({ note }) => note))).toEqual(
       byId([shopsId, expensesId].map(notebook.noteById)),
     );
@@ -150,7 +150,7 @@ describe("a reference column", () => {
   });
 
   it("looks empty in a notebook that got its database without the referenced one", async () => {
-    const clipping = clippingOf([expensesId], notebook.current());
+    const clipping = clippingOf([expensesId], notebook.current(), "en");
     const other = await openNotebook();
     const [importedId] = other.perform(({ commands }) => commands.paste(undefined, clipping, { x: 0, y: 0 }));
     expect(shownText(importedId, other)).toEqual(["Milk"]);

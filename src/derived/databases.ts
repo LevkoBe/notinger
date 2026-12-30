@@ -1,5 +1,5 @@
 import { rememberedPerObject } from "@levkobe/c7one-dev";
-import { field, type EditableColumn, type ReferencedRow, type Row } from "@levkobe/c7one-dev/data";
+import { durationText, field, isIsoTime, localDateTimeText, type EditableColumn, type ReferencedRow, type Row } from "@levkobe/c7one-dev/data";
 import type { Column, DatabaseRecord, NotebookTables } from "../data/data";
 import type { ColumnKind } from "../data/schema";
 import { inPositionOrder } from "./positions";
@@ -9,7 +9,10 @@ const fieldByColumnKind = {
   number: () => field.number(),
   boolean: () => field.boolean(),
   choice: ({ choices = [] }: Column) => field.choice(choices),
+  textList: () => field.textList(),
   date: () => field.date(),
+  datetime: () => field.datetime(),
+  duration: () => field.duration(),
   reference: ({ referencedDatabaseId = "" }: Column) => field.ref(referencedDatabaseId),
 } satisfies Record<ColumnKind, (column: Column) => EditableColumn["field"]>;
 
@@ -63,14 +66,26 @@ function textOf(value: unknown): string {
   return typeof value === "string" || typeof value === "number" ? String(value) : "";
 }
 
-function cellText({ id, kind }: Column, { valueByColumnId }: DatabaseRecord, labelByRecordId: LabelByRecordId): string {
-  const text = textOf(valueByColumnId[id]);
-  return kind === "reference" ? (labelByRecordId.get(text) ?? "") : text;
+interface CellTextContext {
+  labelByRecordId: LabelByRecordId;
+  locale: string;
 }
 
-export function recordText(record: DatabaseRecord, columns: readonly Column[], labelByRecordId: LabelByRecordId): string {
+const cellTextByColumnKind: Partial<Record<ColumnKind, (value: unknown, context: CellTextContext) => string>> = {
+  textList: (value) => (Array.isArray(value) ? value.join(", ") : ""),
+  datetime: (value) => (isIsoTime(value) ? localDateTimeText(value).replace("T", " ") : ""),
+  duration: (value, { locale }) => (typeof value === "number" && value >= 0 ? durationText(value, locale) : ""),
+  reference: (value, { labelByRecordId }) => labelByRecordId.get(textOf(value)) ?? "",
+};
+
+function cellText({ id, kind }: Column, { valueByColumnId }: DatabaseRecord, context: CellTextContext): string {
+  const cellTextOf = cellTextByColumnKind[kind] ?? textOf;
+  return cellTextOf(valueByColumnId[id], context);
+}
+
+export function recordText(record: DatabaseRecord, columns: readonly Column[], context: CellTextContext): string {
   return columns
-    .map((column) => cellText(column, record, labelByRecordId))
+    .map((column) => cellText(column, record, context))
     .filter(Boolean)
     .join("\n");
 }
@@ -78,14 +93,15 @@ export function recordText(record: DatabaseRecord, columns: readonly Column[], l
 export function recordTextByDatabaseOf(
   columns: readonly Column[],
   records: readonly DatabaseRecord[],
+  locale: string,
 ): ReadonlyMap<string, string> {
   const databaseIds = [...new Set(columns.map(({ databaseId }) => databaseId))];
   const columnsByDatabase = new Map(databaseIds.map((databaseId) => [databaseId, columnsOf(databaseId, columns)]));
-  const labelByRecordId = labelByRecordIdOf(referencedRecordsOf(columns, { columns, records }));
+  const context = { labelByRecordId: labelByRecordIdOf(referencedRecordsOf(columns, { columns, records })), locale };
   const textByDatabase = new Map<string, string>();
   for (const record of records) {
     const textBefore = textByDatabase.get(record.databaseId) ?? "";
-    const text = recordText(record, columnsByDatabase.get(record.databaseId) ?? [], labelByRecordId);
+    const text = recordText(record, columnsByDatabase.get(record.databaseId) ?? [], context);
     textByDatabase.set(record.databaseId, `${textBefore}\n${text}`);
   }
   return textByDatabase;
@@ -102,11 +118,11 @@ function markdownRow(cells: readonly string[]): string {
 export function markdownTableOf(
   columns: readonly Column[],
   records: readonly DatabaseRecord[],
-  labelByRecordId: LabelByRecordId,
+  context: CellTextContext,
 ): string {
   const markdownCell = (column: Column, record: DatabaseRecord) => {
     const value = record.valueByColumnId[column.id];
-    return escapedForMarkdownCell(typeof value === "boolean" ? String(value) : cellText(column, record, labelByRecordId));
+    return escapedForMarkdownCell(typeof value === "boolean" ? String(value) : cellText(column, record, context));
   };
   return [
     markdownRow(columns.map(({ name }) => escapedForMarkdownCell(name))),

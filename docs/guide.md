@@ -59,12 +59,13 @@ A database is a table with columns you choose.
 - **Open it** with Enter, a double click or the button in its corner. Escape goes back.
 - **Rename it:** right-click → *Rename* on the canvas, or click its name at the top while it's open.
 - **Fill it:** click a cell and type. Enter saves, Escape cancels, Tab goes to the next cell. *Add a row* is below the table.
-- **Columns:** `+` adds one: text, number, yes or no, choice, date or reference. Click a column's name to edit, move or delete it.
+- **Columns:** `+` adds one: text, number, yes or no, choice, tags, date, date and time, duration or reference. Click a column's name to edit, move or delete it.
 - **Choices:** type a new one into a cell to add it to the column.
+- **Tags and durations** open in a small dialog. Tags: type one, press Enter, type the next. A duration is a number and a unit. *Save* keeps it, *Clear* empties the cell. Escape closes it, and asks first if you typed something.
 - **References** point to a row of another database: an expense to a shop. Choose the database in *Refers to*, then pick a row in the cell, or type a new name to add it there. A row is called by its first text column. Renaming it changes it everywhere. The column's menu opens the other database.
-- **Changing a type loses nothing:** values that don't fit look empty, and return when you change the type back. A reference keeps its type; delete the column to replace it.
+- **Changing a type loses nothing:** values that don't fit look empty, and return when you change the type back. A number becomes a duration in minutes. A reference keeps its type; delete the column to replace it.
 - **Copying two databases together** joins the copies to each other. Copying one keeps pointing to the original.
-- **Sort and filter** from a column's menu. Sorting works by one column, with empty cells last. A filter asks what fits the column's type: a text to contain, numbers or dates between two limits, yes or no, or some of the choices. Rows must match every filter. The line below the table says how many are hidden; *Show all* removes the filters.
+- **Sort and filter** from a column's menu. Sorting works by one column, with empty cells last. A filter asks what fits the column's type: a text or a tag to contain, numbers, dates or durations between two limits, yes or no, or some of the choices. Rows must match every filter. The line below the table says how many are hidden; *Show all* removes the filters.
 - **Rows stay put while you work.** An edited or new row keeps its place even if it no longer fits. The sort and filters apply again when you change them, switch to a view arranged differently or open the database again.
 - **Move a row** up or down from the `…` at its end. All views share this order, so it can't be changed while the view is sorted. New rows come last.
 - **Views** remember a sort and filters under a name, such as *Unpaid*. `+` above the table adds one, and `…` edits, moves or deletes the open one. All views show the same rows. The card on the canvas shows the rows of the first view, always as a table, and the database opens with the view you used last.
@@ -150,6 +151,8 @@ Run `npm run test` first. Lines marked **T** are covered by it at least in part,
 - [ ] Add a reference column to a second database, pick a row, then type a new name → the new row is in the other database. One undo takes back both. **T**
 - [ ] Rename the referenced row → the new name shows. Delete it → the cell is empty. Undo → the name is back. **T**
 - [ ] Copy both databases together and rename a row in the original → the copy keeps the old name. **T**
+- [ ] Add two tags, a duration of 1.5 hours and a date and time → "1 hr 30 min", and the time you chose. Find finds each of them. One undo takes back one edit. **T**
+- [ ] Click a card on a board, open its tags, press Escape → only the tags close. **T**
 - [ ] Change a number column to a date and back → empty, then the numbers again. **T**
 - [ ] Sort by a number, then filter by a yes-or-no column → the headings are marked, and the line below counts the hidden rows. **T**
 - [ ] Tick a box so that the row no longer fits → it stays. Open another view and come back → it's gone. **T**

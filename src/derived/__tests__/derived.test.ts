@@ -69,7 +69,7 @@ describe("markdownOf", () => {
       noteOf("inside", "DEEPER"),
       noteOf("other"),
     ];
-    expect(markdownOf(["below", "right", "left", "IDEA"], { notes: placed, columns: [], records: [] })).toBe(
+    expect(markdownOf(["below", "right", "left", "IDEA"], { notes: placed, columns: [], records: [] }, "en")).toBe(
       "left\n\nright\n\n# IDEA\n\n## DEEPER\n\ninside\n\nbelow",
     );
   });
