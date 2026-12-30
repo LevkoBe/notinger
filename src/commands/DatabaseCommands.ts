@@ -1,7 +1,7 @@
 import type { History, TableWriter } from "@levkobe/c7one-dev/data";
 import { copyWithoutKeys } from "@levkobe/c7one-dev";
 import type { Column, DatabaseRecord, NewColumn, NewDatabaseRecord, NotebookTables } from "../data/data";
-import { columnsOf, labelColumnOf, positionAfter } from "../derived/derived";
+import { columnsOf, labelColumnOf, positionAfter, positionBetween, recordsOf, type RowNeighbour } from "../derived/derived";
 import { swapPositions } from "./swapPositions";
 
 export interface DatabaseAccess {
@@ -13,12 +13,16 @@ export interface DatabaseAccess {
 
 export type ColumnSettings = Pick<Column, "name" | "kind"> & Partial<Pick<Column, "choices" | "referencedDatabaseId">>;
 
+function isNumbered({ position }: DatabaseRecord): boolean {
+  return position !== undefined;
+}
+
 export class DatabaseCommands {
   constructor(private readonly access: DatabaseAccess) {}
 
-  addColumn(databaseId: string, settings: ColumnSettings): void {
+  addColumn(databaseId: string, settings: ColumnSettings): string {
     const position = positionAfter(columnsOf(databaseId, this.columns));
-    this.access.columnTable.insert({ databaseId, ...settings, position });
+    return this.access.columnTable.insert({ databaseId, ...settings, position }).id;
   }
 
   changeColumn(id: string, settings: ColumnSettings): void {
@@ -41,8 +45,27 @@ export class DatabaseCommands {
     });
   }
 
-  addRecord(databaseId: string): void {
-    this.access.recordTable.insert({ databaseId, valueByColumnId: {} });
+  addRecord(databaseId: string, valueByColumnId: DatabaseRecord["valueByColumnId"] = {}): string {
+    const ownRecords = recordsOf(databaseId, this.records);
+    const position = ownRecords.some(isNumbered) ? positionAfter(ownRecords) : undefined;
+    return this.access.recordTable.insert({ databaseId, valueByColumnId, position }).id;
+  }
+
+  moveRecord(id: string, neighbour: RowNeighbour): void {
+    const record = this.recordById(id);
+    if (!record) return;
+    this.access.inOneStep(() => {
+      if (!recordsOf(record.databaseId, this.records).every(isNumbered)) this.numberRecords(record.databaseId);
+      if (this.positionNextTo(record, neighbour) === undefined) this.numberRecords(record.databaseId);
+      this.access.recordTable.update(id, { position: this.positionNextTo(record, neighbour) });
+    });
+  }
+
+  placeCard(id: string, columnId: string, choice: string | undefined, neighbour?: RowNeighbour): void {
+    this.access.inOneStep(() => {
+      this.setValue(id, columnId, choice);
+      if (neighbour) this.moveRecord(id, neighbour);
+    });
   }
 
   deleteRecord(id: string): void {
@@ -50,7 +73,7 @@ export class DatabaseCommands {
   }
 
   setValue(recordId: string, columnId: string, value: unknown): void {
-    const record = this.records.find(({ id }) => id === recordId);
+    const record = this.recordById(recordId);
     if (!record) return;
     const otherValues = copyWithoutKeys(record.valueByColumnId, [columnId]);
     const valueByColumnId = value === undefined ? otherValues : { ...otherValues, [columnId]: value };
@@ -75,9 +98,23 @@ export class DatabaseCommands {
     if (!labelColumn) return;
     this.access.inOneStep(() => {
       const { databaseId, id: labelColumnId } = labelColumn;
-      const referencedRecord = this.access.recordTable.insert({ databaseId, valueByColumnId: { [labelColumnId]: label } });
-      this.setValue(recordId, columnId, referencedRecord.id);
+      this.setValue(recordId, columnId, this.addRecord(databaseId, { [labelColumnId]: label }));
     });
+  }
+
+  private numberRecords(databaseId: string): void {
+    recordsOf(databaseId, this.records).forEach(({ id }, position) => this.access.recordTable.update(id, { position }));
+  }
+
+  private positionNextTo({ id: movedId, databaseId }: DatabaseRecord, { id, side }: RowNeighbour): number | undefined {
+    const otherRecords = recordsOf(databaseId, this.records).filter((record) => record.id !== movedId);
+    const neighbourIndex = otherRecords.findIndex((record) => record.id === id);
+    const nextIndex = side === "before" ? neighbourIndex : neighbourIndex + 1;
+    return positionBetween(otherRecords[nextIndex - 1]?.position, otherRecords[nextIndex]?.position);
+  }
+
+  private recordById(id: string): DatabaseRecord | undefined {
+    return this.records.find((record) => record.id === id);
   }
 
   private get columns(): readonly Column[] {

@@ -7,6 +7,7 @@ import {
   editableRowOf,
   labelByRecordIdOf,
   labelColumnOf,
+  recordsOf,
   viewsOf,
   type LabelByRecordId,
 } from "../../derived/derived";
@@ -45,10 +46,7 @@ export function useDatabase(databaseId: string): OpenDatabase {
     [columns, allColumns, referencedRecords, t],
   );
   const labelByRecordId = useMemo(() => labelByRecordIdOf(referencedRecords), [referencedRecords]);
-  const records = useMemo(
-    () => allRecords.filter((record) => record.databaseId === databaseId),
-    [databaseId, allRecords],
-  );
+  const records = useMemo(() => recordsOf(databaseId, allRecords), [databaseId, allRecords]);
   const editableRows = useMemo(() => records.map(editableRowOf), [records]);
   const views = useMemo(() => viewsOf(databaseId, allViews), [databaseId, allViews]);
   return { columns, records, labelByRecordId, editableColumns, editableRows, views };

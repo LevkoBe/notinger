@@ -12,6 +12,8 @@ const radixDependenciesWithEsModules = [
   "use-sidecar",
 ];
 
+const dndKitPackages = ["accessibility", "core", "sortable", "utilities"];
+
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
@@ -27,6 +29,7 @@ export default defineConfig({
     alias: [
       { find: "react-compiler-runtime", replacement: "react/compiler-runtime" },
       ...radixDependenciesWithEsModules.map((name) => ({ find: new RegExp(`^${name}$`), replacement: `${name}/dist/es2015/index.js` })),
+      ...dndKitPackages.map((name) => ({ find: `@dnd-kit/${name}`, replacement: `@dnd-kit/${name}/dist/${name}.esm.js` })),
     ],
     server: { deps: { inline: [/c7one-dev/] } },
   },

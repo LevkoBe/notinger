@@ -1,27 +1,34 @@
 import type { History, RowArrangement, TableWriter } from "@levkobe/c7one-dev/data";
 import type { NewView, NotebookTables, View } from "../data/data";
 import { defaultViewOf, positionAfter, storedViewsOf, viewsOf } from "../derived/derived";
+import type { DatabaseCommands } from "./DatabaseCommands";
 import { swapPositions } from "./swapPositions";
 
 export interface ViewAccess {
   readTables: () => NotebookTables;
   viewTable: TableWriter<View, NewView>;
   inOneStep: History["inOneStep"];
+  addColumn: DatabaseCommands["addColumn"];
+}
+
+export interface ViewSettings extends Pick<NewView, "name" | "kind" | "groupColumnId"> {
+  newGroupColumn?: { name: string; choices: string[] };
 }
 
 export class ViewCommands {
   constructor(private readonly access: ViewAccess) {}
 
-  addView(databaseId: string, name: string): string {
+  addView(databaseId: string, settings: ViewSettings): string {
     return this.access.inOneStep(() => {
       this.storeDefaultView(databaseId);
       const position = positionAfter(viewsOf(databaseId, this.views));
-      return this.access.viewTable.insert({ databaseId, name, arrangement: {}, position }).id;
+      const storedSettings = this.withGroupColumn(databaseId, settings);
+      return this.access.viewTable.insert({ databaseId, ...storedSettings, arrangement: {}, position }).id;
     });
   }
 
-  renameView(view: View, name: string): void {
-    this.change(view, { name });
+  changeView(view: View, settings: ViewSettings): void {
+    this.access.inOneStep(() => this.change(view, this.withGroupColumn(view.databaseId, settings)));
   }
 
   changeArrangement(view: View, arrangement: RowArrangement): void {
@@ -34,6 +41,11 @@ export class ViewCommands {
 
   deleteView(id: string): void {
     this.access.viewTable.remove(id);
+  }
+
+  private withGroupColumn(databaseId: string, { newGroupColumn, ...settings }: ViewSettings): Partial<NewView> {
+    if (!newGroupColumn) return settings;
+    return { ...settings, groupColumnId: this.access.addColumn(databaseId, { ...newGroupColumn, kind: "choice" }) };
   }
 
   private change({ id, databaseId }: View, changes: Partial<NewView>): void {

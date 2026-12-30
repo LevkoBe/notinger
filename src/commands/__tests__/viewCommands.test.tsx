@@ -1,7 +1,8 @@
 import type { RowArrangement } from "@levkobe/c7one-dev/data";
 import { beforeEach, describe, expect, it } from "vitest";
 import { byId, openNotebook } from "../../__tests__/testNotebook";
-import { clippingOf, columnsOf, viewsOf } from "../../derived/derived";
+import type { ViewSettings } from "../commands";
+import { clippingOf, columnsOf, groupColumnOf, viewsOf } from "../../derived/derived";
 
 let notebook: Awaited<ReturnType<typeof openNotebook>>;
 let databaseId: string;
@@ -10,7 +11,7 @@ let bigFirst: RowArrangement;
 const views = () => viewsOf(databaseId, notebook.current().views);
 const names = () => views().map(({ name }) => name);
 const undo = () => notebook.perform(({ history }) => history.undo());
-const addView = (name: string) => notebook.perform(({ viewCommands }) => viewCommands.addView(databaseId, name));
+const addView = (name: string) => notebook.perform(({ viewCommands }) => viewCommands.addView(databaseId, { name, kind: "table", groupColumnId: undefined }));
 const tables = () => {
   const { notes, columns, records, views: allViews } = notebook.current();
   return [notes, columns, records, allViews].map((rows) => byId<{ id: string }>(rows));
@@ -57,7 +58,7 @@ describe("the views of a database", () => {
   it("are renamed, moved and deleted, each in one undo step", () => {
     addView("Unpaid");
     const [first, second] = views();
-    expectOneUndoStep(() => notebook.perform(({ viewCommands }) => viewCommands.renameView(first, "All")));
+    expectOneUndoStep(() => notebook.perform(({ viewCommands }) => viewCommands.changeView(first, { name: "All", kind: "table", groupColumnId: undefined })));
     expectOneUndoStep(() => notebook.perform(({ viewCommands }) => viewCommands.swapViews(first, second)));
     expectOneUndoStep(() => notebook.perform(({ viewCommands }) => viewCommands.deleteView(first.id)));
     notebook.perform(({ viewCommands }) => viewCommands.swapViews(first, second));
@@ -88,6 +89,54 @@ describe("the views of a database", () => {
       filterByColumnId: { [copiedColumnId]: { type: "contains", text: "m" } },
     });
     expect(views()[0].arrangement).toEqual(bigFirst);
+  });
+
+  const statusBoard: ViewSettings = {
+    name: "By status",
+    kind: "board",
+    groupColumnId: undefined,
+    newGroupColumn: { name: "Status", choices: ["To do", "Done"] },
+  };
+  const statusColumn = () => notebook.current().columns.find(({ name }) => name === "Status");
+
+  it("create a board with a new column to group by, in one undo step", () => {
+    const addBoard = () => notebook.perform(({ viewCommands }) => viewCommands.addView(databaseId, statusBoard));
+    expectOneUndoStep(addBoard);
+    addBoard();
+    expect(statusColumn()).toMatchObject({ kind: "choice", choices: ["To do", "Done"], position: 1 });
+    expect(views()[1]).toMatchObject({ kind: "board", groupColumnId: statusColumn()!.id });
+  });
+
+  it("turn from a table into a board and back, keeping their arrangement", () => {
+    const [view] = views();
+    notebook.perform(({ viewCommands }) => viewCommands.changeArrangement(view, bigFirst));
+    expectOneUndoStep(() => notebook.perform(({ viewCommands }) => viewCommands.changeView(view, statusBoard)));
+    notebook.perform(({ viewCommands }) => viewCommands.changeView(view, statusBoard));
+    const groupColumnId = statusColumn()!.id;
+    expect(views()).toEqual([{ ...view, name: "By status", kind: "board", groupColumnId, arrangement: bigFirst }]);
+    notebook.perform(({ viewCommands }) => viewCommands.changeView(view, { name: "All", kind: "table", groupColumnId }));
+    expect(views()).toEqual([{ ...view, name: "All", kind: "table", groupColumnId, arrangement: bigFirst }]);
+  });
+
+  it("lose their grouping with its column, and undo brings it back", () => {
+    notebook.perform(({ viewCommands }) => viewCommands.addView(databaseId, statusBoard));
+    const groupColumn = () => groupColumnOf(views()[1], notebook.current().columns);
+    const column = statusColumn()!;
+    notebook.perform(({ databaseCommands }) => databaseCommands.deleteColumn(column));
+    expect(groupColumn()).toBeUndefined();
+    undo();
+    expect(groupColumn()).toEqual(column);
+    notebook.perform(({ databaseCommands }) => databaseCommands.changeColumn(column.id, { name: "Status", kind: "text" }));
+    expect(groupColumn()).toBeUndefined();
+  });
+
+  it("group a copied board by the copy's own column", () => {
+    notebook.perform(({ viewCommands }) => viewCommands.addView(databaseId, statusBoard));
+    const clipping = clippingOf([databaseId], notebook.current());
+    const [copyId] = notebook.perform(({ commands }) => commands.paste(undefined, clipping, { x: 900, y: 0 }));
+    const copiedColumn = columnsOf(copyId, notebook.current().columns)[1];
+    expect(viewsOf(copyId, notebook.current().views)[1].groupColumnId).toBe(copiedColumn.id);
+    expect(copiedColumn.id).not.toBe(statusColumn()!.id);
   });
 
   it("survive export and import", async () => {

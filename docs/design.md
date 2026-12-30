@@ -34,10 +34,12 @@ Five tables, in [schema.ts](../src/data/schema.ts), stored in the browser's Inde
 - **notes:** `kind` (note, idea or database), `text`, `parentId`, `x`, `y`, `width`. An idea's `text` is its summary, and its contents are the notes whose `parentId` it is. A database's `text` is its name. Without a parent, a note is on the first canvas.
 - **links:** `fromId`, `toId`, `label`.
 - **columns:** `databaseId`, `name`, `kind`, `choices`, `referencedDatabaseId`, `position`.
-- **records:** `databaseId`, `valueByColumnId`. The rows of a database.
-- **views:** `databaseId`, `name`, `arrangement` (the sort and the filters), `position`. A database without any shows one unnamed view. It is stored with its first change, so older notebooks needed no conversion.
+- **records:** `databaseId`, `valueByColumnId`, `position`. The rows of a database. They have no `position` until the first move, which numbers them all. After that, a moved row gets a number between its neighbours, so no other row changes.
+- **views:** `databaseId`, `name`, `kind` (table or board; none means table), `groupColumnId` (what a board is grouped by), `arrangement` (the sort and the filters), `position`. A database without any shows one unnamed view. It is stored with its first change, so older notebooks needed no conversion.
 
 Values are kept by the column's id, so renaming a column touches no row. Changing a column's type changes no value either: one that doesn't fit is shown as empty.
+
+A board stores nothing of its own: a card's column is the row's choice, and its place is the row's `position`. Deleting the column a board is grouped by leaves its id in the view, so undo brings the board back.
 
 A cell of a reference column keeps only the other row's id, and the name is looked up when shown. So renaming a row touches no other row, and deleting one leaves ids that show as empty until undo brings the row back. A column can't become a reference or stop being one, because its values would then be ids shown as text.
 
@@ -85,7 +87,7 @@ src/
 seeds/        ready-made notes to import
 ```
 
-From the library: `data` (tables, undo, backup, storage, `EditableTable`), `whiteboard` (on React Flow), `markdown` and its editor (on `marked` and CodeMirror), `useShortcuts`, `FindBar`.
+From the library: `data` (tables, undo, backup, storage, `EditableTable`, `RowCard`, `RowDialog`), `dnd` (`Board`), `whiteboard` (on React Flow), `markdown` and its editor (on `marked` and CodeMirror), `useShortcuts`, `FindBar`.
 
 ## Working on it
 

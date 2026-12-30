@@ -4,6 +4,10 @@ export const columnKinds = ["text", "number", "boolean", "choice", "date", "refe
 
 export type ColumnKind = (typeof columnKinds)[number];
 
+export const viewKinds = ["table", "board"] as const;
+
+export type ViewKind = (typeof viewKinds)[number];
+
 export const schema = defineSchema({
   notes: table(
     {
@@ -32,14 +36,23 @@ export const schema = defineSchema({
     },
     { version: 2 },
   ),
-  records: table({
-    databaseId: field.ref("notes"),
-    valueByColumnId: field.json<Record<string, unknown>>(),
-  }),
-  views: table({
-    databaseId: field.ref("notes"),
-    name: field.text().optional(),
-    arrangement: field.json<RowArrangement>(),
-    position: field.number(),
-  }),
+  records: table(
+    {
+      databaseId: field.ref("notes"),
+      valueByColumnId: field.json<Record<string, unknown>>(),
+      position: field.number().optional(),
+    },
+    { version: 2 },
+  ),
+  views: table(
+    {
+      databaseId: field.ref("notes"),
+      name: field.text().optional(),
+      kind: field.choice(viewKinds).optional(),
+      groupColumnId: field.ref("columns").optional(),
+      arrangement: field.json<RowArrangement>(),
+      position: field.number(),
+    },
+    { version: 2 },
+  ),
 });

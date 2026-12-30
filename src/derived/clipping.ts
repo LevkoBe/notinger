@@ -1,7 +1,7 @@
 import type { DatabaseRecord, Note, NotebookTables } from "../data/data";
 import { inReadingOrder, notesOn } from "./canvases";
 import { contentIdsOf } from "./contents";
-import { columnsOf, labelByRecordIdOf, markdownTableOf, referencedRecordsOf } from "./databases";
+import { columnsOf, labelByRecordIdOf, markdownTableOf, recordsOf, referencedRecordsOf } from "./databases";
 import { withRedirectedLinks } from "./textLinks";
 import { withRedirectedColumns } from "./views";
 
@@ -48,16 +48,17 @@ export function withNewIds({ notes, links, columns, records, views }: Clipping):
       const referencedDatabaseId = newIdById.get(column.referencedDatabaseId ?? "") ?? column.referencedDatabaseId;
       return [{ ...column, id: newColumnIdById.get(column.id)!, databaseId, referencedDatabaseId }];
     }),
-    records: records.flatMap(({ id, databaseId: oldDatabaseId, valueByColumnId }) => {
+    records: records.flatMap(({ id, databaseId: oldDatabaseId, valueByColumnId, position }) => {
       const databaseId = newIdById.get(oldDatabaseId);
       if (!databaseId) return [];
-      return [{ id: newRecordIdById.get(id)!, databaseId, valueByColumnId: withNewCellIds(valueByColumnId) }];
+      return [{ id: newRecordIdById.get(id)!, databaseId, valueByColumnId: withNewCellIds(valueByColumnId), position }];
     }),
     views: views.flatMap((view) => {
       const databaseId = newIdById.get(view.databaseId);
       if (!databaseId) return [];
       const arrangement = withRedirectedColumns(view.arrangement, newColumnIdById);
-      return [{ ...view, id: crypto.randomUUID(), databaseId, arrangement }];
+      const groupColumnId = newColumnIdById.get(view.groupColumnId ?? "");
+      return [{ ...view, id: crypto.randomUUID(), databaseId, arrangement, groupColumnId }];
     }),
   };
 }
@@ -71,8 +72,7 @@ export function markdownOf(ids: readonly string[], { notes, columns, records }: 
       if (note.kind === "note") return note.text;
       const heading = `${"#".repeat(Math.min(headingLevel, deepestHeading))} ${note.text || "…"}`;
       if (note.kind === "database") {
-        const ownRecords = records.filter(({ databaseId }) => databaseId === note.id);
-        return [heading, markdownTableOf(columnsOf(note.id, columns), ownRecords, labelByRecordId)];
+        return [heading, markdownTableOf(columnsOf(note.id, columns), recordsOf(note.id, records), labelByRecordId)];
       }
       return [heading, ...blocksOf(notesOn(note.id, notes), headingLevel + 1)];
     });

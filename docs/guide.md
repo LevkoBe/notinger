@@ -64,12 +64,18 @@ A database is a table with columns you choose.
 - **Copying two databases together** joins the copies to each other. Copying one keeps pointing to the original.
 - **Sort and filter** from a column's menu. Sorting works by one column, with empty cells last. A filter asks what fits the column's type: a text to contain, numbers or dates between two limits, yes or no, or some of the choices. Rows must match every filter. The line below the table says how many are hidden; *Show all* removes the filters.
 - **Rows stay put while you work.** An edited or new row keeps its place even if it no longer fits. The sort and filters apply again when you change them, switch to a view arranged differently or open the database again.
-- **Views** remember a sort and filters under a name, such as *Unpaid*. `+` above the table adds one, and `…` renames, moves or deletes the open one. All views show the same rows and columns. The card on the canvas shows the first view, and the database opens with the one you used last.
+- **Move a row** up or down from the `…` at its end. All views share this order, so it can't be changed while the view is sorted. New rows come last.
+- **Views** remember a sort and filters under a name, such as *Unpaid*. `+` above the table adds one, and `…` edits, moves or deletes the open one. All views show the same rows. The card on the canvas shows the rows of the first view, always as a table, and the database opens with the view you used last.
+- **A board** is a view that shows rows as cards, grouped by a choice column. In a new view, or in `…` → *Edit the view*, set *Show as* to *Board*. Without a choice column, it adds *Status* with *To do*, *Doing* and *Done*.
+  - Drag a card to another column to change its choice, or up and down to move the row. In a sorted view, dragging changes only the choice.
+  - Click a card to edit the whole row. `+` on a column adds a card there, and a right click deletes one.
+  - A card shows the row's name and the next three filled columns. Move the columns in a table to choose which.
+  - *Empty* appears while some card has no choice. To add or reorder the other columns, edit the choices of the column in a table.
 - **Copied into another program,** it becomes a markdown table.
 
 ## Find
 
-Ctrl + F searches this canvas and everything inside its ideas. Enter goes to the next match and opens the ideas on the way. The `.*` button switches to regular expressions. In a document, it searches that text only. In an open database, it shows only the rows with that text, out of those the open view shows.
+Ctrl + F searches this canvas and everything inside its ideas. Enter goes to the next match and opens the ideas on the way. The `.*` button switches to regular expressions. In a document, it searches that text only. In an open database, it shows only the rows or cards with that text, out of those the open view shows.
 
 ## Backup
 
@@ -146,6 +152,11 @@ Run `npm run test` first. Lines marked **T** are covered by it at least in part,
 - [ ] Tick a box so that the row no longer fits → it stays. Open another view and come back → it's gone. **T**
 - [ ] Add a view, sort it, leave and reopen the database → the same view is open. The first view is unchanged. **T**
 - [ ] Move that view to the left → the card on the canvas shows it.
+- [ ] Move a row up from its menu → every view shows the new order, also after a reload. Sort the view → *Move up* is disabled. **T**
+- [ ] Add a board to a database without a choice column → it brings *Status*. One undo takes back both. **T**
+- [ ] Drag a card to another column, between two cards → it stays there, and one undo returns it. By touch, hold the card first. **T**
+- [ ] Click a card, change a cell, press Escape while editing another → only that cell is cancelled. Escape again → the dialog closes. **T**
+- [ ] Delete the column the board is grouped by → the board says so. Undo → it's back. **T**
 - [ ] Ctrl + F in the database → only the matching rows. On the canvas → the database is found by a word in its rows. **T**
 - [ ] Wrap it, then delete the idea and undo → the database is back with its rows. **T**
 

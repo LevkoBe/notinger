@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it } from "vitest";
 import { imitateBrowser, openApp, press, stopImitatingBrowser, storageSettled } from "../../__tests__/testApp";
 
@@ -100,4 +100,65 @@ it("sorts a view of its own, opens it again next time and leaves the first view 
   fireEvent.mouseDown(screen.getByRole("tab", { name: "Table" }));
   await waitFor(() => expect(sortOf()).toBeNull());
   reopened.close();
+});
+
+it("makes a board that brings its own column, fills it, edits a row in its dialog and outlives its column", async () => {
+  const app = await openApp();
+  const id = app.perform(({ commands }) => commands.createDatabase(undefined, { x: 0, y: 0 }, "What"));
+  await app.goTo(id);
+  fireEvent.click(screen.getByRole("button", { name: "New view" }));
+  fireEvent.change(await screen.findByRole("textbox", { name: "Name" }), { target: { value: "By status" } });
+  await pickOption("Show as", "Board");
+  expect((await screen.findByRole("combobox", { name: "Grouped by" })).textContent).toContain("New column “Status”");
+  await waitFor(() => fireEvent.click(screen.getByRole("button", { name: "Save" })));
+
+  const column = (name: string) => document.querySelector<HTMLElement>(`[data-c7-board-column="${name}"]`)!;
+  await waitFor(() => expect(column("Doing")).not.toBeNull());
+  expect(column("").textContent).toContain("Untitled row");
+  fireEvent.click(within(column("Doing")).getByRole("button", { name: "Add a card" }));
+  const newCard = within(column("Doing")).getByRole("textbox");
+  fireEvent.change(newCard, { target: { value: "Pay rent" } });
+  press("Enter", {}, newCard);
+  await waitFor(() => expect(column("Doing").textContent).toContain("Pay rent"));
+
+  fireEvent.click(within(column("Doing")).getByText("Pay rent"));
+  const dialog = await screen.findByRole("dialog", { name: "Pay rent" });
+  fireEvent.click(within(within(dialog).getByRole("group", { name: "Status" })).getByRole("button"));
+  const done = await screen.findByRole("option", { name: "Done" });
+  fireEvent.mouseDown(done);
+  fireEvent.click(done);
+  await waitFor(() => expect(column("Done").textContent).toContain("Pay rent"));
+  press("Escape", {}, dialog);
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+
+  fireEvent.mouseDown(screen.getByRole("tab", { name: "Table" }));
+  press("Enter", {}, within(await screen.findByRole("columnheader", { name: "Status" })).getByRole("button"));
+  fireEvent.click(await screen.findByRole("menuitem", { name: "Delete the column" }));
+  await waitFor(() => expect(screen.queryByRole("columnheader", { name: "Status" })).toBeNull());
+  fireEvent.mouseDown(screen.getByRole("tab", { name: "By status" }));
+  expect(await screen.findByText(/grouped this board is gone/)).toBeTruthy();
+  app.perform(({ history }) => history.undo());
+  await waitFor(() => expect(column("Done").textContent).toContain("Pay rent"));
+});
+
+it("moves a row up from its menu, but not while the view is sorted", async () => {
+  const app = await openApp();
+  const id = app.perform(({ commands }) => commands.createDatabase(undefined, { x: 0, y: 0 }, "What"));
+  await app.goTo(id);
+  fireEvent.click(screen.getByRole("button", { name: "Add a row" }));
+  fireEvent.click(cells()[2]);
+  const input = screen.getByRole("textbox", { name: "What" });
+  fireEvent.change(input, { target: { value: "Milk" } });
+  press("Enter", {}, input);
+  const names = () => [cells()[0].textContent, cells()[2].textContent];
+  const openRowMenu = (index: number) => press("Enter", {}, screen.getAllByRole("button", { name: "Actions" })[index]);
+  openRowMenu(1);
+  fireEvent.click(await screen.findByRole("menuitem", { name: "Move up" }));
+  await waitFor(() => expect(names()).toEqual(["Milk", ""]));
+
+  press("Enter", {}, screen.getAllByRole("button", { name: "What" })[0]);
+  fireEvent.click(await screen.findByRole("menuitem", { name: "Sort ascending" }));
+  await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+  openRowMenu(1);
+  expect((await screen.findByRole("menuitem", { name: "Move up" })).getAttribute("aria-disabled")).toBe("true");
 });

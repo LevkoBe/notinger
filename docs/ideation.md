@@ -44,10 +44,11 @@ Raw thoughts, unsorted.
 - [x] A column that refers to another database.
 - [ ] The other field kinds of `lib`. `EditableTable` doesn't edit those yet.
 - [x] Shown as a table on the canvas; opened full-screen like a document.
-- [ ] A second view: a board, grouped by a choice column (`lib`: `Board`).
+- [x] A second view: a board, grouped by a choice column (`lib`: `Board`).
 - [x] Sort and filter, remembered in named views.
 - [x] Find searches the rows too. Inside a database, it filters them.
-- [ ] Rename a database while it's open, and move rows.
+- [x] Move rows, in one order for all views.
+- [ ] Rename a database while it's open.
 - [ ] Later: calendar and charts (`lib`: `Agenda`, `charts`).
 
 **Formulas.** Small definitions inside a note that calculate or show something:

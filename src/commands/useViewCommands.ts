@@ -1,10 +1,15 @@
 import { useMemo } from "react";
 import { useHistory, useReadEveryTable, useTable } from "../data/data";
+import { useDatabaseCommands } from "./useDatabaseCommands";
 import { ViewCommands } from "./ViewCommands";
 
 export function useViewCommands(): ViewCommands {
   const readTables = useReadEveryTable();
   const viewTable = useTable("views");
   const { inOneStep } = useHistory();
-  return useMemo(() => new ViewCommands({ readTables, viewTable, inOneStep }), [readTables, viewTable, inOneStep]);
+  const databaseCommands = useDatabaseCommands();
+  return useMemo(() => {
+    const addColumn = databaseCommands.addColumn.bind(databaseCommands);
+    return new ViewCommands({ readTables, viewTable, inOneStep, addColumn });
+  }, [readTables, viewTable, inOneStep, databaseCommands]);
 }

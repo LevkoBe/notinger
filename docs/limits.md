@@ -73,6 +73,7 @@ Beyond 10,000 notes nothing was measured. All notes are kept in memory (about 13
 - The reminder knows that a file was offered for download, not that you kept it.
 - Images aren't stored. A markdown image is only an address, so it disappears when the site removes it.
 - A database draws all its rows. With 1,000 it opens in about a second and saves a cell in 0.1 s. More wasn't measured.
+- A board draws all its cards. With 200, it opens in 0.2 s and dragging is smooth. With 1,000, it opens in 0.6 s, but picking up and dropping a card take about 0.3 s, and dragging stutters for moments of up to 0.3 s. A filter helps.
 - Closing the tab at the very moment of a huge change (several MB, such as a large import) isn't protected as typing is.
 - A link to a deleted idea stays in the text, dimmed.
 

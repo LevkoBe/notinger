@@ -8,13 +8,23 @@ export {
   editableRowOf,
   labelByRecordIdOf,
   labelColumnOf,
+  recordsOf,
   recordText,
   recordTextByDatabaseOf,
   referencedRecordsOf,
   type LabelByRecordId,
   type ReferencedRecord,
 } from "./databases";
-export { positionAfter } from "./positions";
+export {
+  boardCardsOf,
+  boardColumnsOf,
+  emptyBoardColumn,
+  groupColumnOf,
+  neighbourAt,
+  type RowNeighbour,
+  type RowOnBoard,
+} from "./board";
+export { positionAfter, positionBetween } from "./positions";
 export { defaultViewOf, storedViewsOf, viewsOf } from "./views";
 export { hasNonEmptyMatch, matchesIn, type Match } from "./matches";
 export { freePlaceOn, freePlaceRightOf, largestCardSteps, newDatabaseWidth, newNoteWidth } from "./places";

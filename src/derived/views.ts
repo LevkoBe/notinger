@@ -3,7 +3,15 @@ import type { View } from "../data/data";
 import { inPositionOrder } from "./positions";
 
 export function defaultViewOf(databaseId: string): View {
-  return { id: databaseId, databaseId, name: undefined, arrangement: {}, position: 0 };
+  return {
+    id: databaseId,
+    databaseId,
+    name: undefined,
+    kind: undefined,
+    groupColumnId: undefined,
+    arrangement: {},
+    position: 0,
+  };
 }
 
 export function storedViewsOf(databaseId: string, views: readonly View[]): View[] {

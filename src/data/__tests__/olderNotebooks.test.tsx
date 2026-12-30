@@ -7,6 +7,7 @@ import type { NotebookTables } from "../data";
 import { backupAtVersion1, schemaAtVersion1 } from "./notebookAtVersion1";
 import { backupAtVersion2, schemaAtVersion2 } from "./notebookAtVersion2";
 import { backupWithReferences, schemaWithReferences } from "./notebookWithReferences";
+import { backupWithViews, schemaWithViews } from "./notebookWithViews";
 
 type TableName = keyof NotebookTables;
 type Backup = Partial<Record<TableName, { version: number; data: readonly unknown[] }>>;
@@ -21,6 +22,7 @@ const olderNotebooks: OlderNotebook[] = [
   { name: "version 1", schema: schemaAtVersion1, backup: backupAtVersion1 },
   { name: "version 2, with a database", schema: schemaAtVersion2, backup: backupAtVersion2 },
   { name: "version 2, with a reference column and no views", schema: schemaWithReferences, backup: backupWithReferences },
+  { name: "version 2, with views and no order of rows", schema: schemaWithViews, backup: backupWithViews },
 ];
 
 async function storeNotebook(databaseName: string, { schema, backup }: OlderNotebook) {
