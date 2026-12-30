@@ -1,4 +1,4 @@
-import { defineSchema, field, table } from "@levkobe/c7one-dev/data";
+import { defineSchema, field, table, type RowArrangement } from "@levkobe/c7one-dev/data";
 
 export const columnKinds = ["text", "number", "boolean", "choice", "date", "reference"] as const;
 
@@ -35,5 +35,11 @@ export const schema = defineSchema({
   records: table({
     databaseId: field.ref("notes"),
     valueByColumnId: field.json<Record<string, unknown>>(),
+  }),
+  views: table({
+    databaseId: field.ref("notes"),
+    name: field.text().optional(),
+    arrangement: field.json<RowArrangement>(),
+    position: field.number(),
   }),
 });

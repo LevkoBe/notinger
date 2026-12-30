@@ -9,12 +9,15 @@ export type Column = RowOfTable<typeof schema, "columns">;
 export type NewColumn = NewRowOfTable<typeof schema, "columns">;
 export type DatabaseRecord = RowOfTable<typeof schema, "records">;
 export type NewDatabaseRecord = NewRowOfTable<typeof schema, "records">;
+export type View = RowOfTable<typeof schema, "views">;
+export type NewView = NewRowOfTable<typeof schema, "views">;
 
 export interface NotebookTables {
   notes: readonly Note[];
   links: readonly Link[];
   columns: readonly Column[];
   records: readonly DatabaseRecord[];
+  views: readonly View[];
 }
 
 export const {

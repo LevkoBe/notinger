@@ -17,6 +17,7 @@ const importedFile: Clipping = {
   ],
   columns: [],
   records: [],
+  views: [],
 };
 
 beforeEach(async () => {

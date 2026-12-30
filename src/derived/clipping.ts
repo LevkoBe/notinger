@@ -3,6 +3,7 @@ import { inReadingOrder, notesOn } from "./canvases";
 import { contentIdsOf } from "./contents";
 import { columnsOf, labelByRecordIdOf, markdownTableOf, referencedRecordsOf } from "./databases";
 import { withRedirectedLinks } from "./textLinks";
+import { withRedirectedColumns } from "./views";
 
 export type Clipping = NotebookTables;
 
@@ -16,7 +17,7 @@ function newIdByIdOf(rows: readonly { id: string }[]): Map<string, string> {
   return new Map(rows.map(({ id }) => [id, crypto.randomUUID()]));
 }
 
-export function withNewIds({ notes, links, columns, records }: Clipping): Clipping {
+export function withNewIds({ notes, links, columns, records, views }: Clipping): Clipping {
   const newIdById = newIdByIdOf(notes);
   const newColumnIdById = newIdByIdOf(columns);
   const newRecordIdById = newIdByIdOf(records);
@@ -52,6 +53,12 @@ export function withNewIds({ notes, links, columns, records }: Clipping): Clippi
       if (!databaseId) return [];
       return [{ id: newRecordIdById.get(id)!, databaseId, valueByColumnId: withNewCellIds(valueByColumnId) }];
     }),
+    views: views.flatMap((view) => {
+      const databaseId = newIdById.get(view.databaseId);
+      if (!databaseId) return [];
+      const arrangement = withRedirectedColumns(view.arrangement, newColumnIdById);
+      return [{ ...view, id: crypto.randomUUID(), databaseId, arrangement }];
+    }),
   };
 }
 
@@ -73,7 +80,7 @@ export function markdownOf(ids: readonly string[], { notes, columns, records }: 
 }
 
 export function clippingOf(ids: readonly string[], tables: NotebookTables): CopiedClipping {
-  const { notes, links, columns, records } = tables;
+  const { notes, links, columns, records, views } = tables;
   const contentIds = contentIdsOf(ids, notes);
   return {
     markdown: markdownOf(ids, tables),
@@ -81,5 +88,6 @@ export function clippingOf(ids: readonly string[], tables: NotebookTables): Copi
     links: links.filter(({ fromId, toId }) => contentIds.has(fromId) && contentIds.has(toId)),
     columns: columns.filter(({ databaseId }) => contentIds.has(databaseId)),
     records: records.filter(({ databaseId }) => contentIds.has(databaseId)),
+    views: views.filter(({ databaseId }) => contentIds.has(databaseId)),
   };
 }

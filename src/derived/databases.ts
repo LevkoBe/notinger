@@ -2,6 +2,7 @@ import { rememberedPerObject } from "@levkobe/c7one-dev";
 import { field, type EditableColumn, type ReferencedRow, type Row } from "@levkobe/c7one-dev/data";
 import type { Column, DatabaseRecord, NotebookTables } from "../data/data";
 import type { ColumnKind } from "../data/schema";
+import { inPositionOrder } from "./positions";
 
 const fieldByColumnKind = {
   text: () => field.text(),
@@ -13,7 +14,7 @@ const fieldByColumnKind = {
 } satisfies Record<ColumnKind, (column: Column) => EditableColumn["field"]>;
 
 export function columnsOf(databaseId: string, columns: readonly Column[]): Column[] {
-  return columns.filter((column) => column.databaseId === databaseId).sort((a, b) => a.position - b.position);
+  return inPositionOrder(columns.filter((column) => column.databaseId === databaseId));
 }
 
 export function labelColumnOf(databaseId: string, columns: readonly Column[]): Column | undefined {

@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import type { Note } from "../../data/data";
-import { useSavedValueByNote } from "./useSavedValueByNote";
+import { useSavedValueByNote } from "../useSavedValueByNote";
 
 type OpenWrapIdsByNote = Readonly<Record<string, readonly string[]>>;
 

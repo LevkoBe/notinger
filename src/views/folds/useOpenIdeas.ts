@@ -1,6 +1,6 @@
 import { copyWithoutKeys } from "@levkobe/c7one-dev";
 import type { Note } from "../../data/data";
-import { useSavedValueByNote } from "./useSavedValueByNote";
+import { useSavedValueByNote } from "../useSavedValueByNote";
 
 type PeekWidthByIdea = Readonly<Record<string, number>>;
 

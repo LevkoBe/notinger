@@ -53,7 +53,7 @@ export function ColumnDialog({ databaseId, column, onSave, onClose }: ColumnDial
             props: { items: useDatabaseItems(), defaultValue: databaseId },
           },
         ]}
-        submit={t("column.save")}
+        submit={t("dialog.save")}
         onSubmit={({ name, kind, choices, referencedDatabaseId }) => {
           onSave({
             name: name.trim(),

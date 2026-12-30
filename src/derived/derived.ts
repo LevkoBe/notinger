@@ -14,6 +14,8 @@ export {
   type LabelByRecordId,
   type ReferencedRecord,
 } from "./databases";
+export { positionAfter } from "./positions";
+export { defaultViewOf, storedViewsOf, viewsOf } from "./views";
 export { hasNonEmptyMatch, matchesIn, type Match } from "./matches";
 export { freePlaceOn, freePlaceRightOf, largestCardSteps, newDatabaseWidth, newNoteWidth } from "./places";
 export { wrapIdsOf } from "./wraps";

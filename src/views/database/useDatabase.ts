@@ -1,12 +1,13 @@
 import { useMemo } from "react";
 import type { EditableColumn, Row } from "@levkobe/c7one-dev/data";
-import { useRows, type Column, type DatabaseRecord } from "../../data/data";
+import { useRows, type Column, type DatabaseRecord, type View } from "../../data/data";
 import {
   columnsOf,
   editableColumnOf,
   editableRowOf,
   labelByRecordIdOf,
   labelColumnOf,
+  viewsOf,
   type LabelByRecordId,
 } from "../../derived/derived";
 import { useI18n } from "../../i18n/i18n";
@@ -18,12 +19,14 @@ export interface OpenDatabase {
   labelByRecordId: LabelByRecordId;
   editableColumns: readonly EditableColumn[];
   editableRows: readonly Row[];
+  views: readonly View[];
 }
 
 export function useDatabase(databaseId: string): OpenDatabase {
   const { t } = useI18n();
   const allColumns = useRows("columns");
   const allRecords = useRows("records");
+  const allViews = useRows("views");
   const columns = useMemo(() => columnsOf(databaseId, allColumns), [databaseId, allColumns]);
   const referencedRecords = useReferencedRecords(columns);
   const editableColumns = useMemo(
@@ -47,5 +50,6 @@ export function useDatabase(databaseId: string): OpenDatabase {
     [databaseId, allRecords],
   );
   const editableRows = useMemo(() => records.map(editableRowOf), [records]);
-  return { columns, records, labelByRecordId, editableColumns, editableRows };
+  const views = useMemo(() => viewsOf(databaseId, allViews), [databaseId, allViews]);
+  return { columns, records, labelByRecordId, editableColumns, editableRows, views };
 }

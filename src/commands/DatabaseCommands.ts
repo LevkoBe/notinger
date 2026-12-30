@@ -1,7 +1,8 @@
 import type { History, TableWriter } from "@levkobe/c7one-dev/data";
 import { copyWithoutKeys } from "@levkobe/c7one-dev";
 import type { Column, DatabaseRecord, NewColumn, NewDatabaseRecord, NotebookTables } from "../data/data";
-import { columnsOf, labelColumnOf } from "../derived/derived";
+import { columnsOf, labelColumnOf, positionAfter } from "../derived/derived";
+import { swapPositions } from "./swapPositions";
 
 export interface DatabaseAccess {
   readTables: () => NotebookTables;
@@ -16,8 +17,8 @@ export class DatabaseCommands {
   constructor(private readonly access: DatabaseAccess) {}
 
   addColumn(databaseId: string, settings: ColumnSettings): void {
-    const positions = columnsOf(databaseId, this.columns).map(({ position }) => position);
-    this.access.columnTable.insert({ databaseId, ...settings, position: Math.max(-1, ...positions) + 1 });
+    const position = positionAfter(columnsOf(databaseId, this.columns));
+    this.access.columnTable.insert({ databaseId, ...settings, position });
   }
 
   changeColumn(id: string, settings: ColumnSettings): void {
@@ -25,10 +26,7 @@ export class DatabaseCommands {
   }
 
   swapColumns(column: Column, otherColumn: Column): void {
-    this.access.inOneStep(() => {
-      this.access.columnTable.update(column.id, { position: otherColumn.position });
-      this.access.columnTable.update(otherColumn.id, { position: column.position });
-    });
+    this.access.inOneStep(() => swapPositions(this.access.columnTable, column, otherColumn));
   }
 
   deleteColumn({ id: columnId, databaseId }: Column): void {

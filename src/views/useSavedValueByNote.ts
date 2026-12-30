@@ -1,5 +1,5 @@
 import { copyWithOnlyKeys, useLocalStorageState } from "@levkobe/c7one-dev";
-import type { Note } from "../../data/data";
+import type { Note } from "../data/data";
 
 type ValueByNote<Value> = Readonly<Record<string, Value>>;
 

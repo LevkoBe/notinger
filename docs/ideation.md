@@ -28,6 +28,7 @@ Raw thoughts, unsorted.
 - [ ] Code blocks have no colours. `lib` has `HighlightedCode`; it only needs connecting.
 - [ ] In Ukrainian, the names of themes, shapes and settings stay in English. `lib`
 - [ ] Settings show two _Export_ buttons, and the one for notes is at the bottom.
+- [ ] In a dialog, a second Escape is ignored while a select's list is still closing. `lib`
 
 ## Iteration 1: Databases and formulas
 
@@ -44,7 +45,7 @@ Raw thoughts, unsorted.
 - [ ] The other field kinds of `lib`. `EditableTable` doesn't edit those yet.
 - [x] Shown as a table on the canvas; opened full-screen like a document.
 - [ ] A second view: a board, grouped by a choice column (`lib`: `Board`).
-- [ ] Sort and filter, remembered per view.
+- [x] Sort and filter, remembered in named views.
 - [x] Find searches the rows too. Inside a database, it filters them.
 - [ ] Rename a database while it's open, and move rows.
 - [ ] Later: calendar and charts (`lib`: `Agenda`, `charts`).

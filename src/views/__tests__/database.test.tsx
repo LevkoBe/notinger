@@ -76,3 +76,28 @@ it("adds a reference column, picks a row by its name and opens the other databas
   fireEvent.click(screen.getByRole("menuitem", { name: "Open “Shops”" }));
   await waitFor(() => expect(location.hash).toBe(`#/${shopsId}`));
 });
+
+it("sorts a view of its own, opens it again next time and leaves the first view alone", async () => {
+  const app = await openApp("with two views");
+  const id = app.perform(({ commands }) => commands.createDatabase(undefined, { x: 0, y: 0 }, "What"));
+  await app.goTo(id);
+  fireEvent.click(screen.getByRole("button", { name: "New view" }));
+  fireEvent.change(await screen.findByRole("textbox", { name: "Name" }), { target: { value: "By name" } });
+  fireEvent.click(screen.getByRole("button", { name: "Save" }));
+  const isOpen = (name: string) => screen.getByRole("tab", { name }).getAttribute("aria-selected") === "true";
+  await waitFor(() => expect(isOpen("By name")).toBe(true));
+
+  press("Enter", {}, screen.getAllByRole("button", { name: "What" })[0]);
+  fireEvent.click(await screen.findByRole("menuitem", { name: "Sort descending" }));
+  const sortOf = () => screen.getByRole("columnheader", { name: /^What/ }).getAttribute("aria-sort");
+  await waitFor(() => expect(sortOf()).toBe("descending"));
+  await storageSettled();
+  app.close();
+
+  const reopened = await openApp("with two views");
+  await waitFor(() => expect(isOpen("By name")).toBe(true));
+  expect(sortOf()).toBe("descending");
+  fireEvent.mouseDown(screen.getByRole("tab", { name: "Table" }));
+  await waitFor(() => expect(sortOf()).toBeNull());
+  reopened.close();
+});

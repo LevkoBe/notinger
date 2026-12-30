@@ -8,9 +8,10 @@ export function useNotebookCommands(): NotebookCommands {
   const linkTable = useTable("links");
   const columnTable = useTable("columns");
   const recordTable = useTable("records");
+  const viewTable = useTable("views");
   const { inOneStep } = useHistory();
   return useMemo(
-    () => new NotebookCommands({ readTables, noteTable, linkTable, columnTable, recordTable, inOneStep }),
-    [readTables, noteTable, linkTable, columnTable, recordTable, inOneStep],
+    () => new NotebookCommands({ readTables, noteTable, linkTable, columnTable, recordTable, viewTable, inOneStep }),
+    [readTables, noteTable, linkTable, columnTable, recordTable, viewTable, inOneStep],
   );
 }

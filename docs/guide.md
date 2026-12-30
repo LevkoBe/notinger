@@ -62,11 +62,14 @@ A database is a table with columns you choose.
 - **References** point to a row of another database: an expense to a shop. Choose the database in *Refers to*, then pick a row in the cell, or type a new name to add it there. A row is called by its first text column. Renaming it changes it everywhere. The column's menu opens the other database.
 - **Changing a type loses nothing:** values that don't fit look empty, and return when you change the type back. A reference keeps its type; delete the column to replace it.
 - **Copying two databases together** joins the copies to each other. Copying one keeps pointing to the original.
+- **Sort and filter** from a column's menu. Sorting works by one column, with empty cells last. A filter asks what fits the column's type: a text to contain, numbers or dates between two limits, yes or no, or some of the choices. Rows must match every filter. The line below the table says how many are hidden; *Show all* removes the filters.
+- **Rows stay put while you work.** An edited or new row keeps its place even if it no longer fits. The sort and filters apply again when you change them, switch to a view arranged differently or open the database again.
+- **Views** remember a sort and filters under a name, such as *Unpaid*. `+` above the table adds one, and `…` renames, moves or deletes the open one. All views show the same rows and columns. The card on the canvas shows the first view, and the database opens with the one you used last.
 - **Copied into another program,** it becomes a markdown table.
 
 ## Find
 
-Ctrl + F searches this canvas and everything inside its ideas. Enter goes to the next match and opens the ideas on the way. The `.*` button switches to regular expressions. In a document, it searches that text only. In an open database, it shows only the rows with that text.
+Ctrl + F searches this canvas and everything inside its ideas. Enter goes to the next match and opens the ideas on the way. The `.*` button switches to regular expressions. In a document, it searches that text only. In an open database, it shows only the rows with that text, out of those the open view shows.
 
 ## Backup
 
@@ -139,6 +142,10 @@ Run `npm run test` first. Lines marked **T** are covered by it at least in part,
 - [ ] Rename the referenced row → the new name shows. Delete it → the cell is empty. Undo → the name is back. **T**
 - [ ] Copy both databases together and rename a row in the original → the copy keeps the old name. **T**
 - [ ] Change a number column to a date and back → empty, then the numbers again. **T**
+- [ ] Sort by a number, then filter by a yes-or-no column → the headings are marked, and the line below counts the hidden rows. **T**
+- [ ] Tick a box so that the row no longer fits → it stays. Open another view and come back → it's gone. **T**
+- [ ] Add a view, sort it, leave and reopen the database → the same view is open. The first view is unchanged. **T**
+- [ ] Move that view to the left → the card on the canvas shows it.
 - [ ] Ctrl + F in the database → only the matching rows. On the canvas → the database is found by a word in its rows. **T**
 - [ ] Wrap it, then delete the idea and undo → the database is back with its rows. **T**
 

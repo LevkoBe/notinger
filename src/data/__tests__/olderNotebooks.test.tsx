@@ -6,6 +6,7 @@ import { openNotebook } from "../../__tests__/testNotebook";
 import type { NotebookTables } from "../data";
 import { backupAtVersion1, schemaAtVersion1 } from "./notebookAtVersion1";
 import { backupAtVersion2, schemaAtVersion2 } from "./notebookAtVersion2";
+import { backupWithReferences, schemaWithReferences } from "./notebookWithReferences";
 
 type TableName = keyof NotebookTables;
 type Backup = Partial<Record<TableName, { version: number; data: readonly unknown[] }>>;
@@ -19,6 +20,7 @@ interface OlderNotebook {
 const olderNotebooks: OlderNotebook[] = [
   { name: "version 1", schema: schemaAtVersion1, backup: backupAtVersion1 },
   { name: "version 2, with a database", schema: schemaAtVersion2, backup: backupAtVersion2 },
+  { name: "version 2, with a reference column and no views", schema: schemaWithReferences, backup: backupWithReferences },
 ];
 
 async function storeNotebook(databaseName: string, { schema, backup }: OlderNotebook) {
@@ -36,7 +38,7 @@ async function storeNotebook(databaseName: string, { schema, backup }: OlderNote
 }
 
 function expectEverythingFrom(backup: Backup, tables: NotebookTables) {
-  const tableNames: TableName[] = ["notes", "links", "columns", "records"];
+  const tableNames: TableName[] = ["notes", "links", "columns", "records", "views"];
   for (const name of tableNames) expect(tables[name]).toEqual(backup[name]?.data ?? []);
 }
 

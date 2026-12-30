@@ -9,8 +9,10 @@ import type {
   NewDatabaseRecord,
   NewLink,
   NewNote,
+  NewView,
   Note,
   NotebookTables,
+  View,
 } from "../data/data";
 import {
   contentIdsOf,
@@ -29,6 +31,7 @@ export interface NotebookAccess {
   linkTable: TableWriter<Link, NewLink>;
   columnTable: TableWriter<Column, NewColumn>;
   recordTable: TableWriter<DatabaseRecord, NewDatabaseRecord>;
+  viewTable: TableWriter<View, NewView>;
   inOneStep: History["inOneStep"];
 }
 
@@ -101,12 +104,13 @@ export class NotebookCommands {
     const removedNoteIds = contentIdsOf(noteIds, this.notes);
     const isRemoved = ({ id, fromId, toId }: Link) =>
       linkIds.includes(id) || removedNoteIds.has(fromId) || removedNoteIds.has(toId);
-    const isInRemovedDatabase = ({ databaseId }: Column | DatabaseRecord) => removedNoteIds.has(databaseId);
-    const { columns, records } = this.access.readTables();
+    const isInRemovedDatabase = ({ databaseId }: Column | DatabaseRecord | View) => removedNoteIds.has(databaseId);
+    const { columns, records, views } = this.access.readTables();
     this.access.inOneStep(
       () => {
         for (const { id } of this.links.filter(isRemoved)) this.access.linkTable.remove(id);
         for (const { id } of records.filter(isInRemovedDatabase)) this.access.recordTable.remove(id);
+        for (const { id } of views.filter(isInRemovedDatabase)) this.access.viewTable.remove(id);
         for (const { id } of columns.filter(isInRemovedDatabase)) this.access.columnTable.remove(id);
         for (const id of removedNoteIds) this.access.noteTable.remove(id);
       },
@@ -155,7 +159,7 @@ export class NotebookCommands {
   }
 
   paste(canvasId: string | undefined, clipping: Clipping, at: Point): string[] {
-    const { notes, links, columns, records } = withNewIds(clipping);
+    const { notes, links, columns, records, views } = withNewIds(clipping);
     const topNotes = rowsInTreeOrder(notes, "parentId").flatMap(({ row, depth }) => (depth === 0 ? [row] : []));
     const topIds = new Set(topNotes.map(({ id }) => id));
     const corner = topLeftOf(topNotes);
@@ -170,6 +174,7 @@ export class NotebookCommands {
       this.access.linkTable.insertRows(links);
       this.access.columnTable.insertRows(columns);
       this.access.recordTable.insertRows(records);
+      this.access.viewTable.insertRows(views);
     });
     return [...topIds];
   }

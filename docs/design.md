@@ -29,12 +29,13 @@ How Notinger works inside, and why. For use, see the [guide](guide.md); for what
 
 ## Data
 
-Four tables, in [schema.ts](../src/data/schema.ts), stored in the browser's IndexedDB:
+Five tables, in [schema.ts](../src/data/schema.ts), stored in the browser's IndexedDB:
 
 - **notes:** `kind` (note, idea or database), `text`, `parentId`, `x`, `y`, `width`. An idea's `text` is its summary, and its contents are the notes whose `parentId` it is. A database's `text` is its name. Without a parent, a note is on the first canvas.
 - **links:** `fromId`, `toId`, `label`.
 - **columns:** `databaseId`, `name`, `kind`, `choices`, `referencedDatabaseId`, `position`.
 - **records:** `databaseId`, `valueByColumnId`. The rows of a database.
+- **views:** `databaseId`, `name`, `arrangement` (the sort and the filters), `position`. A database without any shows one unnamed view. It is stored with its first change, so older notebooks needed no conversion.
 
 Values are kept by the column's id, so renaming a column touches no row. Changing a column's type changes no value either: one that doesn't fit is shown as empty.
 
