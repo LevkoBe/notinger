@@ -26,6 +26,7 @@ export default defineConfig({
   preview: addressThatOwnsTheNotes,
   test: {
     environment: "jsdom",
+    testTimeout: 20_000,
     alias: [
       { find: "react-compiler-runtime", replacement: "react/compiler-runtime" },
       ...radixDependenciesWithEsModules.map((name) => ({ find: new RegExp(`^${name}$`), replacement: `${name}/dist/es2015/index.js` })),

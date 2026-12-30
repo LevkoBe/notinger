@@ -48,7 +48,7 @@ Raw thoughts, unsorted.
 - [x] Sort and filter, remembered in named views.
 - [x] Find searches the rows too. Inside a database, it filters them.
 - [x] Move rows, in one order for all views.
-- [ ] Rename a database while it's open.
+- [x] Rename a database while it's open.
 - [ ] Later: calendar and charts (`lib`: `Agenda`, `charts`).
 
 **Formulas.** Small definitions inside a note that calculate or show something:

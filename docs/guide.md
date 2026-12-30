@@ -30,6 +30,7 @@ An idea is a group of notes behind a summary. It's a canvas of its own.
 - **Wrap:** select notes, Ctrl + −. In the summary, Enter saves and Escape cancels.
 - **Look inside:** click it. You can edit in there. Several can be open at once.
 - **Go in:** select it and press Enter. Escape goes back up; so does the browser's Back button.
+- **Change the summary:** right-click → *Edit the summary*. Inside the idea, click its name at the top.
 - **Unwrap:** right-click → *Unwrap*. The notes return to this canvas.
 - One closed idea by itself is already wrapped, so Ctrl + − leaves it alone. Select a note with it to go one level deeper.
 - A line with a number, like `2×`, stands for several links to notes inside.
@@ -56,6 +57,7 @@ A database is a table with columns you choose.
 - **Make one:** right-click empty space → *New database*. Type a name and press Enter.
 - **On the canvas** it shows its first five rows. It moves, links, wraps and copies like a note.
 - **Open it** with Enter, a double click or the button in its corner. Escape goes back.
+- **Rename it:** right-click → *Rename* on the canvas, or click its name at the top while it's open.
 - **Fill it:** click a cell and type. Enter saves, Escape cancels, Tab goes to the next cell. *Add a row* is below the table.
 - **Columns:** `+` adds one: text, number, yes or no, choice, date or reference. Click a column's name to edit, move or delete it.
 - **Choices:** type a new one into a cell to add it to the column.
@@ -142,6 +144,7 @@ Run `npm run test` first. Lines marked **T** are covered by it at least in part,
 **Databases**
 
 - [ ] New database, name it, open it with Enter → one column and one empty row. **T**
+- [ ] Click its name at the top and type a new one → Enter saves, Escape cancels and stays in the database. The card on the canvas shows the new name. **T**
 - [ ] Add a column of each type and fill a row → every value looks right. Reload → still there. **T**
 - [ ] Type a new choice into a choice cell → it's offered in the next row too. One undo takes back both. **T**
 - [ ] Add a reference column to a second database, pick a row, then type a new name → the new row is in the other database. One undo takes back both. **T**
