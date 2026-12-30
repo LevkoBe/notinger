@@ -1,11 +1,13 @@
 import type { History, RowArrangement, TableWriter } from "@levkobe/c7one-dev/data";
-import type { NewView, NotebookTables, View } from "../data/data";
-import { defaultViewOf, positionAfter, storedViewsOf, viewsOf } from "../derived/derived";
+import type { NewNote, NewView, Note, NotebookTables, View } from "../data/data";
+import { defaultViewOf, FormulaRenaming, positionAfter, storedViewsOf, viewsOf } from "../derived/derived";
 import type { DatabaseCommands } from "./DatabaseCommands";
+import { saveTexts } from "./saveTexts";
 import { swapPositions } from "./swapPositions";
 
 export interface ViewAccess {
   readTables: () => NotebookTables;
+  noteTable: TableWriter<Note, NewNote>;
   viewTable: TableWriter<View, NewView>;
   inOneStep: History["inOneStep"];
   addColumn: DatabaseCommands["addColumn"];
@@ -28,7 +30,11 @@ export class ViewCommands {
   }
 
   changeView(view: View, settings: ViewSettings): void {
-    this.access.inOneStep(() => this.change(view, this.withGroupColumn(view.databaseId, settings)));
+    const renaming = new FormulaRenaming(view.databaseId, this.access.readTables());
+    this.access.inOneStep(() => {
+      saveTexts(this.access.noteTable, renaming.textsAfterRenamingView(view, settings.name));
+      this.change(view, this.withGroupColumn(view.databaseId, settings));
+    });
   }
 
   changeArrangement(view: View, arrangement: RowArrangement): void {

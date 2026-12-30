@@ -76,6 +76,42 @@ A database is a table with columns you choose.
   - *Empty* appears while some card has no choice. To add or reorder the other columns, edit the choices of the column in a table.
 - **Copied into another program,** it becomes a markdown table.
 
+## Formulas
+
+Write a formula in any note, between `[[` and `]]`:
+
+```md
+[[rate = 41.5]]                          gives a value a name
+In hryvnias: [[200 * rate]]              shows a result
+Spent: [[sum(Expenses.amount)]]          reads a column of a database
+Unpaid: [[sum(Expenses.Unpaid.amount)]]  only the rows of the view "Unpaid"
+```
+
+- **You see the result** on the canvas and in Interact. Hover it, or hold it on a phone, to see the formula. In Edit you see the formula, and typing `[[` offers the names you can use.
+- **Names** ignore upper and lower case. Write a space as `_`: the column *Amount paid* is `Amount_paid`.
+- **Functions:** `sum`, `average`, `min`, `max`, `count`, `round`, `abs`, `sqrt`, `floor`, `ceil`. `round(rate, 2)` keeps two digits.
+- **Signs:** `+ - * / % ^`, `== != < > <= >=`, `and`, `or`, `not`. `a > 5 ? "many" : "few"` chooses, and `||` joins texts.
+- **Only some rows:** make a view with a filter and name it in the formula, as with *Unpaid* above.
+- **What a column gives:** empty cells and values that don't fit are skipped. A yes counts as 1 and a no as 0, a duration as minutes, a reference as the row's name. A date is text.
+- **A long formula** may take several lines, in a paragraph of its own.
+- **A mistake** shows in its place and breaks nothing else.
+- **Renaming** a database, column or view corrects the formulas that use it. After renaming a value in a note, correct its formulas yourself: they show an unknown name.
+- Inside code, `[[…]]` stays as you typed it.
+
+### Where a name works
+
+At first, a name works on its own canvas only: two ideas can each have a `rate`. To share names, right-click the canvas or the idea → *Names…*, and choose:
+
+| Names inside | Effect |
+| --- | --- |
+| *As around it* | Follows the canvas around it. Every new idea starts so |
+| *Shared* | This canvas and every idea inside it use one set of names. Choose it for a project |
+| *Separate* | This canvas and each idea inside it have their own |
+
+- **Everything global:** choose *Shared* on the first canvas. An idea inside with its own setting stays apart.
+- The same dialog lists every name with its value and place. Click one to go there.
+- If a name exists only elsewhere, the formula says where: *“Expenses” is in the idea “Money”*.
+
 ## Find
 
 Ctrl + F searches this canvas and everything inside its ideas. Enter goes to the next match and opens the ideas on the way. The `.*` button switches to regular expressions. In a document, it searches that text only. In an open database, it shows only the rows or cards with that text, out of those the open view shows.
@@ -109,7 +145,7 @@ The `=` key works as `+`.
 
 ## Check everything
 
-About 15 minutes, after a larger change or a library update. Every line was tried in the real app by a script on 2026-12-29 and worked. The exception is in *Databases*: wrapping, deleting and undoing were only checked by the tests. How the themes look is for your eyes.
+About 15 minutes, after a larger change or a library update. Every line was tried in the real app by a script on 2026-12-29 or 30 and worked. The exceptions are in *Databases* and *Formulas*: there, wrapping, deleting and undoing were only checked by the tests, and so were views and circles in formulas. How the themes look is for your eyes.
 
 **Before you start:** export your notes. Then use a private browser window: it has its own empty Notinger and forgets it when closed.
 
@@ -165,6 +201,16 @@ Run `npm run test` first. Lines marked **T** are covered by it at least in part,
 - [ ] Delete the column the board is grouped by → the board says so. Undo → it's back. **T**
 - [ ] Ctrl + F in the database → only the matching rows. On the canvas → the database is found by a word in its rows. **T**
 - [ ] Wrap it, then delete the idea and undo → the database is back with its rows. **T**
+
+**Formulas**
+
+- [ ] Write `[[rate = 41.5]]` in one note and `[[2 * rate]]` in another → `rate = 41.5` and `83`. Hover → the formula. **T**
+- [ ] Type `[[` and the first letters of a database → its columns are offered. Enter takes one. **T**
+- [ ] Show `[[sum(Expenses.amount)]]` and change a cell → the result follows. **T**
+- [ ] Do the same through a filtered view → only its rows count. **T**
+- [ ] Rename the column → the formula has the new name. One undo takes back both. **T**
+- [ ] Wrap the database into an idea → the formula says where it went. *Names…* → *Shared* on the canvas → the result is back. **T**
+- [ ] Write `[[a = b]]` and `[[b = a]]` → both show a mistake, and the other results stay.
 
 **Find** (import `seeds/c7one.json` first)
 

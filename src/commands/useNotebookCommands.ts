@@ -4,6 +4,7 @@ import { NotebookCommands } from "./NotebookCommands";
 
 export function useNotebookCommands(): NotebookCommands {
   const readTables = useReadEveryTable();
+  const notebookTable = useTable("notebook");
   const noteTable = useTable("notes");
   const linkTable = useTable("links");
   const columnTable = useTable("columns");
@@ -11,7 +12,7 @@ export function useNotebookCommands(): NotebookCommands {
   const viewTable = useTable("views");
   const { inOneStep } = useHistory();
   return useMemo(
-    () => new NotebookCommands({ readTables, noteTable, linkTable, columnTable, recordTable, viewTable, inOneStep }),
-    [readTables, noteTable, linkTable, columnTable, recordTable, viewTable, inOneStep],
+    () => new NotebookCommands({ readTables, notebookTable, noteTable, linkTable, columnTable, recordTable, viewTable, inOneStep }),
+    [readTables, notebookTable, noteTable, linkTable, columnTable, recordTable, viewTable, inOneStep],
   );
 }

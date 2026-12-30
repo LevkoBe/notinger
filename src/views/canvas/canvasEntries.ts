@@ -16,6 +16,7 @@ import {
   Trash2,
   UnfoldVertical,
   Ungroup,
+  Variable,
   X,
   ZoomIn,
   ZoomOut,
@@ -97,6 +98,7 @@ export class CanvasEntries {
       { label: t("canvas.zoomIn"), icon: ZoomIn, shortcut: "Ctrl++", repeatable: true, onSelect: () => this.view?.zoomIn() },
       { label: t("canvas.zoomOut"), icon: ZoomOut, shortcut: "Ctrl+-", repeatable: true, onSelect: () => this.view?.zoomOut() },
       ...this.everythingEntries,
+      this.namesEntryOf(this.canvasId),
       ...this.goUpEntries,
     ];
   }
@@ -121,7 +123,12 @@ export class CanvasEntries {
     return [
       { label: t("idea.enter"), icon: LogIn, shortcut: "Enter", onSelect: () => screen.enter(id) },
       { label: t("idea.editSummary"), icon: Pencil, onSelect: edit },
+      this.namesEntryOf(id),
     ];
+  }
+
+  private namesEntryOf(canvasId: string | undefined): ItemEntry {
+    return { label: this.t("names.open"), icon: Variable, onSelect: () => this.screen.listNames({ canvasId }) };
   }
 
   private get openEntry(): ItemEntry {

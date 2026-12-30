@@ -1,11 +1,13 @@
 import type { History, TableWriter } from "@levkobe/c7one-dev/data";
 import { copyWithoutKeys } from "@levkobe/c7one-dev";
-import type { Column, DatabaseRecord, NewColumn, NewDatabaseRecord, NotebookTables } from "../data/data";
-import { columnsOf, labelColumnOf, positionAfter, positionBetween, recordsOf, type RowNeighbour } from "../derived/derived";
+import type { Column, DatabaseRecord, NewColumn, NewDatabaseRecord, NewNote, Note, NotebookTables } from "../data/data";
+import { columnsOf, FormulaRenaming, labelColumnOf, positionAfter, positionBetween, recordsOf, type RowNeighbour } from "../derived/derived";
+import { saveTexts } from "./saveTexts";
 import { swapPositions } from "./swapPositions";
 
 export interface DatabaseAccess {
   readTables: () => NotebookTables;
+  noteTable: TableWriter<Note, NewNote>;
   columnTable: TableWriter<Column, NewColumn>;
   recordTable: TableWriter<DatabaseRecord, NewDatabaseRecord>;
   inOneStep: History["inOneStep"];
@@ -26,7 +28,13 @@ export class DatabaseCommands {
   }
 
   changeColumn(id: string, settings: ColumnSettings): void {
-    this.access.columnTable.update(id, settings);
+    const column = this.columns.find((candidate) => candidate.id === id);
+    if (!column) return;
+    const renaming = new FormulaRenaming(column.databaseId, this.access.readTables());
+    this.access.inOneStep(() => {
+      saveTexts(this.access.noteTable, renaming.textsAfterRenamingColumn(column, settings.name));
+      this.access.columnTable.update(id, settings);
+    });
   }
 
   swapColumns(column: Column, otherColumn: Column): void {

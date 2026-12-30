@@ -4,8 +4,9 @@ import { useRow, type Note } from "../../data/data";
 import { largestCardSteps } from "../../derived/derived";
 import { useI18n } from "../../i18n/i18n";
 import type { OpenWraps } from "../folds/folds";
-import { linkingComponents } from "../ideaLinks/ideaLinks";
+import { CanvasOfNoteContext, useSuggestedNames } from "../formulas/formulas";
 import { LazyMarkdownEditor } from "../markdownEditorChunk";
+import { noteComponents } from "../noteComponents";
 import { useEditingSession } from "../useEditingSession";
 import { useCanvasScreen } from "./canvasScreen";
 
@@ -26,7 +27,7 @@ const NoteText = memo(function NoteText({ id, text, openWrapIds, setOpenWrapIds 
         <Markdown
           openWrapIds={openWrapIds}
           onOpenWrapIdsChange={(openIds) => setOpenWrapIds({ [id]: openIds })}
-          components={linkingComponents}
+          components={noteComponents}
         >
           {text}
         </Markdown>
@@ -35,9 +36,13 @@ const NoteText = memo(function NoteText({ id, text, openWrapIds, setOpenWrapIds 
   );
 });
 
-function ShownNote({ note: { id, text } }: { note: Note }) {
+function ShownNote({ note: { id, text, parentId } }: { note: Note }) {
   const { openWraps } = useCanvasScreen();
-  return <NoteText id={id} text={text} openWrapIds={openWraps.openIdsIn(id)} setOpenWrapIds={openWraps.setOpenIds} />;
+  return (
+    <CanvasOfNoteContext value={parentId}>
+      <NoteText id={id} text={text} openWrapIds={openWraps.openIdsIn(id)} setOpenWrapIds={openWraps.setOpenIds} />
+    </CanvasOfNoteContext>
+  );
 }
 
 function isLeavingOnlyTheWindow({ target }: FocusEvent): boolean {
@@ -53,6 +58,7 @@ interface EditedNoteProps {
 function EditedNote({ note, save, onFinish }: EditedNoteProps) {
   const { t } = useI18n();
   const isFinishedRef = useRef(false);
+  const suggestedNames = useSuggestedNames(note.parentId);
   const { text, changeText, saveNow, finish } = useEditingSession({ storedText: note.text, save });
 
   const finishOnce = () => {
@@ -73,7 +79,14 @@ function EditedNote({ note, save, onFinish }: EditedNoteProps) {
   return (
     <Suspense fallback={<ShownNote note={note} />}>
       <Box width="fill" onBlur={finishOnLeaving} onKeyDown={finishByKey} className="p-3">
-        <LazyMarkdownEditor autoFocus hasToolbar={false} aria-label={t("note.text")} value={text} onValueChange={changeText} />
+        <LazyMarkdownEditor
+          autoFocus
+          hasToolbar={false}
+          aria-label={t("note.text")}
+          value={text}
+          onValueChange={changeText}
+          formulaNames={suggestedNames}
+        />
       </Box>
     </Suspense>
   );

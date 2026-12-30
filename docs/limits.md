@@ -65,6 +65,8 @@ Beyond 10,000 notes nothing was measured. All notes are kept in memory (about 13
 - **A save that fails.** The app shows a message and takes the change back, so what you see is what is stored.
 - **The backup itself.** 10,000 notes were exported (12.5 MB, 1 s) and an import adds them back in 0.3 s. Texts, places and lines stay the same, and every note gets a new id.
 - **Another program on port 7412.** The app refuses to start instead of opening empty.
+- **Formulas in a file from someone else.** They can only calculate. 975,000 random hostile formulas gave nothing but numbers, texts and yes or no.
+- **Many formulas.** 200 of them, using each other and a database of 1,000 rows, among 2,000 notes: opening, moving and typing took as long as without them.
 - **An import.** It adds an idea and changes none of your notes. One undo takes it back until the page is closed.
 
 ## Small known gaps
@@ -74,6 +76,11 @@ Beyond 10,000 notes nothing was measured. All notes are kept in memory (about 13
 - Images aren't stored. A markdown image is only an address, so it disappears when the site removes it.
 - A database draws all its rows. With 1,000 it opens in about a second and saves a cell in 0.1 s. More wasn't measured.
 - A board draws all its cards. With 200, it opens in 0.2 s and dragging is smooth. With 1,000, it opens in 0.6 s, but picking up and dropping a card take about 0.3 s, and dragging stutters for moments of up to 0.3 s. A filter helps.
+- Copying a database or a named value within one scope gives two things with one name. Their formulas say so until you rename one.
+- Older notes that already contain `[[…]]` show a result or a mistake there.
+- A formula that starts in the middle of a paragraph breaks if one of its next lines begins with `+` or `-`: markdown reads that as a list. Give it a paragraph of its own.
+- A text inside a formula needs straight quotes, `"few"`. Some phone keyboards type curly ones, which show a mistake.
+- Find searches the formula, not its result.
 - Closing the tab at the very moment of a huge change (several MB, such as a large import) isn't protected as typing is.
 - A link to a deleted idea stays in the text, dimmed.
 
@@ -89,7 +96,6 @@ Beyond 10,000 notes nothing was measured. All notes are kept in memory (about 13
 
 ## What the next iterations add
 
-- **Formulas:** an imported file can contain formulas, so they must never run as code.
 - **AI agents:** note text leaves the computer for the first time, and an API key has to be kept somewhere. A key in browser storage can be read by any script on the page. An agent can also change many notes at once, so each of its actions must be one undo step.
 - **Flash cards:** review dates must be stored. Wraps are identified by an id in the text, and text pasted from outside can bring the same id twice.
 - **Images and sketches:** pictures are far larger than text. The space and memory numbers above stop being valid, and so does keeping everything in one backup file.

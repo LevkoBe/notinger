@@ -71,9 +71,13 @@ interface CellTextContext {
   locale: string;
 }
 
+export function textOfIsoTime(value: unknown): string {
+  return isIsoTime(value) ? localDateTimeText(value).replace("T", " ") : "";
+}
+
 const cellTextByColumnKind: Partial<Record<ColumnKind, (value: unknown, context: CellTextContext) => string>> = {
   textList: (value) => (Array.isArray(value) ? value.join(", ") : ""),
-  datetime: (value) => (isIsoTime(value) ? localDateTimeText(value).replace("T", " ") : ""),
+  datetime: textOfIsoTime,
   duration: (value, { locale }) => (typeof value === "number" && value >= 0 ? durationText(value, locale) : ""),
   reference: (value, { labelByRecordId }) => labelByRecordId.get(textOf(value)) ?? "",
 };

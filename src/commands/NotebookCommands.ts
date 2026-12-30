@@ -9,24 +9,31 @@ import type {
   NewDatabaseRecord,
   NewLink,
   NewNote,
+  NewNotebookSettings,
   NewView,
   Note,
+  NotebookSettings,
   NotebookTables,
   View,
 } from "../data/data";
+import type { NameSharing } from "../data/schema";
 import {
   contentIdsOf,
+  FormulaRenaming,
   freePlaceOn,
   freePlaceRightOf,
   newDatabaseWidth,
   newNoteWidth,
   notesOn,
+  sharingOfFirstCanvas,
   withNewIds,
   type Clipping,
 } from "../derived/derived";
+import { saveTexts } from "./saveTexts";
 
 export interface NotebookAccess {
   readTables: () => NotebookTables;
+  notebookTable: TableWriter<NotebookSettings, NewNotebookSettings>;
   noteTable: TableWriter<Note, NewNote>;
   linkTable: TableWriter<Link, NewLink>;
   columnTable: TableWriter<Column, NewColumn>;
@@ -77,7 +84,9 @@ export class NotebookCommands {
   }
 
   edit(id: string, text: string, mergeKey?: string): void {
-    this.access.inOneStep(() => this.access.noteTable.update(id, { text }), { mergeKey });
+    const isDatabase = this.notes.some((note) => note.id === id && note.kind === "database");
+    const formulaTexts = isDatabase ? new FormulaRenaming(id, this.access.readTables()).textsAfterRenamingDatabase(text) : [];
+    this.access.inOneStep(() => saveTexts(this.access.noteTable, [{ id, text }, ...formulaTexts]), { mergeKey });
   }
 
   move(moves: readonly WhiteboardMove[]): void {
@@ -98,6 +107,15 @@ export class NotebookCommands {
 
   labelLink(id: string, label: string): void {
     this.access.linkTable.update(id, { label: label || undefined });
+  }
+
+  shareNames(canvasId: string | undefined, names: NameSharing | undefined): void {
+    if (canvasId !== undefined) this.access.noteTable.update(canvasId, { names });
+    else {
+      const [settings] = this.access.readTables().notebook;
+      if (settings) this.access.notebookTable.update(settings.id, { names });
+      else this.access.notebookTable.insert({ names });
+    }
   }
 
   delete({ noteIds, linkIds = [], mergeKey }: Deletion): void {
@@ -179,11 +197,17 @@ export class NotebookCommands {
     return [...topIds];
   }
 
-  importInto(canvasId: string | undefined, summary: string, clipping: Clipping): string {
+  importInto(canvasId: string | undefined, summary: string, importedTables: NotebookTables): string {
     const place = freePlaceOn(notesOn(canvasId, this.notes));
     return this.access.inOneStep(() => {
-      const idea = this.access.noteTable.insert({ kind: "idea", text: summary, parentId: canvasId, ...place });
-      this.paste(idea.id, clipping, { x: 0, y: 0 });
+      const idea = this.access.noteTable.insert({
+        kind: "idea",
+        text: summary,
+        parentId: canvasId,
+        names: sharingOfFirstCanvas(importedTables),
+        ...place,
+      });
+      this.paste(idea.id, importedTables, { x: 0, y: 0 });
       return idea.id;
     });
   }

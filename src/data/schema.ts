@@ -14,11 +14,16 @@ export const columnKinds = [
 
 export type ColumnKind = (typeof columnKinds)[number];
 
+export const nameSharings = ["shared", "separate"] as const;
+
+export type NameSharing = (typeof nameSharings)[number];
+
 export const viewKinds = ["table", "board"] as const;
 
 export type ViewKind = (typeof viewKinds)[number];
 
 export const schema = defineSchema({
+  notebook: table({ names: field.choice(nameSharings).optional() }),
   notes: table(
     {
       kind: field.choice(["note", "idea", "database"]),
@@ -27,8 +32,9 @@ export const schema = defineSchema({
       x: field.number(),
       y: field.number(),
       width: field.number().optional(),
+      names: field.choice(nameSharings).optional(),
     },
-    { parentField: "parentId", version: 2 },
+    { parentField: "parentId", version: 3 },
   ),
   links: table({
     fromId: field.ref("notes"),

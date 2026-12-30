@@ -19,6 +19,10 @@ export interface DraftNote {
   savedId?: string;
 }
 
+export interface ListedNames {
+  canvasId: string | undefined;
+}
+
 export interface CanvasScreen extends Folds {
   screenCanvasId: string | undefined;
   notes: readonly Note[];
@@ -35,6 +39,8 @@ export interface CanvasScreen extends Folds {
   editNote: (note: EditedNote | undefined) => void;
   labelledLinkId: string | undefined;
   labelLink: (linkId: string | undefined) => void;
+  listedNames: ListedNames | undefined;
+  listNames: (names: ListedNames | undefined) => void;
   copy: (ids: readonly string[]) => string;
   cut: (ids: readonly string[]) => string;
   paste: (canvasId: string | undefined, text: string, at: Point) => void;

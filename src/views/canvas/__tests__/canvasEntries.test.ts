@@ -7,7 +7,7 @@ import { CanvasEntries, type Translate } from "../canvasEntries";
 import type { CanvasScreen } from "../canvasScreen";
 
 function noteOf(id: string, kind: Note["kind"], parentId?: string): Note {
-  return { id, kind, text: id, parentId, x: 0, y: 0, width: undefined };
+  return { id, kind, text: id, parentId, x: 0, y: 0, width: undefined, names: undefined };
 }
 
 const notes = [

@@ -7,6 +7,7 @@ import type { NotebookTables } from "../data";
 import { backupAtVersion1, schemaAtVersion1 } from "./notebookAtVersion1";
 import { backupAtVersion2, schemaAtVersion2 } from "./notebookAtVersion2";
 import { backupWithBoards, schemaWithBoards } from "./notebookWithBoards";
+import { backupWithColumnTypes, schemaWithColumnTypes } from "./notebookWithColumnTypes";
 import { backupWithReferences, schemaWithReferences } from "./notebookWithReferences";
 import { backupWithViews, schemaWithViews } from "./notebookWithViews";
 
@@ -25,6 +26,7 @@ const olderNotebooks: OlderNotebook[] = [
   { name: "version 2, with a reference column and no views", schema: schemaWithReferences, backup: backupWithReferences },
   { name: "version 2, with views and no order of rows", schema: schemaWithViews, backup: backupWithViews },
   { name: "version 2, with a board and an order of rows", schema: schemaWithBoards, backup: backupWithBoards },
+  { name: "version 3, with tags, times and durations", schema: schemaWithColumnTypes, backup: backupWithColumnTypes },
 ];
 
 async function storeNotebook(databaseName: string, { schema, backup }: OlderNotebook) {
@@ -41,8 +43,8 @@ async function storeNotebook(databaseName: string, { schema, backup }: OlderNote
   unmount();
 }
 
-function expectEverythingFrom(backup: Backup, tables: NotebookTables) {
-  const tableNames: TableName[] = ["notes", "links", "columns", "records", "views"];
+function expectEverythingFrom(backup: Backup, tables: Omit<NotebookTables, "notebook">) {
+  const tableNames = ["notes", "links", "columns", "records", "views"] as const;
   for (const name of tableNames) expect(tables[name]).toEqual(backup[name]?.data ?? []);
 }
 

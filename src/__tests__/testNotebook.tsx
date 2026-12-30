@@ -8,6 +8,7 @@ import { DataProvider, useBackup, useDataStatus, useHistory, useIsLoaded, useRow
 
 function useNotebook() {
   return {
+    notebook: useRows("notebook"),
     notes: useRows("notes"),
     links: useRows("links"),
     columns: useRows("columns"),

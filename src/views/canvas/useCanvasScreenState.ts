@@ -6,7 +6,7 @@ import { useNotebookCommands } from "../../commands/commands";
 import { clippingOf, nearestShownCanvas, newNoteWidth, noteByIdOf, notesOn, pathBetween, visibleLinksOn, type CopiedClipping } from "../../derived/derived";
 import { useI18n } from "../../i18n/i18n";
 import { useFolds } from "../folds/folds";
-import type { CanvasScreen, CanvasSelection, DraftNote, EditedNote } from "./canvasScreen";
+import type { CanvasScreen, CanvasSelection, DraftNote, EditedNote, ListedNames } from "./canvasScreen";
 
 interface CanvasScreenOptions {
   screenCanvasId: string | undefined;
@@ -29,6 +29,7 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
   const savedDraftIdRef = useRef<string>(undefined);
   const [editedNote, editNote] = useState<EditedNote>();
   const [labelledLinkId, labelLink] = useState<string>();
+  const [listedNames, setListedNames] = useState<ListedNames>();
   const [lastSelection, setLastSelection] = useState<CanvasSelection>({ canvasId: screenCanvasId, selectedIds: [] });
 
   const select: CanvasScreen["select"] = (canvasId, selectedIds) => setLastSelection({ canvasId, selectedIds });
@@ -60,7 +61,7 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
   const startNote: CanvasScreen["startNote"] = (parentId, { x, y }) => {
     select(parentId, []);
     savedDraftIdRef.current = undefined;
-    setDraft({ note: { id: draftNoteId, kind: "note", text: "", parentId, x, y, width: newNoteWidth } });
+    setDraft({ note: { id: draftNoteId, kind: "note", text: "", parentId, x, y, width: newNoteWidth, names: undefined } });
   };
   const startDatabase: CanvasScreen["startDatabase"] = (canvasId, at) => {
     const mergeKey = crypto.randomUUID();
@@ -100,6 +101,8 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
     editNote,
     labelledLinkId,
     labelLink,
+    listedNames,
+    listNames: setListedNames,
     copy,
     cut: (ids) => {
       const markdown = copy(ids);

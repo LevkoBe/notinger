@@ -1,6 +1,8 @@
 import { createData, type NewRowOfTable, type RowOfTable } from "@levkobe/c7one-dev/data";
 import { schema } from "./schema";
 
+export type NotebookSettings = RowOfTable<typeof schema, "notebook">;
+export type NewNotebookSettings = NewRowOfTable<typeof schema, "notebook">;
 export type Note = RowOfTable<typeof schema, "notes">;
 export type NewNote = NewRowOfTable<typeof schema, "notes">;
 export type Link = RowOfTable<typeof schema, "links">;
@@ -13,6 +15,7 @@ export type View = RowOfTable<typeof schema, "views">;
 export type NewView = NewRowOfTable<typeof schema, "views">;
 
 export interface NotebookTables {
+  notebook: readonly NotebookSettings[];
   notes: readonly Note[];
   links: readonly Link[];
   columns: readonly Column[];

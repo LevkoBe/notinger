@@ -4,7 +4,7 @@ import { breadcrumbOf, contentsOf, markdownOf, matchesIn, nearestShownCanvas, ne
 
 function noteOf(id: string, parentId?: string, place: { x?: number; y?: number } = {}): Note {
   const kind = id === id.toUpperCase() ? "idea" : "note";
-  return { id, kind, text: id, parentId, x: 0, y: 0, width: undefined, ...place };
+  return { id, kind, text: id, parentId, x: 0, y: 0, width: undefined, names: undefined, ...place };
 }
 
 const notes = [

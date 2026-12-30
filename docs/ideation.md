@@ -60,25 +60,17 @@ In hryvnias: [[price * rate]] shows a result
 Spent so far: [[sum(Expenses.amount)]] reads a database
 ```
 
-- [ ] One source of truth: define a value once, use it in many notes.
-- [ ] Calculations over a database's rows and columns.
-- [ ] A formula inside a sentence, or as a block of its own for longer ones.
-- [ ] In Interact you see the result, and hovering shows the formula. In Edit you see the formula.
-- [ ] Suggestions for names while typing `[[`.
-- [ ] Later: interactive pieces, such as a slider that changes a result.
+- [x] One source of truth: define a value once, use it in many notes.
+- [x] Calculations over a database's rows and columns, or only the rows of a view.
+- [x] A formula inside a sentence, or in a paragraph of its own for longer ones.
+- [x] In Interact you see the result, and hovering shows the formula. In Edit you see the formula.
+- [x] Suggestions for names while typing `[[`.
+- [x] Names in scopes set per idea, with a list of them.
+- [x] Renaming a database, column or view rewrites the formulas that use it.
+- [ ] Later: interactive pieces, such as a slider that changes a result. To decide first: its value would live in the formula's text, `[[a = 3]]`, but Interact never changes the text today.
+- [ ] Later, if sharing isn't enough: reading a name from another scope by its path, `Money.Expenses.amount`.
 
-How they behave:
-
-- **Nothing is stored except the formula.** Results are calculated again each time, so they can't be out of date.
-- **A name is looked up from the inside out:** this note, its canvas, then each canvas above. A definition on the first canvas works everywhere.
-- **A mistake or a circle** (`a` needs `b`, `b` needs `a`) shows an error in its place and breaks nothing else.
-- **Formulas can't run code.** The calculation comes from an existing package, never from `eval`, because an imported file could contain anything.
-
-To decide before starting:
-
-1. **Which package calculates?** _Recommended:_ compare two or three small expression packages by size, licence and safety. `mathjs` is the first candidate.
-2. **Where does a slider keep its value?** _Recommended:_ in the formula's own text, `[[a = 3]]`, so moving it is an ordinary edit with undo. But Interact never changes the text today, so this would be the one exception.
-3. **What if a column is renamed?** _Recommended:_ the app rewrites the formulas that use it, in the same undo step.
+How they work is in the [design](design.md#how-it-works).
 
 ## Iteration 2: Daily comfort and safety
 

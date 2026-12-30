@@ -26,6 +26,10 @@ export {
 } from "./board";
 export { positionAfter, positionBetween } from "./positions";
 export { defaultViewOf, storedViewsOf, viewsOf } from "./views";
+export { NameScopes, sharingOfFirstCanvas } from "./nameScopes";
+export type { LanguageTexts } from "./databaseValues";
+export { NotebookNames, type NamesOfScope, type PlacedName } from "./notebookNames";
+export { FormulaRenaming, type ChangedText } from "./formulaRenaming";
 export { hasNonEmptyMatch, matchesIn, type Match } from "./matches";
 export { freePlaceOn, freePlaceRightOf, largestCardSteps, newDatabaseWidth, newNoteWidth } from "./places";
 export { wrapIdsOf } from "./wraps";

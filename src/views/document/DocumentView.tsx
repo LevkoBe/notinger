@@ -6,8 +6,9 @@ import type { Note } from "../../data/data";
 import { useI18n } from "../../i18n/i18n";
 import type { FindOpening } from "../find/find";
 import { useFolds } from "../folds/folds";
-import { linkingComponents } from "../ideaLinks/ideaLinks";
+import { CanvasOfNoteContext, useSuggestedNames } from "../formulas/formulas";
 import { LazyMarkdownDocument } from "../markdownEditorChunk";
+import { noteComponents } from "../noteComponents";
 import { useEditingSession } from "../useEditingSession";
 
 interface DocumentViewProps extends FindOpening {
@@ -15,10 +16,11 @@ interface DocumentViewProps extends FindOpening {
   onLeave: () => void;
 }
 
-export function DocumentView({ note: { id, text: storedText }, onLeave, isFindOpen, onFindOpenChange }: DocumentViewProps) {
+export function DocumentView({ note: { id, text: storedText, parentId }, onLeave, isFindOpen, onFindOpenChange }: DocumentViewProps) {
   const { t } = useI18n();
   const commands = useNotebookCommands();
   const { openWraps } = useFolds();
+  const suggestedNames = useSuggestedNames(parentId);
   const { text, changeText, saveNow, finish } = useEditingSession({
     storedText,
     save: (editedText, mergeKey) => commands.edit(id, editedText, mergeKey),
@@ -31,17 +33,20 @@ export function DocumentView({ note: { id, text: storedText }, onLeave, isFindOp
   return (
     <Box width="fill" height="fill" onBlur={saveNow} className="p-3">
       <Suspense>
-        <LazyMarkdownDocument
-          value={text}
-          onValueChange={changeText}
-          onModeChange={finish}
-          openWrapIds={openWraps.openIdsIn(id)}
-          onOpenWrapIdsChange={(openIds) => openWraps.setOpenIds({ [id]: openIds })}
-          wrapMenu={wrapMenu}
-          components={linkingComponents}
-          isFindOpen={isFindOpen}
-          onFindOpenChange={onFindOpenChange}
-        />
+        <CanvasOfNoteContext value={parentId}>
+          <LazyMarkdownDocument
+            value={text}
+            onValueChange={changeText}
+            onModeChange={finish}
+            openWrapIds={openWraps.openIdsIn(id)}
+            onOpenWrapIdsChange={(openIds) => openWraps.setOpenIds({ [id]: openIds })}
+            wrapMenu={wrapMenu}
+            components={noteComponents}
+            formulaNames={suggestedNames}
+            isFindOpen={isFindOpen}
+            onFindOpenChange={onFindOpenChange}
+          />
+        </CanvasOfNoteContext>
       </Suspense>
     </Box>
   );

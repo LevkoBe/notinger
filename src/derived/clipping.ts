@@ -5,7 +5,7 @@ import { columnsOf, labelByRecordIdOf, markdownTableOf, recordsOf, referencedRec
 import { withRedirectedLinks } from "./textLinks";
 import { withRedirectedColumns } from "./views";
 
-export type Clipping = NotebookTables;
+export type Clipping = Omit<NotebookTables, "notebook">;
 
 export interface CopiedClipping extends Clipping {
   markdown: string;
@@ -79,7 +79,7 @@ export function markdownOf(ids: readonly string[], { notes, columns, records }: 
   return blocksOf(notes.filter(({ id }) => ids.includes(id)), 1).join("\n\n");
 }
 
-export function clippingOf(ids: readonly string[], tables: NotebookTables, locale: string): CopiedClipping {
+export function clippingOf(ids: readonly string[], tables: Clipping, locale: string): CopiedClipping {
   const { notes, links, columns, records, views } = tables;
   const contentIds = contentIdsOf(ids, notes);
   return {

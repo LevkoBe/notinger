@@ -1,15 +1,17 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { byId, openNotebook } from "../../__tests__/testNotebook";
-import { notesOn, type Clipping } from "../../derived/derived";
+import type { NotebookTables } from "../../data/data";
+import { notesOn } from "../../derived/derived";
 
 let notebook: Awaited<ReturnType<typeof openNotebook>>;
 let ownNoteId: string;
 
-const importedFile: Clipping = {
+const importedFile: NotebookTables = {
+  notebook: [],
   notes: [
-    { id: "trees", kind: "idea", text: "Trees", parentId: undefined, x: 100, y: 50, width: undefined },
-    { id: "avl", kind: "note", text: "See [graphs](#/graphs) and [elsewhere](#/unknown)", parentId: "trees", x: 7, y: 9, width: 240 },
-    { id: "graphs", kind: "note", text: "`#/avl` and [trees](#/trees)", parentId: undefined, x: 500, y: 80, width: 260 },
+    { id: "trees", kind: "idea", text: "Trees", parentId: undefined, x: 100, y: 50, width: undefined, names: undefined },
+    { id: "avl", kind: "note", text: "See [graphs](#/graphs) and [elsewhere](#/unknown)", parentId: "trees", x: 7, y: 9, width: 240, names: undefined },
+    { id: "graphs", kind: "note", text: "`#/avl` and [trees](#/trees)", parentId: undefined, x: 500, y: 80, width: 260, names: undefined },
   ],
   links: [
     { id: "known", fromId: "avl", toId: "graphs", label: "is a" },

@@ -1,6 +1,7 @@
 import { useEffect, useImperativeHandle, type Ref } from "react";
 import { useShortcuts } from "@levkobe/c7one-dev";
 import { useI18n } from "../../i18n/i18n";
+import { NamesDialog } from "../formulas/formulas";
 import { CanvasEntries, entriesKeepingBrowserZoom } from "./canvasEntries";
 import { CanvasScreenContext, type CanvasScreen } from "./canvasScreen";
 import { CanvasView } from "./CanvasView";
@@ -19,7 +20,7 @@ interface CanvasScreenViewProps {
 export function CanvasScreenView({ canvasId, noteToShowId, onEnter, screenRef }: CanvasScreenViewProps) {
   const { t } = useI18n();
   const screen = useCanvasScreenState({ screenCanvasId: canvasId, enter: onEnter });
-  const { selection, goTo, links, labelledLinkId, labelLink, commands } = screen;
+  const { selection, goTo, links, labelledLinkId, labelLink, listedNames, listNames, enter, commands } = screen;
 
   useShortcuts(() => [...new CanvasEntries(screen, t, selection).all, ...entriesKeepingBrowserZoom]);
   useImperativeHandle(screenRef, () => ({ goTo }));
@@ -37,6 +38,9 @@ export function CanvasScreenView({ canvasId, noteToShowId, onEnter, screenRef }:
           onSave={(label) => commands.labelLink(labelledLink.id, label)}
           onClose={() => labelLink(undefined)}
         />
+      )}
+      {listedNames && (
+        <NamesDialog canvasId={listedNames.canvasId} onEnter={enter} onClose={() => listNames(undefined)} />
       )}
     </CanvasScreenContext.Provider>
   );

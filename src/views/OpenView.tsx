@@ -7,6 +7,7 @@ import { DatabaseView } from "./database/database";
 import { DocumentView } from "./document/document";
 import { FindPanel, type FindOpening } from "./find/find";
 import { FoldsProvider } from "./folds/folds";
+import { NotebookNamesProvider } from "./formulas/formulas";
 import { PeekIdeaContext } from "./ideaLinks/ideaLinks";
 import { IdeaPeekModal } from "./IdeaPeekModal";
 import { usePreviousValue } from "./usePreviousValue";
@@ -89,12 +90,14 @@ function OpenNotebook(findOpening: FindOpening) {
     enter(enteredId);
   };
   return (
-    <FoldsProvider>
-      <PeekIdeaContext value={setPeekedIdeaId}>
-        <OpenPlace {...findOpening} id={id} onEnter={enter} />
-        <IdeaPeekModal ideaId={peekedIdeaId} onClose={stopPeeking} onEnter={enterFromPeek} />
-      </PeekIdeaContext>
-    </FoldsProvider>
+    <NotebookNamesProvider>
+      <FoldsProvider>
+        <PeekIdeaContext value={setPeekedIdeaId}>
+          <OpenPlace {...findOpening} id={id} onEnter={enter} />
+          <IdeaPeekModal ideaId={peekedIdeaId} onClose={stopPeeking} onEnter={enterFromPeek} />
+        </PeekIdeaContext>
+      </FoldsProvider>
+    </NotebookNamesProvider>
   );
 }
 
