@@ -15,6 +15,8 @@ const importedFile: Clipping = {
     { id: "known", fromId: "avl", toId: "graphs", label: "is a" },
     { id: "dangling", fromId: "avl", toId: "missing", label: undefined },
   ],
+  columns: [],
+  records: [],
 };
 
 beforeEach(async () => {

@@ -49,9 +49,22 @@ Escape leads from Edit to Interact, and from there to the canvas. One undo on th
 - **Remove one:** place the cursor in it and press Ctrl + − again.
 - **Make it an idea:** in Interact, right-click the wrap → *Turn into an idea*. The text moves to a new idea beside the note and leaves a link.
 
+## Databases
+
+A database is a table with columns you choose.
+
+- **Make one:** right-click empty space → *New database*. Type a name and press Enter.
+- **On the canvas** it shows its first five rows. It moves, links, wraps and copies like a note.
+- **Open it** with Enter, a double click or the button in its corner. Escape goes back.
+- **Fill it:** click a cell and type. Enter saves, Escape cancels, Tab goes to the next cell. *Add a row* is below the table.
+- **Columns:** `+` adds one: text, number, yes or no, choice or date. Click a column's name to edit, move or delete it.
+- **Choices:** type a new one into a cell to add it to the column.
+- **Changing a type loses nothing:** values that don't fit look empty, and return when you change the type back.
+- **Copied into another program,** it becomes a markdown table.
+
 ## Find
 
-Ctrl + F searches this canvas and everything inside its ideas. Enter goes to the next match and opens the ideas on the way. The `.*` button switches to regular expressions. In a document, it searches that text only.
+Ctrl + F searches this canvas and everything inside its ideas. Enter goes to the next match and opens the ideas on the way. The `.*` button switches to regular expressions. In a document, it searches that text only. In an open database, it shows only the rows with that text.
 
 ## Backup
 
@@ -69,7 +82,7 @@ Settings (the gear) → scroll down to *Backup*.
 | Ctrl + − | Close the selected idea, or wrap the selection. Nothing selected: zoom out | Edit: wrap or unwrap. Interact: close the focused wrap |
 | Ctrl + + | Open the selected idea. Nothing selected: zoom in | Interact: open the focused wrap |
 | Ctrl + Shift + − / + | Close or open every level | Interact: close or open every wrap |
-| Enter | Open the note or idea; label the link | |
+| Enter | Open the note, idea or database; label the link | |
 | Escape | Clear the selection, then go up one level | Edit → Interact → canvas |
 | Ctrl + E | | Switch Edit and Interact |
 | Ctrl + B / I / K | | Bold, italic, link |
@@ -82,7 +95,7 @@ The `=` key works as `+`.
 
 ## Check everything
 
-About 15 minutes, after a larger change or a library update. Every line was tried in the real app by a script on 2026-12-29 and worked. How the themes look is for your eyes.
+About 15 minutes, after a larger change or a library update. Every line was tried in the real app by a script on 2026-12-29 and worked. The exception is in *Databases*: wrapping, deleting and undoing were only checked by the tests. How the themes look is for your eyes.
 
 **Before you start:** export your notes. Then use a private browser window: it has its own empty Notinger and forgets it when closed.
 
@@ -114,6 +127,15 @@ Run `npm run test` first. Lines marked **T** are covered by it at least in part,
 - [ ] Turn a wrap into an idea → a link is left, and a click on it shows the idea. Undo → the wrap is back. **T**
 - [ ] Type a word and reload at once → the word is there. **T**
 - [ ] Edit, leave the document, undo once → the whole session is gone. **T**
+
+**Databases**
+
+- [ ] New database, name it, open it with Enter → one column and one empty row. **T**
+- [ ] Add a column of each type and fill a row → every value looks right. Reload → still there. **T**
+- [ ] Type a new choice into a choice cell → it's offered in the next row too. One undo takes back both. **T**
+- [ ] Change a number column to a date and back → empty, then the numbers again. **T**
+- [ ] Ctrl + F in the database → only the matching rows. On the canvas → the database is found by a word in its rows. **T**
+- [ ] Wrap it, then delete the idea and undo → the database is back with its rows. **T**
 
 **Find** (import `seeds/c7one.json` first)
 

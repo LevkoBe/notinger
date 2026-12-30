@@ -7,6 +7,7 @@ interface Area extends Point {
 }
 
 export const newNoteWidth = 260;
+export const newDatabaseWidth = 480;
 export const largestCardSteps = 80;
 const stepPx = 4;
 const borderPx = 10;
@@ -15,9 +16,9 @@ const ideaHeight = 80;
 const gap = 40;
 
 function areaOf({ kind, x, y, width }: Note): Area {
-  return kind === "note"
-    ? { x, y, width: width ?? newNoteWidth, height: largestCard }
-    : { x, y, width: width ?? largestCard, height: ideaHeight };
+  return kind === "idea"
+    ? { x, y, width: width ?? largestCard, height: ideaHeight }
+    : { x, y, width: width ?? newNoteWidth, height: largestCard };
 }
 
 function overlaps(area: Area, otherArea: Area): boolean {

@@ -3,6 +3,7 @@ import { Box, EmptyMessage, useHashRoute, useIsMobile } from "@levkobe/c7one-dev
 import { useDataStatus, useIsLoaded, useRow } from "../data/data";
 import { useI18n } from "../i18n/i18n";
 import { CanvasScreenView, type CanvasScreenHandle } from "./canvas/canvas";
+import { DatabaseView } from "./database/database";
 import { DocumentView } from "./document/document";
 import { FindPanel, type FindOpening } from "./find/find";
 import { FoldsProvider } from "./folds/folds";
@@ -64,12 +65,15 @@ function OpenPlace({ id, onEnter, ...findOpening }: FindOpening & { id: string; 
   if (place?.kind === "note") {
     return <DocumentView key={id} {...findOpening} note={place} onLeave={() => onEnter(place.parentId)} />;
   }
-  const isBackFromDocument = previousPlace?.kind === "note" && previousPlace.parentId === place?.id;
+  if (place?.kind === "database") {
+    return <DatabaseView key={id} {...findOpening} databaseId={id} onLeave={() => onEnter(place.parentId)} />;
+  }
+  const isBackFromFullScreen = previousPlace !== undefined && previousPlace.kind !== "idea" && previousPlace.parentId === place?.id;
   return (
     <OpenCanvas
       {...findOpening}
       canvasId={place?.id}
-      noteToShowId={isBackFromDocument ? previousPlace.id : undefined}
+      noteToShowId={isBackFromFullScreen ? previousPlace.id : undefined}
       onEnter={onEnter}
     />
   );

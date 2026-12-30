@@ -1,9 +1,10 @@
 import { useMemo, useRef, useState } from "react";
 import { withUnixLineEnds } from "@levkobe/c7one-dev";
 import type { WhiteboardView } from "@levkobe/c7one-dev/whiteboard";
-import { useRows } from "../../data/data";
+import { useReadEveryTable, useRows } from "../../data/data";
 import { useNotebookCommands } from "../../commands/commands";
 import { clippingOf, nearestShownCanvas, newNoteWidth, noteByIdOf, notesOn, pathBetween, visibleLinksOn, type CopiedClipping } from "../../derived/derived";
+import { useI18n } from "../../i18n/i18n";
 import { useFolds } from "../folds/folds";
 import type { CanvasScreen, CanvasSelection, DraftNote, EditedNote } from "./canvasScreen";
 
@@ -17,8 +18,10 @@ const draftNoteId = "draft";
 let lastClippingInThisTab: CopiedClipping | undefined;
 
 export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOptions): CanvasScreen {
+  const { t } = useI18n();
   const notes = useRows("notes");
   const links = useRows("links");
+  const readTables = useReadEveryTable();
   const commands = useNotebookCommands();
   const { openIdeas, openWraps } = useFolds();
   const viewByCanvasRef = useRef(new Map<string | undefined, WhiteboardView>());
@@ -39,7 +42,7 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
   }, [lastSelection, screenCanvasId, notes, links, openIdeas.peekWidthByIdea]);
 
   const copy = (ids: readonly string[]) => {
-    const clipping = clippingOf(ids, notes, links);
+    const clipping = clippingOf(ids, readTables());
     if (clipping.notes.length > 0) lastClippingInThisTab = clipping;
     return clipping.markdown;
   };
@@ -58,6 +61,12 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
     select(parentId, []);
     savedDraftIdRef.current = undefined;
     setDraft({ note: { id: draftNoteId, kind: "note", text: "", parentId, x, y, width: newNoteWidth } });
+  };
+  const startDatabase: CanvasScreen["startDatabase"] = (canvasId, at) => {
+    const mergeKey = crypto.randomUUID();
+    const id = commands.createDatabase(canvasId, at, t("database.firstColumn"), mergeKey);
+    select(canvasId, [id]);
+    editNote({ id, mergeKey });
   };
   const saveDraft: CanvasScreen["saveDraft"] = (text, mergeKey) => {
     if (!draft) return;
@@ -84,6 +93,7 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
     select,
     draft,
     startNote,
+    startDatabase,
     saveDraft,
     finishDraft,
     editedNote,

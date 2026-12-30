@@ -5,6 +5,17 @@ export type Note = RowOfTable<typeof schema, "notes">;
 export type NewNote = NewRowOfTable<typeof schema, "notes">;
 export type Link = RowOfTable<typeof schema, "links">;
 export type NewLink = NewRowOfTable<typeof schema, "links">;
+export type Column = RowOfTable<typeof schema, "columns">;
+export type NewColumn = NewRowOfTable<typeof schema, "columns">;
+export type DatabaseRecord = RowOfTable<typeof schema, "records">;
+export type NewDatabaseRecord = NewRowOfTable<typeof schema, "records">;
+
+export interface NotebookTables {
+  notes: readonly Note[];
+  links: readonly Link[];
+  columns: readonly Column[];
+  records: readonly DatabaseRecord[];
+}
 
 export const {
   DataProvider,

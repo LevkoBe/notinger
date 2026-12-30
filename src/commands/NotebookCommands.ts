@@ -1,11 +1,22 @@
 import { extractWrap, hashHrefOf } from "@levkobe/c7one-dev";
 import type { Point, WhiteboardMove } from "@levkobe/c7one-dev/whiteboard";
 import { rowsInTreeOrder, type History, type TableWriter } from "@levkobe/c7one-dev/data";
-import type { Link, NewLink, NewNote, Note } from "../data/data";
+import type {
+  Column,
+  DatabaseRecord,
+  Link,
+  NewColumn,
+  NewDatabaseRecord,
+  NewLink,
+  NewNote,
+  Note,
+  NotebookTables,
+} from "../data/data";
 import {
   contentIdsOf,
   freePlaceOn,
   freePlaceRightOf,
+  newDatabaseWidth,
   newNoteWidth,
   notesOn,
   withNewIds,
@@ -13,9 +24,11 @@ import {
 } from "../derived/derived";
 
 export interface NotebookAccess {
-  readTables: () => { notes: readonly Note[]; links: readonly Link[] };
+  readTables: () => NotebookTables;
   noteTable: TableWriter<Note, NewNote>;
   linkTable: TableWriter<Link, NewLink>;
+  columnTable: TableWriter<Column, NewColumn>;
+  recordTable: TableWriter<DatabaseRecord, NewDatabaseRecord>;
   inOneStep: History["inOneStep"];
 }
 
@@ -47,6 +60,19 @@ export class NotebookCommands {
     return this.access.inOneStep(insertNote, { mergeKey });
   }
 
+  createDatabase(canvasId: string | undefined, { x, y }: Point, firstColumnName: string, mergeKey?: string): string {
+    const { noteTable, columnTable, recordTable, inOneStep } = this.access;
+    return inOneStep(
+      () => {
+        const { id: databaseId } = noteTable.insert({ kind: "database", text: "", parentId: canvasId, x, y, width: newDatabaseWidth });
+        columnTable.insert({ databaseId, name: firstColumnName, kind: "text", position: 0 });
+        recordTable.insert({ databaseId, valueByColumnId: {} });
+        return databaseId;
+      },
+      { mergeKey },
+    );
+  }
+
   edit(id: string, text: string, mergeKey?: string): void {
     this.access.inOneStep(() => this.access.noteTable.update(id, { text }), { mergeKey });
   }
@@ -75,9 +101,13 @@ export class NotebookCommands {
     const removedNoteIds = contentIdsOf(noteIds, this.notes);
     const isRemoved = ({ id, fromId, toId }: Link) =>
       linkIds.includes(id) || removedNoteIds.has(fromId) || removedNoteIds.has(toId);
+    const isInRemovedDatabase = ({ databaseId }: Column | DatabaseRecord) => removedNoteIds.has(databaseId);
+    const { columns, records } = this.access.readTables();
     this.access.inOneStep(
       () => {
         for (const { id } of this.links.filter(isRemoved)) this.access.linkTable.remove(id);
+        for (const { id } of records.filter(isInRemovedDatabase)) this.access.recordTable.remove(id);
+        for (const { id } of columns.filter(isInRemovedDatabase)) this.access.columnTable.remove(id);
         for (const id of removedNoteIds) this.access.noteTable.remove(id);
       },
       { mergeKey },
@@ -125,7 +155,7 @@ export class NotebookCommands {
   }
 
   paste(canvasId: string | undefined, clipping: Clipping, at: Point): string[] {
-    const { notes, links } = withNewIds(clipping);
+    const { notes, links, columns, records } = withNewIds(clipping);
     const topNotes = rowsInTreeOrder(notes, "parentId").flatMap(({ row, depth }) => (depth === 0 ? [row] : []));
     const topIds = new Set(topNotes.map(({ id }) => id));
     const corner = topLeftOf(topNotes);
@@ -138,6 +168,8 @@ export class NotebookCommands {
     this.access.inOneStep(() => {
       this.access.noteTable.insertRows(notes.map((note) => (topIds.has(note.id) ? placeOnCanvas(note) : note)));
       this.access.linkTable.insertRows(links);
+      this.access.columnTable.insertRows(columns);
+      this.access.recordTable.insertRows(records);
     });
     return [...topIds];
   }

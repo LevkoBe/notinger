@@ -65,7 +65,7 @@ export async function openApp(databaseName: string = crypto.randomUUID()) {
       </ToastProvider>
     </C7OneProvider>,
   );
-  await waitFor(() => expect(document.querySelector("[data-c7-whiteboard], [data-c7-md-document]")).not.toBeNull());
+  await waitFor(() => expect(document.querySelector("[data-c7-whiteboard], [data-c7-md-document], [data-c7-editable-table]")).not.toBeNull());
   return {
     current: () => notebook,
     noteById: (id: string) => notebook.notes.find((note) => note.id === id),

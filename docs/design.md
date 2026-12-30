@@ -18,7 +18,7 @@ How Notinger works inside, and why. For use, see the [guide](guide.md); for what
 | Decision | Why |
 | --- | --- |
 | Collapse, group and "turn into an idea" are one operation, **wrap** | One thing to learn, at every size |
-| Two kinds of thing: note and idea | Opening a note as a document converts nothing |
+| Three kinds of thing: note, idea and database | Opening a note as a document converts nothing |
 | A document is in **Edit or Interact**, never both | A click means one thing in each. The text can't change by accident while you read |
 | Wraps are written into the text | They survive editing, copying and export. Positions stored beside the text would break on every edit |
 | What is open or closed isn't content | It's remembered per browser. Undo and backup ignore it |
@@ -29,10 +29,16 @@ How Notinger works inside, and why. For use, see the [guide](guide.md); for what
 
 ## Data
 
-Two tables, in [schema.ts](../src/data/schema.ts), stored in the browser's IndexedDB:
+Four tables, in [schema.ts](../src/data/schema.ts), stored in the browser's IndexedDB:
 
-- **notes:** `kind` (note or idea), `text`, `parentId`, `x`, `y`, `width`. An idea's `text` is its summary, and its contents are the notes whose `parentId` it is. Without a parent, a note is on the first canvas.
+- **notes:** `kind` (note, idea or database), `text`, `parentId`, `x`, `y`, `width`. An idea's `text` is its summary, and its contents are the notes whose `parentId` it is. A database's `text` is its name. Without a parent, a note is on the first canvas.
 - **links:** `fromId`, `toId`, `label`.
+- **columns:** `databaseId`, `name`, `kind`, `choices`, `position`.
+- **records:** `databaseId`, `valueByColumnId`. The rows of a database.
+
+Values are kept by the column's id, so renaming a column touches no row. Changing a column's type changes no value either: one that doesn't fit is shown as empty.
+
+A database is a row of `notes`, so moving, linking, wrapping and the breadcrumb work without knowing about databases.
 
 `x` and `y` count from the parent canvas, so moving an idea touches none of its contents.
 
@@ -71,12 +77,12 @@ src/
   data/       the tables
   derived/    reads: what is on a canvas, visible links, matches, places
   commands/   writes: each method is one undo step
-  views/      canvas, document, find, folds, settings
+  views/      canvas, document, database, find, folds, settings
   i18n/       en, uk
 seeds/        ready-made notes to import
 ```
 
-From the library: `data` (tables, undo, backup, storage), `whiteboard` (on React Flow), `markdown` and its editor (on `marked` and CodeMirror), `useShortcuts`, `FindBar`.
+From the library: `data` (tables, undo, backup, storage, `EditableTable`), `whiteboard` (on React Flow), `markdown` and its editor (on `marked` and CodeMirror), `useShortcuts`, `FindBar`.
 
 ## Working on it
 

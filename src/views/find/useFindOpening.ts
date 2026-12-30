@@ -11,7 +11,8 @@ const anyCanvas = "canvas";
 
 export function useFindOpening(): FindOpening {
   const [openId] = useHashRoute();
-  const place = useRow("notes", openId)?.kind === "note" ? openId : anyCanvas;
+  const openNote = useRow("notes", openId);
+  const place = openNote === undefined || openNote.kind === "idea" ? anyCanvas : openId;
   const [placeWithFind, setPlaceWithFind] = useState<string>();
   const isFindOpen = placeWithFind === place;
   if (placeWithFind !== undefined && !isFindOpen) setPlaceWithFind(undefined);

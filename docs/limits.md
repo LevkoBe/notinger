@@ -69,9 +69,10 @@ Beyond 10,000 notes nothing was measured. All notes are kept in memory (about 13
 
 ## Small known gaps
 
-- The backup holds notes and links. Settings and what is open or closed aren't in it.
+- The backup holds notes, links and databases. Settings and what is open or closed aren't in it.
 - The reminder knows that a file was offered for download, not that you kept it.
 - Images aren't stored. A markdown image is only an address, so it disappears when the site removes it.
+- A database draws all its rows. With 1,000 it opens in about a second and saves a cell in 0.1 s. More wasn't measured.
 - Closing the tab at the very moment of a huge change (several MB, such as a large import) isn't protected as typing is.
 - A link to a deleted idea stays in the text, dimmed.
 
@@ -87,7 +88,7 @@ Beyond 10,000 notes nothing was measured. All notes are kept in memory (about 13
 
 ## What the next iterations add
 
-- **Databases and formulas:** the first change to the stored tables, so the first `version` and `migrate`. An imported file can contain formulas, so they must never run as code.
+- **Formulas:** an imported file can contain formulas, so they must never run as code.
 - **AI agents:** note text leaves the computer for the first time, and an API key has to be kept somewhere. A key in browser storage can be read by any script on the page. An agent can also change many notes at once, so each of its actions must be one undo step.
 - **Flash cards:** review dates must be stored. Wraps are identified by an id in the text, and text pasted from outside can bring the same id twice.
 - **Images and sketches:** pictures are far larger than text. The space and memory numbers above stop being valid, and so does keeping everything in one backup file.

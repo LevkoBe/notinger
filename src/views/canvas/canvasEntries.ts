@@ -11,6 +11,7 @@ import {
   LogIn,
   Pencil,
   Scissors,
+  Table2,
   Tag,
   Trash2,
   UnfoldVertical,
@@ -90,6 +91,7 @@ export class CanvasEntries {
     const { t } = this;
     return [
       { label: t("canvas.newNote"), icon: FilePlus, onSelect: () => this.screen.startNote(this.canvasId, this.at) },
+      { label: t("canvas.newDatabase"), icon: Table2, onSelect: () => this.screen.startDatabase(this.canvasId, this.at) },
       this.pasteEntry,
       "-",
       { label: t("canvas.zoomIn"), icon: ZoomIn, shortcut: "Ctrl++", repeatable: true, onSelect: () => this.view?.zoomIn() },
@@ -108,6 +110,12 @@ export class CanvasEntries {
       return [
         { label: t("note.openAsDocument"), icon: FileText, shortcut: "Enter", onSelect: () => screen.enter(id) },
         { label: t("note.edit"), icon: Pencil, onSelect: edit },
+      ];
+    }
+    if (kind === "database") {
+      return [
+        { label: t("database.open"), icon: Table2, shortcut: "Enter", onSelect: () => screen.enter(id) },
+        { label: t("database.rename"), icon: Pencil, onSelect: edit },
       ];
     }
     return [

@@ -3,18 +3,21 @@ import type { ReactNode } from "react";
 import { IndexedDbSource } from "@levkobe/c7one-dev/data";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { expect } from "vitest";
-import { useNotebookCommands } from "../commands/commands";
+import { useDatabaseCommands, useNotebookCommands } from "../commands/commands";
 import { DataProvider, useBackup, useDataStatus, useHistory, useIsLoaded, useRows, useTable } from "../data/data";
 
 function useNotebook() {
   return {
     notes: useRows("notes"),
     links: useRows("links"),
+    columns: useRows("columns"),
+    records: useRows("records"),
     noteTable: useTable("notes"),
     linkTable: useTable("links"),
     history: useHistory(),
     backup: useBackup(),
     commands: useNotebookCommands(),
+    databaseCommands: useDatabaseCommands(),
     status: useDataStatus(),
     isLoaded: useIsLoaded(),
   };

@@ -1,28 +1,16 @@
 import type { MouseEvent, ReactNode } from "react";
-import { Box, DraftTextInput, Icon, IconButton, Label, Quantity } from "@levkobe/c7one-dev";
+import { Box, Icon, IconButton, Quantity } from "@levkobe/c7one-dev";
 import { LogIn, StickyNote, X } from "lucide-react";
 import type { Note } from "../../data/data";
 import { largestCardSteps, notesOn } from "../../derived/derived";
 import { useI18n } from "../../i18n/i18n";
 import { isPlainClick } from "../isPlainClick";
 import { useCanvasScreen } from "./canvasScreen";
+import { Summary } from "./Summary";
 
-function Summary({ idea: { id, text } }: { idea: Note }) {
+function IdeaSummary({ idea }: { idea: Note }) {
   const { t } = useI18n();
-  const { commands, editedNote, editNote } = useCanvasScreen();
-  if (id !== editedNote?.id) return <Label className="min-w-0 break-words">{text || t("idea.untitled")}</Label>;
-  return (
-    <DraftTextInput
-      aria-label={t("idea.summary")}
-      placeholder={t("idea.summary")}
-      initialText={text}
-      onCommit={(summary) => {
-        commands.edit(id, summary, editedNote.mergeKey);
-        editNote(undefined);
-      }}
-      onCancel={() => editNote(undefined)}
-    />
-  );
+  return <Summary note={idea} fieldLabel={t("idea.summary")} untitled={t("idea.untitled")} />;
 }
 
 export function IdeaTag({ idea }: { idea: Note }) {
@@ -40,7 +28,7 @@ export function IdeaTag({ idea }: { idea: Note }) {
       onClick={openPeek}
       className="cursor-pointer c7-align gap-3 px-3 py-2"
     >
-      <Summary idea={idea} />
+      <IdeaSummary idea={idea} />
       <Quantity
         amount={contentCount}
         unit={<Icon icon={StickyNote} />}
@@ -58,7 +46,7 @@ export function IdeaPeek({ idea, children }: { idea: Note; children: ReactNode }
     <Box width="fill" className="gap-2 p-2">
       <Box flow="row" width="fill" className="c7-align gap-1">
         <Box width="fill" className="px-1">
-          <Summary idea={idea} />
+          <IdeaSummary idea={idea} />
         </Box>
         <IconButton icon={LogIn} label={t("idea.enter")} onClick={() => enter(idea.id)} />
         <IconButton icon={X} label={t("idea.close")} onClick={() => openIdeas.close([idea.id])} />

@@ -28,6 +28,7 @@ export interface CanvasScreen extends Folds {
   select: (canvasId: string | undefined, selectedIds: readonly string[]) => void;
   draft: DraftNote | undefined;
   startNote: (canvasId: string | undefined, at: Point) => void;
+  startDatabase: (canvasId: string | undefined, at: Point) => void;
   saveDraft: (text: string, mergeKey: string) => void;
   finishDraft: (text: string, mergeKey: string | undefined) => void;
   editedNote: EditedNote | undefined;

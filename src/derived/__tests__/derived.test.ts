@@ -69,7 +69,7 @@ describe("markdownOf", () => {
       noteOf("inside", "DEEPER"),
       noteOf("other"),
     ];
-    expect(markdownOf(["below", "right", "left", "IDEA"], placed)).toBe(
+    expect(markdownOf(["below", "right", "left", "IDEA"], { notes: placed, columns: [], records: [] })).toBe(
       "left\n\nright\n\n# IDEA\n\n## DEEPER\n\ninside\n\nbelow",
     );
   });
@@ -85,7 +85,7 @@ describe("matchesIn", () => {
     noteOf("inside", "DEEPER"),
   ];
   const found = (canvasId: string | undefined, pattern: RegExp, searched = placed) =>
-    matchesIn(canvasId, searched, pattern).map(({ note, path }) => [...path.map(({ id }) => id), note.id].join(" › "));
+    matchesIn(canvasId, { notes: searched, recordTextByDatabase: new Map() }, pattern).map(({ note, path }) => [...path.map(({ id }) => id), note.id].join(" › "));
 
   it("lists matches in reading order, each with the way to it", () => {
     expect(found(undefined, /e/giu)).toEqual(["left", "IDEA", "IDEA › DEEPER", "IDEA › DEEPER › inside", "below"]);

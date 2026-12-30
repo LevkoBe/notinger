@@ -5,6 +5,7 @@ import { notesOn, visibleLinksOn, type VisibleLink } from "../../derived/derived
 import { useI18n } from "../../i18n/i18n";
 import { CanvasEntries } from "./canvasEntries";
 import { useCanvasScreen } from "./canvasScreen";
+import { DatabaseCard } from "./DatabaseCard";
 import { IdeaPeek, IdeaTag } from "./Idea";
 import { NoteCard } from "./NoteCard";
 
@@ -17,6 +18,7 @@ const nothingSelected: readonly string[] = [];
 function CanvasItemContent({ note }: { note: Note }) {
   const { openIdeas } = useCanvasScreen();
   if (note.kind === "note") return <NoteCard note={note} />;
+  if (note.kind === "database") return <DatabaseCard database={note} />;
   return openIdeas.isOpen(note.id) ? (
     <IdeaPeek idea={note}>
       <CanvasView canvasId={note.id} />
@@ -66,7 +68,7 @@ export function CanvasView({ canvasId }: { canvasId: string | undefined }) {
       itemMenu={menuOfSelected}
       linkMenu={menuOfSelected}
       onCreate={(at) => screen.startNote(canvasId, at)}
-      onOpen={({ id }) => screen.editNote({ id })}
+      onOpen={({ id, note }) => (note.kind === "database" ? screen.enter(id) : screen.editNote({ id }))}
       onMove={(moves) => commands.move(moves)}
       onResize={({ id }, width) => (openIdeas.isOpen(id) ? openIdeas.resizePeek(id, width) : commands.resize(id, width))}
       onLink={(fromId, toId) => commands.link(fromId, toId)}

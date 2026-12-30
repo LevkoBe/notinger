@@ -6,6 +6,14 @@ The only list of future work: issues, iterations, ideas. `lib` marks work that b
 
 Raw thoughts, unsorted.
 
+- [ ] copy-paste doesn't make a table in Google Sheets. Can we fix that?
+- [ ] auto-colored tags with `#` hash
+- [ ] auto-highlighted history (as in VSCode)
+- [ ] plugins (\*)
+- [ ] hotkey ideas:
+  - [ ]
+- [ ] some notes are opened weird, and there is "Enter" button. Why different look?
+
 ## Issues
 
 - [ ] The notes have only one copy. The app reminds you to export after a week, but it still depends on you → automatic backup.
@@ -19,7 +27,7 @@ Raw thoughts, unsorted.
 - [ ] Images are only web addresses: they disappear when the site removes them.
 - [ ] Code blocks have no colours. `lib` has `HighlightedCode`; it only needs connecting.
 - [ ] In Ukrainian, the names of themes, shapes and settings stay in English. `lib`
-- [ ] Settings show two *Export* buttons, and the one for notes is at the bottom.
+- [ ] Settings show two _Export_ buttons, and the one for notes is at the bottom.
 
 ## Iteration 1: Databases and formulas
 
@@ -27,22 +35,24 @@ Raw thoughts, unsorted.
 
 - [x] Show "last export: 12 days ago" when it's been long: a button beside the settings that exports.
 - [x] Test that notes stored and exported today (version 1) still open after every change to the tables.
-- [ ] Raise the tables' `version` with the first change to them, with a `migrate` if old notes need converting.
+- [x] Raise the tables' `version` with the first change to them. Old notes needed no `migrate`.
 
 **Databases.** A third kind of thing on a canvas, next to note and idea: rows with columns you define yourself.
 
-- [ ] Create one, name it, add columns. The column types are `lib`'s field kinds: text, number, yes/no, choice, date, reference to another database, and so on. Cells and forms exist for each.
-- [ ] Shown as a table on the canvas; opened full-screen like a document.
+- [x] Create one, name it, add columns: text, number, yes/no, choice, date.
+- [ ] A column that refers to another database, then the other field kinds of `lib`. `EditableTable` doesn't edit those yet.
+- [x] Shown as a table on the canvas; opened full-screen like a document.
 - [ ] A second view: a board, grouped by a choice column (`lib`: `Board`).
 - [ ] Sort and filter, remembered per view.
-- [ ] Find searches the rows too.
+- [x] Find searches the rows too. Inside a database, it filters them.
+- [ ] Rename a database while it's open, and move rows.
 - [ ] Later: calendar and charts (`lib`: `Agenda`, `charts`).
 
 **Formulas.** Small definitions inside a note that calculate or show something:
 
 ```md
-[[rate = 41.5]]                        defines a value
-In hryvnias: [[price * rate]]          shows a result
+[[rate = 41.5]] defines a value
+In hryvnias: [[price * rate]] shows a result
 Spent so far: [[sum(Expenses.amount)]] reads a database
 ```
 
@@ -62,17 +72,17 @@ How they behave:
 
 To decide before starting:
 
-1. **Which package calculates?** *Recommended:* compare two or three small expression packages by size, licence and safety. `mathjs` is the first candidate.
-2. **Where does a slider keep its value?** *Recommended:* in the formula's own text, `[[a = 3]]`, so moving it is an ordinary edit with undo. But Interact never changes the text today, so this would be the one exception.
-3. **What if a column is renamed?** *Recommended:* the app rewrites the formulas that use it, in the same undo step.
+1. **Which package calculates?** _Recommended:_ compare two or three small expression packages by size, licence and safety. `mathjs` is the first candidate.
+2. **Where does a slider keep its value?** _Recommended:_ in the formula's own text, `[[a = 3]]`, so moving it is an ordinary edit with undo. But Interact never changes the text today, so this would be the one exception.
+3. **What if a column is renamed?** _Recommended:_ the app rewrites the formulas that use it, in the same undo step.
 
 ## Iteration 2: Daily comfort and safety
 
 - [ ] **`/` menu** at the start of a line: heading, list, table, wrap, database, formula… `lib`
-- [ ] **Collapsible sections**, as with Notion's `>`. *Recommended:* a toggle is a wrap around several paragraphs, so `/toggle` inserts one. Two ways to collapse would be one too many, and `>` already means a quote in markdown.
+- [ ] **Collapsible sections**, as with Notion's `>`. _Recommended:_ a toggle is a wrap around several paragraphs, so `/toggle` inserts one. Two ways to collapse would be one too many, and `>` already means a quote in markdown.
 - [ ] **Copy link** in every menu: note, idea, wrap, database. Links to notes and ideas already work; those to wraps don't.
 - [ ] **Links to here:** in a document, a list of the notes that point to it.
-- [ ] Coloured code; Escape in a summary; the two *Export* buttons (see Issues).
+- [ ] Coloured code; Escape in a summary; the two _Export_ buttons (see Issues).
 - [ ] Limit how many ideas "open every level" opens at once.
 - [ ] Trash.
 - [ ] Warn when a note changes in another tab while you edit it.
@@ -83,11 +93,11 @@ To decide before starting:
 
 Notes that do something. **Select** something, **choose an agent**, **get a result**:
 
-| Result | What happens |
-| --- | --- |
-| Reply | You read it, and keep it as a note if you like |
-| New note | Appears next to the selection, linked to it |
-| Wraps | The text gets summaries, and no word changes |
+| Result   | What happens                                   |
+| -------- | ---------------------------------------------- |
+| Reply    | You read it, and keep it as a note if you like |
+| New note | Appears next to the selection, linked to it    |
+| Wraps    | The text gets summaries, and no word changes   |
 
 An agent is anything that takes a selection, not only AI. Whatever it does is one undo step.
 
@@ -105,7 +115,7 @@ An agent is anything that takes a selection, not only AI. Whatever it does is on
 
 **3c. Checking an agent's work**
 
-- [ ] A list of what it changed, each with *keep* or *undo*. `lib`, from c7one's "check out new changes".
+- [ ] A list of what it changed, each with _keep_ or _undo_. `lib`, from c7one's "check out new changes".
 
 ## Iteration 4: Verification
 
@@ -126,7 +136,7 @@ The first agent that isn't about AI. Every wrap already is a flash card: the sum
 
 ## Maybe later
 
-- [ ] The final name. One suggestion: *Foldnote*. The database keeps the name `notinger` either way.
+- [ ] The final name. One suggestion: _Foldnote_. The database keeps the name `notinger` either way.
 - [ ] The [guide](guide.md) inside the app, in both languages, and a short tour. `lib`: tour
 - [ ] Shortcuts you can change. `lib`
 - [ ] A command line that finds and runs any command. `lib`, from c7one's console

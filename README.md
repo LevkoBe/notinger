@@ -24,7 +24,7 @@ So you read the main thought first and go deeper only where you want to.
 | [Obsidian](https://obsidian.md/canvas) | Your notes as plain files, a canvas, many plugins | Closing a group into a summary is the core of the app. In Obsidian's canvas, folding groups comes [from plugins](https://community.obsidian.md/plugins/canvas-folding). |
 | [Miro](https://help.miro.com/hc/en-us/articles/360017730973-Structuring-board-content) | Boards for teams, with frames and groups | Made for one person studying: long texts, and levels inside the text itself. |
 
-**Choose one of them instead** if you need to share notes, use them on several devices, or have databases today. Obsidian is also the safer choice if you want every note as a file on your disk.
+**Choose one of them instead** if you need to share notes, use them on several devices, or need databases with boards, sorting and formulas today. Obsidian is also the safer choice if you want every note as a file on your disk.
 
 ## Can I trust it with my notes?
 
