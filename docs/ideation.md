@@ -40,7 +40,8 @@ Raw thoughts, unsorted.
 **Databases.** A third kind of thing on a canvas, next to note and idea: rows with columns you define yourself.
 
 - [x] Create one, name it, add columns: text, number, yes/no, choice, date.
-- [ ] A column that refers to another database, then the other field kinds of `lib`. `EditableTable` doesn't edit those yet.
+- [x] A column that refers to another database.
+- [ ] The other field kinds of `lib`. `EditableTable` doesn't edit those yet.
 - [x] Shown as a table on the canvas; opened full-screen like a document.
 - [ ] A second view: a board, grouped by a choice column (`lib`: `Board`).
 - [ ] Sort and filter, remembered per view.

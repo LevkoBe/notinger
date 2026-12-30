@@ -66,7 +66,7 @@ function OpenPlace({ id, onEnter, ...findOpening }: FindOpening & { id: string; 
     return <DocumentView key={id} {...findOpening} note={place} onLeave={() => onEnter(place.parentId)} />;
   }
   if (place?.kind === "database") {
-    return <DatabaseView key={id} {...findOpening} databaseId={id} onLeave={() => onEnter(place.parentId)} />;
+    return <DatabaseView key={id} {...findOpening} databaseId={id} onLeave={() => onEnter(place.parentId)} onEnter={onEnter} />;
   }
   const isBackFromFullScreen = previousPlace !== undefined && previousPlace.kind !== "idea" && previousPlace.parentId === place?.id;
   return (

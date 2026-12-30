@@ -57,9 +57,11 @@ A database is a table with columns you choose.
 - **On the canvas** it shows its first five rows. It moves, links, wraps and copies like a note.
 - **Open it** with Enter, a double click or the button in its corner. Escape goes back.
 - **Fill it:** click a cell and type. Enter saves, Escape cancels, Tab goes to the next cell. *Add a row* is below the table.
-- **Columns:** `+` adds one: text, number, yes or no, choice or date. Click a column's name to edit, move or delete it.
+- **Columns:** `+` adds one: text, number, yes or no, choice, date or reference. Click a column's name to edit, move or delete it.
 - **Choices:** type a new one into a cell to add it to the column.
-- **Changing a type loses nothing:** values that don't fit look empty, and return when you change the type back.
+- **References** point to a row of another database: an expense to a shop. Choose the database in *Refers to*, then pick a row in the cell, or type a new name to add it there. A row is called by its first text column. Renaming it changes it everywhere. The column's menu opens the other database.
+- **Changing a type loses nothing:** values that don't fit look empty, and return when you change the type back. A reference keeps its type; delete the column to replace it.
+- **Copying two databases together** joins the copies to each other. Copying one keeps pointing to the original.
 - **Copied into another program,** it becomes a markdown table.
 
 ## Find
@@ -133,6 +135,9 @@ Run `npm run test` first. Lines marked **T** are covered by it at least in part,
 - [ ] New database, name it, open it with Enter → one column and one empty row. **T**
 - [ ] Add a column of each type and fill a row → every value looks right. Reload → still there. **T**
 - [ ] Type a new choice into a choice cell → it's offered in the next row too. One undo takes back both. **T**
+- [ ] Add a reference column to a second database, pick a row, then type a new name → the new row is in the other database. One undo takes back both. **T**
+- [ ] Rename the referenced row → the new name shows. Delete it → the cell is empty. Undo → the name is back. **T**
+- [ ] Copy both databases together and rename a row in the original → the copy keeps the old name. **T**
 - [ ] Change a number column to a date and back → empty, then the numbers again. **T**
 - [ ] Ctrl + F in the database → only the matching rows. On the canvas → the database is found by a word in its rows. **T**
 - [ ] Wrap it, then delete the idea and undo → the database is back with its rows. **T**

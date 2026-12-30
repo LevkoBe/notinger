@@ -40,6 +40,7 @@ export const en = {
   "database.open": "Open full screen",
   "database.firstColumn": "Name",
   "database.deleteRow": "Delete the row",
+  "database.untitledRow": "Untitled row",
   "database.rowCount.one": "{count} row",
   "database.rowCount.other": "{count} rows",
 
@@ -52,7 +53,10 @@ export const en = {
   "column.kind.boolean": "Yes or no",
   "column.kind.choice": "Choice",
   "column.kind.date": "Date",
+  "column.kind.reference": "Reference",
   "column.choices": "Choices",
+  "column.referencedDatabase": "Refers to",
+  "column.openReferenced": "Open “{name}”",
   "column.save": "Save",
   "column.moveLeft": "Move left",
   "column.moveRight": "Move right",

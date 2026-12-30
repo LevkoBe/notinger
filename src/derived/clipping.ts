@@ -1,7 +1,7 @@
-import type { Note, NotebookTables } from "../data/data";
+import type { DatabaseRecord, Note, NotebookTables } from "../data/data";
 import { inReadingOrder, notesOn } from "./canvases";
 import { contentIdsOf } from "./contents";
-import { columnsOf, markdownTableOf } from "./databases";
+import { columnsOf, labelByRecordIdOf, markdownTableOf, referencedRecordsOf } from "./databases";
 import { withRedirectedLinks } from "./textLinks";
 
 export type Clipping = NotebookTables;
@@ -16,15 +16,19 @@ function newIdByIdOf(rows: readonly { id: string }[]): Map<string, string> {
   return new Map(rows.map(({ id }) => [id, crypto.randomUUID()]));
 }
 
-function withNewKeys(valueById: Readonly<Record<string, unknown>>, newIdById: ReadonlyMap<string, string>) {
-  return Object.fromEntries(
-    Object.entries(valueById).flatMap(([id, value]) => (newIdById.has(id) ? [[newIdById.get(id)!, value]] : [])),
-  );
-}
-
 export function withNewIds({ notes, links, columns, records }: Clipping): Clipping {
   const newIdById = newIdByIdOf(notes);
   const newColumnIdById = newIdByIdOf(columns);
+  const newRecordIdById = newIdByIdOf(records);
+  const referenceColumnIds = new Set(columns.flatMap(({ id, kind }) => (kind === "reference" ? [id] : [])));
+  const withNewCellIds = (valueByColumnId: DatabaseRecord["valueByColumnId"]) =>
+    Object.fromEntries(
+      Object.entries(valueByColumnId).flatMap(([columnId, value]) => {
+        const newColumnId = newColumnIdById.get(columnId);
+        const newReferencedId = referenceColumnIds.has(columnId) ? newRecordIdById.get(String(value)) : undefined;
+        return newColumnId ? [[newColumnId, newReferencedId ?? value]] : [];
+      }),
+    );
   return {
     notes: notes.map((note) => ({
       ...note,
@@ -39,12 +43,14 @@ export function withNewIds({ notes, links, columns, records }: Clipping): Clippi
     }),
     columns: columns.flatMap((column) => {
       const databaseId = newIdById.get(column.databaseId);
-      return databaseId ? [{ ...column, id: newColumnIdById.get(column.id)!, databaseId }] : [];
+      if (!databaseId) return [];
+      const referencedDatabaseId = newIdById.get(column.referencedDatabaseId ?? "") ?? column.referencedDatabaseId;
+      return [{ ...column, id: newColumnIdById.get(column.id)!, databaseId, referencedDatabaseId }];
     }),
-    records: records.flatMap(({ databaseId: oldDatabaseId, valueByColumnId }) => {
+    records: records.flatMap(({ id, databaseId: oldDatabaseId, valueByColumnId }) => {
       const databaseId = newIdById.get(oldDatabaseId);
       if (!databaseId) return [];
-      return [{ id: crypto.randomUUID(), databaseId, valueByColumnId: withNewKeys(valueByColumnId, newColumnIdById) }];
+      return [{ id: newRecordIdById.get(id)!, databaseId, valueByColumnId: withNewCellIds(valueByColumnId) }];
     }),
   };
 }
@@ -52,13 +58,14 @@ export function withNewIds({ notes, links, columns, records }: Clipping): Clippi
 type MarkdownTables = Pick<NotebookTables, "notes" | "columns" | "records">;
 
 export function markdownOf(ids: readonly string[], { notes, columns, records }: MarkdownTables): string {
+  const labelByRecordId = labelByRecordIdOf(referencedRecordsOf(columns, { columns, records }));
   const blocksOf = (siblings: readonly Note[], headingLevel: number): string[] =>
     inReadingOrder(siblings).flatMap((note) => {
       if (note.kind === "note") return note.text;
       const heading = `${"#".repeat(Math.min(headingLevel, deepestHeading))} ${note.text || "…"}`;
       if (note.kind === "database") {
         const ownRecords = records.filter(({ databaseId }) => databaseId === note.id);
-        return [heading, markdownTableOf(columnsOf(note.id, columns), ownRecords)];
+        return [heading, markdownTableOf(columnsOf(note.id, columns), ownRecords, labelByRecordId)];
       }
       return [heading, ...blocksOf(notesOn(note.id, notes), headingLevel + 1)];
     });

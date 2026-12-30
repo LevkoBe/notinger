@@ -33,6 +33,7 @@ export async function imitateBrowser() {
   vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
   Object.defineProperty(HTMLElement.prototype, "offsetWidth", { configurable: true, value: measuredSize });
   Object.defineProperty(HTMLElement.prototype, "offsetHeight", { configurable: true, value: measuredSize });
+  HTMLElement.prototype.scrollIntoView = () => {};
   Range.prototype.getClientRects = () => [] as unknown as DOMRectList;
   localStorage.clear();
   location.hash = "";

@@ -1,7 +1,7 @@
 import type { History, TableWriter } from "@levkobe/c7one-dev/data";
 import { copyWithoutKeys } from "@levkobe/c7one-dev";
 import type { Column, DatabaseRecord, NewColumn, NewDatabaseRecord, NotebookTables } from "../data/data";
-import { columnsOf } from "../derived/derived";
+import { columnsOf, labelColumnOf } from "../derived/derived";
 
 export interface DatabaseAccess {
   readTables: () => NotebookTables;
@@ -10,7 +10,7 @@ export interface DatabaseAccess {
   inOneStep: History["inOneStep"];
 }
 
-export type ColumnSettings = Pick<Column, "name" | "kind"> & Partial<Pick<Column, "choices">>;
+export type ColumnSettings = Pick<Column, "name" | "kind"> & Partial<Pick<Column, "choices" | "referencedDatabaseId">>;
 
 export class DatabaseCommands {
   constructor(private readonly access: DatabaseAccess) {}
@@ -59,12 +59,26 @@ export class DatabaseCommands {
     this.access.recordTable.update(recordId, { valueByColumnId });
   }
 
-  createChoice(recordId: string, columnId: string, choice: string): void {
+  createOption(recordId: string, columnId: string, label: string): void {
     const column = this.columns.find(({ id }) => id === columnId);
-    if (!column) return;
+    if (column?.kind === "choice") this.createChoice(recordId, column, label);
+    if (column?.kind === "reference") this.createReferencedRecord(recordId, column, label);
+  }
+
+  private createChoice(recordId: string, column: Column, choice: string): void {
     this.access.inOneStep(() => {
-      this.access.columnTable.update(columnId, { choices: [...(column.choices ?? []), choice] });
-      this.setValue(recordId, columnId, choice);
+      this.access.columnTable.update(column.id, { choices: [...(column.choices ?? []), choice] });
+      this.setValue(recordId, column.id, choice);
+    });
+  }
+
+  private createReferencedRecord(recordId: string, { id: columnId, referencedDatabaseId }: Column, label: string): void {
+    const labelColumn = referencedDatabaseId && labelColumnOf(referencedDatabaseId, this.columns);
+    if (!labelColumn) return;
+    this.access.inOneStep(() => {
+      const { databaseId, id: labelColumnId } = labelColumn;
+      const referencedRecord = this.access.recordTable.insert({ databaseId, valueByColumnId: { [labelColumnId]: label } });
+      this.setValue(recordId, columnId, referencedRecord.id);
     });
   }
 

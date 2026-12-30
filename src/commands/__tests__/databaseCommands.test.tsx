@@ -42,7 +42,7 @@ describe("a database", () => {
   it("adds a new choice to the column and the cell in one undo step", () => {
     const before = tables();
     const { id } = columnNamed("Kind");
-    notebook.perform(({ databaseCommands }) => databaseCommands.createChoice(records()[0].id, id, "travel"));
+    notebook.perform(({ databaseCommands }) => databaseCommands.createOption(records()[0].id, id, "travel"));
     expect(columnNamed("Kind").choices).toEqual(["food", "travel"]);
     expect(records()[0].valueByColumnId[id]).toBe("travel");
     undo();

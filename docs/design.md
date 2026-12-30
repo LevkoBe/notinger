@@ -33,10 +33,12 @@ Four tables, in [schema.ts](../src/data/schema.ts), stored in the browser's Inde
 
 - **notes:** `kind` (note, idea or database), `text`, `parentId`, `x`, `y`, `width`. An idea's `text` is its summary, and its contents are the notes whose `parentId` it is. A database's `text` is its name. Without a parent, a note is on the first canvas.
 - **links:** `fromId`, `toId`, `label`.
-- **columns:** `databaseId`, `name`, `kind`, `choices`, `position`.
+- **columns:** `databaseId`, `name`, `kind`, `choices`, `referencedDatabaseId`, `position`.
 - **records:** `databaseId`, `valueByColumnId`. The rows of a database.
 
 Values are kept by the column's id, so renaming a column touches no row. Changing a column's type changes no value either: one that doesn't fit is shown as empty.
+
+A cell of a reference column keeps only the other row's id, and the name is looked up when shown. So renaming a row touches no other row, and deleting one leaves ids that show as empty until undo brings the row back. A column can't become a reference or stop being one, because its values would then be ids shown as text.
 
 A database is a row of `notes`, so moving, linking, wrapping and the breadcrumb work without knowing about databases.
 
