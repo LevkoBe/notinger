@@ -46,7 +46,9 @@ npm run build && npm run preview
 
 Then open <http://localhost:7412>. While working on the app, use `npm run dev` instead: same address, same notes. `npm run test` runs the tests.
 
-**To get a first impression,** open the settings, scroll down to Backup, and import `seeds/c7one.json`: 184 notes about the C7ONE library, folded into levels.
+**To learn it by doing,** open the settings, scroll down to Backup, and import `seeds/Learn Notinger.json`: a course in six short levels, each with an optional deeper part.
+
+**To see a large example,** open the settings, scroll down to Backup, and import `seeds/c7one.json`: 184 notes about the C7ONE library, folded into levels.
 
 ## Don't change the port
 

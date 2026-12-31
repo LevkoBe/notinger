@@ -2,6 +2,8 @@
 
 How to use Notinger, and at the end, [how to check that everything works](#check-everything).
 
+To learn by doing, import `seeds/Learn Notinger.json` (gear → *Backup* → *Import a file*) and follow its notes.
+
 ## First five minutes
 
 1. Double-click empty space and write something. Press Escape.
