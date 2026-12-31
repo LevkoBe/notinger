@@ -13,6 +13,9 @@ Raw thoughts, unsorted.
 - [ ] hotkey ideas:
   - [ ]
 - [ ] some notes are opened weird, and there is "Enter" button. Why different look?
+- [ ] the root "Canvas" chip in the header is capped to "C...". Shows the full "Canvas" later when in children. Should show the full name since space available.
+- [ ] the app's logo (and maybe name as well) are not very nice. Needs a thoughtful redesign.
+- [ ] override `Ctrl+D` to make a copy. Everywhere (canvas, doc, etc)
 
 ## Issues
 
