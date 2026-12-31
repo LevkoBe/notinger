@@ -15,14 +15,12 @@ const radixDependenciesWithEsModules = [
 const dndKitPackages = ["accessibility", "core", "sortable", "utilities"];
 
 export default defineConfig({
+  base: "./",
   plugins: [react(), tailwindcss()],
   resolve: {
     dedupe: ["react", "react-dom", "motion", "lucide-react"],
   },
-  server: {
-    ...addressThatOwnsTheNotes,
-    fs: { allow: [".", "../c7one-dev"] },
-  },
+  server: addressThatOwnsTheNotes,
   preview: addressThatOwnsTheNotes,
   test: {
     environment: "jsdom",
