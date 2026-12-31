@@ -2,17 +2,17 @@
 
 What can go wrong, at what size, and what to do about it. Measured on 2026-12-27, on the owner's computer, with generated notes.
 
-**In short:** size won't lose your notes. Having only one copy can. Speed is fine up to about 2,000 notes, with one exception: "open every level" on a very large notebook can lock you out of the app.
+**In short:** size won't lose your notes. Having only one copy can, so turn on the Google Drive backup. Speed is fine up to about 2,000 notes, with one exception: "open every level" on a very large notebook can lock you out of the app.
 
 ## Needs your attention
 
 | | Risk | Do now | Fix in the app |
 | --- | --- | --- | --- |
-| 1 | **The notes have one copy, in one browser.** Clearing site data, a lost browser profile, a broken disk or a new computer deletes them. After a week without an export, a button beside the settings reminds you. | Export every week you write, to a folder that is synced or on another disk. | Automatic backup to a folder you choose once. |
+| 1 | **The notes have one copy, in one browser.** Clearing site data, a lost browser profile, a broken disk or a new computer deletes them. Without Drive, a button reminds you after a week without an export. | Turn on the Google Drive backup in *Storage and backup*. Or export every week you write. | Done. What's left: after an hour Google wants a click to continue. |
 | 2 | **"Open every level" can lock you out.** It opens every idea at once, and the app remembers that. From about 5,000 notes the app then fails to start. The notes are safe. | Below 1,000 notes, ignore this. Above, select a few ideas before pressing Ctrl + Shift + `+`. [How to get back in](#locked-out). | Limit how many ideas open at once. |
 | 3 | **Two tabs overwrite each other.** If the same note is being edited in two tabs, the last save wins and the other text disappears without a warning. | Edit a note in one tab only. Different notes in different tabs are fine. | Warn when a note changes elsewhere while you edit it. |
 | 4 | **Deleting is final once the page is closed.** Undo lives in memory, and there is no trash. A deleted idea takes everything inside with it. | Undo before closing. Later, only a backup helps: import it and move the lost notes out of the new idea. | A trash. |
-| 5 | **The browser may be allowed to clear the notes** when the disk is nearly full. The app asks it not to, but ignores the answer. | Check once: in the app press F12, open Console, run `await navigator.storage.persisted()`. `true` is good. `false` makes risk 1 more important. | Show the answer next to the backup settings. |
+| 5 | **The browser may be allowed to clear the notes** when the disk is nearly full. The app asks it not to, and *Storage and backup* shows the answer. | Check once in *Storage and backup*, under "Storage in this browser". If the browser didn't promise, risk 1 is more important. | Done. |
 
 The fixes are planned in [ideation.md](ideation.md): the reminder for 1 in iteration 1, the others in iteration 2.
 
@@ -72,6 +72,9 @@ Beyond 10,000 notes nothing was measured. All notes are kept in memory (about 13
 ## Small known gaps
 
 - The backup holds notes, links and databases. Settings and what is open or closed aren't in it.
+- Without a sign-in, nothing reaches Drive: changes made after the first hour wait for a click on *Continue the backup*.
+- Closing the tab before the two minutes are over can stop the last save to Drive. The app remembers it and saves the next time.
+- The Drive backup was tested against an imitation of Google, not yet with a real account.
 - The reminder knows that a file was offered for download, not that you kept it.
 - Images aren't stored. A markdown image is only an address, so it disappears when the site removes it.
 - A database draws all its rows. With 1,000 it opens in about a second and saves a cell in 0.1 s. More wasn't measured.
@@ -91,7 +94,8 @@ Beyond 10,000 notes nothing was measured. All notes are kept in memory (about 13
 | The table fields in `src/data/schema.ts` | Existing notes no longer match the code. | Raise the table's `version` and add `migrate`. Export first. `olderNotebooks.test.tsx` checks that notes from version 1 still open; never edit `notebookAtVersion1.ts` to make it pass. |
 | The port, or `localhost` | The app opens empty. | See the [README](../README.md#dont-change-the-port). |
 | The database name `notinger` in `src/main.tsx` | The app opens empty. | Don't rename it, even when the app gets its final name. |
-| The library | `c7one-dev` is linked, not a fixed version, so its next build reaches the app at once. | After a library build, run `npm run test` and `npm run build` here. |
+| The library | A new version may behave differently. | `npm install @levkobe/c7one-dev@latest`, then `npm run test` and `npm run build`. |
+| The `appId` `notinger` in `src/main.tsx` | The app no longer finds its Drive folder and starts a new one. | Don't rename it. |
 | Going back to older code | Older code refuses a newer backup, but opens newer tables as they are and may misread them. | Keep the export made before the change. |
 
 ## What the next iterations add

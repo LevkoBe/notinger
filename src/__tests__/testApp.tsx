@@ -1,6 +1,7 @@
 import "fake-indexeddb/auto";
 import { C7OneProvider, ToastProvider } from "@levkobe/c7one-dev";
 import { IndexedDbSource } from "@levkobe/c7one-dev/data";
+import type { DriveBackup } from "@levkobe/c7one-dev/data-drive";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { expect, vi } from "vitest";
 import { App } from "../App";
@@ -50,7 +51,7 @@ interface RunningNotebook {
   history: ReturnType<typeof useHistory>;
 }
 
-export async function openApp(databaseName: string = crypto.randomUUID()) {
+export async function openApp(databaseName: string = crypto.randomUUID(), driveBackup?: DriveBackup) {
   let notebook: RunningNotebook;
   function NotebookProbe() {
     notebook = { commands: useNotebookCommands(), notes: useRows("notes"), history: useHistory() };
@@ -60,7 +61,7 @@ export async function openApp(databaseName: string = crypto.randomUUID()) {
     <C7OneProvider defaultLocale="en" translators={translators}>
       <ToastProvider>
         <DataProvider source={new IndexedDbSource(databaseName)}>
-          <App />
+          <App driveBackup={driveBackup} />
           <NotebookProbe />
         </DataProvider>
       </ToastProvider>

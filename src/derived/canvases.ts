@@ -5,10 +5,6 @@ export function notesOn(canvasId: string | undefined, notes: readonly Note[]): N
   return notes.filter(({ parentId }) => parentId === canvasId);
 }
 
-export function canvasIdShowing(openNote: Note | undefined): string | undefined {
-  return openNote?.kind === "idea" ? openNote.id : openNote?.parentId;
-}
-
 export function noteByIdOf(notes: readonly Note[]): ReadonlyMap<string, Note> {
   return new Map(notes.map((note) => [note.id, note]));
 }

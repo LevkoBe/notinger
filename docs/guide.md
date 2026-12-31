@@ -2,7 +2,7 @@
 
 How to use Notinger, and at the end, [how to check that everything works](#check-everything).
 
-To learn by doing, import `seeds/Learn Notinger.json` (gear → *Backup* → *Import a file*) and follow its notes.
+To learn by doing, import `seeds/Learn Notinger.json` (the disk icon → *Import a file*) and follow its notes.
 
 ## First five minutes
 
@@ -120,12 +120,25 @@ Ctrl + F searches this canvas and everything inside its ideas. Enter goes to the
 
 ## Backup
 
-Settings (the gear) → scroll down to *Backup*.
+*Storage and backup*: the disk icon at the top. Escape goes back to where you were.
 
-- **Export notes** saves everything into `notinger-<date>.json`. The *Export* button at the top of the settings is for colours and shapes, not for notes.
-- **The reminder:** a week after the last export, a button beside the gear says how long ago it was. Click it to export. Until the first export, it says *Export notes*. It counts exports made in this browser.
-- **Import a file** adds its notes to the open canvas, inside a new idea. Your own notes don't change, and one undo removes them again.
-- **After losing everything:** import the last file on the empty canvas, then right-click the new idea → *Unwrap*.
+**In Google Drive**, once you sign in:
+
+- Changes are saved by themselves about two minutes later, into the folder `Notinger`. You may rename the folder or move it.
+- Each device has one file per day, and the last 14 of them stay. Older ones go to the Drive trash.
+- Google's sign-in lasts an hour. When something waits to be saved after that, *Continue the backup* appears at the top. One click is enough.
+- The list shows the files of all your devices. In the menu of a file, **Add as an idea** puts its notes beside yours, and **Replace everything…** makes this device look like that file. Before replacing, your present notes are saved to Drive as a copy that is never cleaned up.
+- The app sees only files it made. One you drop into the folder yourself doesn't show; use *Import a file* for it.
+- It's a backup, not a sync. Nothing arrives from another device until you open its file.
+
+**In a file:**
+
+- **Export notes** saves everything into `notinger-<date>.json`.
+- **The reminder:** without Drive, a week after the last export, a button at the top says how long ago it was. Click it to export. Until the first export, it says *Export notes*. It counts exports made in this browser.
+- **Import a file** adds its notes to the first canvas, inside a new idea. Your own notes don't change, and one undo removes them again.
+- **After losing everything:** *Replace everything…* with the last file from Drive. Or import a file, then right-click the new idea → *Unwrap*.
+
+**How full things are** shows how close you are to each limit, with the closest first. A full bar means slower, not broken.
 
 ## Keys
 
@@ -221,8 +234,11 @@ Run `npm run test` first. Lines marked **T** are covered by it at least in part,
 
 **Backup**
 
-- [ ] In the private window, write the first note → *Export notes* appears beside the gear. Click it → a file is saved and the button leaves. **T**
+- [ ] In the private window, write the first note → *Export notes* appears at the top. Click it → a file is saved and the button leaves. **T**
 - [ ] Import `README.md` → "This file isn't a Notinger backup", and nothing changes. **T**
+- [ ] Sign in to Google on *Storage and backup* → "Everything is saved", and the file is in the list. The export button is gone. **T**
+- [ ] Write a note, wait two minutes → the time of the file in the list is new. **T**
+- [ ] *Replace everything…* → the notes of the file, and a new file marked "kept". Undo → your notes are back. **T**
 - [ ] Export, then import that file → a new idea with a copy of everything. Undo → it's gone. **T**
 
 **Look**

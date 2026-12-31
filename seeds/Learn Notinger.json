@@ -484,7 +484,7 @@
       {
         "id": "l6-keep",
         "kind": "note",
-        "text": "## Keep\n\n**Your notes exist once, in this browser.** Clearing its data deletes them.\n\nEvery week you write: gear → *Backup*, at the bottom → *Export notes*. Keep the file in a synced folder. A button beside the gear reminds you.",
+        "text": "## Keep\n\n**Your notes exist once, in this browser.** Clearing its data deletes them.\n\nOpen *Storage and backup* (the disk icon, beside the gear). Sign in to Google, and later changes are saved by themselves into one folder of your Drive. Or *Export notes* into a file every week. A button beside the disk reminds you.",
         "parentId": "l6",
         "x": 0,
         "y": 230,

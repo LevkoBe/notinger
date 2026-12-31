@@ -16,7 +16,7 @@ Raw thoughts, unsorted.
 
 ## Issues
 
-- [ ] The notes have only one copy. The app reminds you to export after a week, but it still depends on you → automatic backup.
+- [x] The notes have only one copy → automatic backup into Google Drive.
 - [ ] "Open every level" on a very large notebook (from about 5,000 notes) can keep the app from starting. [The way out](limits.md#locked-out).
 - [ ] The same note edited in two tabs: the last save wins, without a warning.
 - [ ] No trash: a deletion is final once the page is closed.
@@ -27,7 +27,7 @@ Raw thoughts, unsorted.
 - [ ] Images are only web addresses: they disappear when the site removes them.
 - [ ] Code blocks have no colours. `lib` has `HighlightedCode`; it only needs connecting.
 - [ ] In Ukrainian, the names of themes, shapes and settings stay in English. `lib`
-- [ ] Settings show two _Export_ buttons, and the one for notes is at the bottom.
+- [x] Settings show two _Export_ buttons, and the one for notes is at the bottom → notes have their own page, _Storage and backup_.
 - [ ] In a dialog, a second Escape is ignored while a select's list is still closing. `lib`
 
 ## Iteration 1: Databases and formulas
@@ -78,11 +78,11 @@ How they work is in the [design](design.md#how-it-works).
 - [ ] **Collapsible sections**, as with Notion's `>`. _Recommended:_ a toggle is a wrap around several paragraphs, so `/toggle` inserts one. Two ways to collapse would be one too many, and `>` already means a quote in markdown.
 - [ ] **Copy link** in every menu: note, idea, wrap, database. Links to notes and ideas already work; those to wraps don't.
 - [ ] **Links to here:** in a document, a list of the notes that point to it.
-- [ ] Coloured code; Escape in a summary; the two _Export_ buttons (see Issues).
+- [ ] Coloured code; Escape in a summary.
 - [ ] Limit how many ideas "open every level" opens at once.
 - [ ] Trash.
 - [ ] Warn when a note changes in another tab while you edit it.
-- [ ] Automatic backup into a folder you choose once.
+- [x] Automatic backup into one folder of Google Drive, and a page that shows how full things are.
 - [ ] Faster Find: wait for a pause in typing, show the first 100 matches.
 
 ## Iteration 3: Agents (activation)

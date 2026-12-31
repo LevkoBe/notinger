@@ -28,7 +28,7 @@ How Notinger works inside, and why. For use, see the [guide](guide.md); for what
 | Names live in **scopes you set per idea** | A project keeps its own names, and one setting makes them all global |
 | A formula takes some rows only **through a view** | The filter is written once, where you can see it. No `sumIf` |
 | No titles | The first line is the name |
-| This computer only | No account, no server, nothing leaves it |
+| Your browser and your Drive only | No server of ours. The backup is optional and goes to the user's own Drive, in one folder. No sync: two copies that change at once need merging, which is far more than a backup |
 | All UI is in c7one | When something looks wrong, the fix goes into the library, and every app gets it |
 
 ## Data
@@ -90,7 +90,7 @@ src/
   data/       the tables
   derived/    reads: what is on a canvas, visible links, matches, places, names and scopes
   commands/   writes: each method is one undo step
-  views/      canvas, document, database, formulas, find, folds, settings
+  views/      canvas, document, database, formulas, find, folds, storage
   i18n/       en, uk
 seeds/        ready-made notes to import
 ```

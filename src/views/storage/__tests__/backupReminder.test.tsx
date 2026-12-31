@@ -1,6 +1,6 @@
 import { fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { imitateBrowser, openApp, stopImitatingBrowser, storageSettled } from "../../__tests__/testApp";
+import { imitateBrowser, openApp, stopImitatingBrowser, storageSettled } from "../../../__tests__/testApp";
 
 const reminder = () => within(document.querySelector("header")!).queryByRole("button", { name: /^Export notes/, hidden: true });
 
@@ -45,12 +45,11 @@ it("leaves after an export and returns a week later with the number of days", as
   expect(reminder()?.textContent).toBe("Last export: 12 days ago");
 });
 
-it("counts an export made in the settings", async () => {
+it("counts an export made on the storage page", async () => {
   const app = await openApp();
   app.perform(({ commands }) => commands.create(undefined, { x: 0, y: 0 }, "Mine"));
   expect(reminder()).not.toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: /settings/i }));
-  await screen.findByLabelText("Import a file");
-  fireEvent.click(screen.getByText("Export notes", { selector: "[role=dialog] button" }));
+  await app.goTo("storage");
+  fireEvent.click(screen.getAllByText("Export notes").find((button) => !button.closest("header"))!);
   expect(reminder()).toBeNull();
 });

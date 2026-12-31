@@ -30,29 +30,34 @@ So you read the main thought first and go deeper only where you want to.
 
 **Protected:** text is saved while you type, even if you close the tab in the middle of a word. Every action can be undone. If a save fails, the app says so. It was measured with 10,000 notes, and stays quick up to about 2,000.
 
-**Not protected:** the notes exist **once, in one browser, on one computer**. Clearing the browser's data deletes them. There's no sync and no trash, and undo ends when the page is closed. **So export a backup every week you write.** A button beside the settings reminds you.
+**Backed up, if you turn it on:** open *Storage and backup* (the disk icon) and sign in to Google. From then on your changes are saved by themselves into one folder of your Google Drive, one file per day and device, for the last 14 days. Google's sign-in lasts an hour, so a button at the top asks you to continue when something is waiting. Without Drive, export a file every week you write; a button reminds you.
 
-Your notes never leave your computer. The numbers, the risks and the ways out are in [docs/limits.md](docs/limits.md).
+**Not protected without a backup:** the notes live **in one browser, on one device**. Clearing the browser's data deletes them. There's no trash, and undo ends when the page is closed.
+
+**It's a backup, not a sync:** each device has its own notes. To move them, open the file from Drive on the other device.
+
+Notes go nowhere but your browser and your own Drive ([privacy](public/privacy.html)). The numbers, the risks and the ways out are in [docs/limits.md](docs/limits.md).
 
 ## Run it
 
-The library is linked from the folder next to this one, so build it first:
+**Online:** <https://levkobe.github.io/notinger/>. Every push to `main` updates it. [docs/setup.md](docs/setup.md) has the one-time steps for the deployment and for Google Drive.
+
+**On your computer:**
 
 ```sh
-cd ../c7one-dev && npm install && npm run build
-cd ../notinger && npm install
+npm install
 npm run build && npm run preview
 ```
 
-Then open <http://localhost:7412>. While working on the app, use `npm run dev` instead: same address, same notes. `npm run test` runs the tests.
+Then open <http://localhost:7412>. The library comes from GitHub Packages, so npm needs a GitHub token that may read packages. While working on the app, use `npm run dev` instead: same address, same notes. `npm run test` runs the tests.
 
-**To learn it by doing,** open the settings, scroll down to Backup, and import `seeds/Learn Notinger.json`: a course in six short levels, each with an optional deeper part.
+**To learn it by doing,** open *Storage and backup* (the disk icon) and import `seeds/Learn Notinger.json`: a course in six short levels, each with an optional deeper part.
 
-**To see a large example,** open the settings, scroll down to Backup, and import `seeds/c7one.json`: 184 notes about the C7ONE library, folded into levels.
+**To see a large example,** import `seeds/c7one.json`: 184 notes about the C7ONE library, folded into levels.
 
-## Don't change the port
+## Every address has its own notes
 
-The browser keeps the notes for one exact address, port included. On another port, or on `127.0.0.1` instead of `localhost`, Notinger opens empty, as if the notes were lost. They're still at the old address.
+The browser keeps the notes for one exact address, port included. So the online app starts empty, and doesn't show what you wrote at `localhost:7412`. To move, export a file there and import it here. On another port, or on `127.0.0.1` instead of `localhost`, Notinger opens empty, as if the notes were lost. They're still at the old address.
 
 So the port is fixed in `vite.config.ts`. If another program uses it, Notinger doesn't start: stop that program and try again. If the port ever has to change, export a backup first and import it at the new address.
 
@@ -63,4 +68,5 @@ So the port is fixed in `vite.config.ts`. If another program uses it, Notinger d
 | [docs/guide.md](docs/guide.md) | How to use it, and how to check that everything works |
 | [docs/ideation.md](docs/ideation.md) | What's next, known issues, ideas |
 | [docs/design.md](docs/design.md) | How it works inside, and why |
+| [docs/setup.md](docs/setup.md) | Deployment and Google Drive, once |
 | [docs/limits.md](docs/limits.md) | What can go wrong, and when it gets slow |
