@@ -109,7 +109,7 @@ Beyond 10,000 notes nothing was measured. All notes are kept in memory (about 13
 If the app no longer starts after "open every level":
 
 1. Close its tab and open <http://localhost:7412/favicon.svg>. It has the same storage, but doesn't start the app.
-2. Press F12, open Console, and run `localStorage.removeItem("notinger-open-ideas")`.
+2. Press F12, open Console, and run `localStorage.removeItem("notinger-open-idea-sizes")`.
 3. Open <http://localhost:7412>. Every idea is closed and all notes are there.
 
 Tested with 5,000 notes: the app didn't start within 12 seconds before, and started in 1 second after. **Never use "Clear site data" for this. It deletes the notes.**

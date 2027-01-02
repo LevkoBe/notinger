@@ -18,6 +18,7 @@ import type {
 } from "../data/data";
 import type { NameSharing } from "../data/schema";
 import {
+  clippingOf,
   contentIdsOf,
   FormulaRenaming,
   freePlaceOn,
@@ -195,6 +196,15 @@ export class NotebookCommands {
       this.access.viewTable.insertRows(views);
     });
     return [...topIds];
+  }
+
+  duplicate(noteIds: readonly string[], offset: Point): string[] {
+    const duplicatedNotes = this.notes.filter(({ id }) => noteIds.includes(id));
+    if (duplicatedNotes.length === 0) return [];
+    const [{ parentId }] = duplicatedNotes;
+    const { x, y } = topLeftOf(duplicatedNotes);
+    const place = { x: x + offset.x, y: y + offset.y };
+    return this.paste(parentId, clippingOf(noteIds, this.access.readTables()), place);
   }
 
   importInto(canvasId: string | undefined, summary: string, importedTables: NotebookTables): string {

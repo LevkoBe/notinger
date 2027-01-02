@@ -1,14 +1,15 @@
-import type { Entries, ItemEntry, Shortcut } from "@levkobe/c7one-dev";
+import { writeToClipboard, type ClipboardContent, type Entries, type ItemEntry, type Shortcut } from "@levkobe/c7one-dev";
 import type { Point } from "@levkobe/c7one-dev/whiteboard";
 import {
   ClipboardPaste,
   Copy,
+  CopyPlus,
   CornerLeftUp,
   FileText,
   FilePlus,
   FoldVertical,
   Group,
-  LogIn,
+  Maximize2,
   Pencil,
   Scissors,
   Table2,
@@ -28,13 +29,15 @@ import type { CanvasScreen, CanvasSelection } from "./canvasScreen";
 
 export type Translate = ReturnType<typeof useI18n>["t"];
 
-const browserZoomShortcuts: readonly Shortcut[] = ["Ctrl++", "Ctrl+-", "Ctrl+Shift++", "Ctrl+Shift+-"];
+const browserShortcuts: readonly Shortcut[] = ["Ctrl+D", "Ctrl++", "Ctrl+-", "Ctrl+Shift++", "Ctrl+Shift+-"];
 
-export const entriesKeepingBrowserZoom: Entries = browserZoomShortcuts.map((shortcut) => ({
+export const entriesBlockingBrowserShortcuts: Entries = browserShortcuts.map((shortcut) => ({
   label: shortcut,
   shortcut,
   onSelect: () => undefined,
 }));
+
+const duplicateOffset = 30;
 
 export class CanvasEntries {
   private readonly canvasId: string | undefined;
@@ -91,6 +94,7 @@ export class CanvasEntries {
   private get ofEmptySpace(): Entries {
     const { t } = this;
     return [
+      ...this.enterPeekedEntries,
       { label: t("canvas.newNote"), icon: FilePlus, onSelect: () => this.screen.startNote(this.canvasId, this.at) },
       { label: t("canvas.newDatabase"), icon: Table2, onSelect: () => this.screen.startDatabase(this.canvasId, this.at) },
       this.pasteEntry,
@@ -121,10 +125,19 @@ export class CanvasEntries {
       ];
     }
     return [
-      { label: t("idea.enter"), icon: LogIn, shortcut: "Enter", onSelect: () => screen.enter(id) },
+      this.enterEntryOf(id),
       { label: t("idea.editSummary"), icon: Pencil, onSelect: edit },
       this.namesEntryOf(id),
     ];
+  }
+
+  private enterEntryOf(ideaId: string): ItemEntry {
+    return { label: this.t("idea.enter"), icon: Maximize2, shortcut: "Enter", onSelect: () => this.screen.enter(ideaId) };
+  }
+
+  private get enterPeekedEntries(): Entries {
+    const { canvasId } = this;
+    return canvasId === undefined || canvasId === this.screen.screenCanvasId ? [] : [this.enterEntryOf(canvasId), "-"];
   }
 
   private namesEntryOf(canvasId: string | undefined): ItemEntry {
@@ -214,11 +227,24 @@ export class CanvasEntries {
 
   private get copyingEntries(): ItemEntry[] {
     const { copy, cut } = this.screen;
-    const write = (text: string) => void navigator.clipboard.writeText(text);
+    const write = (content: ClipboardContent) => void writeToClipboard(content);
     return [
       { label: this.t("canvas.copy"), icon: Copy, shortcut: "Ctrl+C", onSelect: () => write(copy(this.selectedNoteIds)) },
       { label: this.t("canvas.cut"), icon: Scissors, shortcut: "Ctrl+X", onSelect: () => write(cut(this.selectedNoteIds)) },
+      { label: this.t("canvas.duplicate"), icon: CopyPlus, shortcut: "Ctrl+D", onSelect: () => this.duplicateSelected() },
     ];
+  }
+
+  private duplicateSelected() {
+    const { commands, select } = this.screen;
+    select(this.canvasId, commands.duplicate(this.selectedNoteIds, this.offsetOfDuplicate));
+  }
+
+  private get offsetOfDuplicate(): Point {
+    const { peekSizeByIdea } = this.screen.openIdeas;
+    const peekWidths = this.selectedIdeaIds.flatMap((id) => peekSizeByIdea[id]?.width ?? []);
+    if (peekWidths.length === 0) return { x: duplicateOffset, y: duplicateOffset };
+    return { x: Math.max(...peekWidths) + duplicateOffset, y: 0 };
   }
 
   private get pasteEntry(): ItemEntry {
@@ -257,11 +283,11 @@ export class CanvasEntries {
     const { canvasId, screen } = this;
     if (canvasId === undefined) return [];
     const parentId = screen.notes.find(({ id }) => id === canvasId)?.parentId;
-    const closePeek = () => {
-      screen.openIdeas.close([canvasId]);
+    const selectPeekedIdea = () => {
+      screen.viewByCanvas.get(parentId)?.focus(canvasId);
       screen.select(parentId, [canvasId]);
     };
-    const goUp = canvasId === screen.screenCanvasId ? () => screen.enter(parentId) : closePeek;
+    const goUp = canvasId === screen.screenCanvasId ? () => screen.enter(parentId) : selectPeekedIdea;
     return [{ label: this.t("canvas.goUp"), icon: CornerLeftUp, shortcut: "Esc", onSelect: goUp }];
   }
 

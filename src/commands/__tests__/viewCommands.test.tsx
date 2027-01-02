@@ -2,7 +2,7 @@ import type { RowArrangement } from "@levkobe/c7one-dev/data";
 import { beforeEach, describe, expect, it } from "vitest";
 import { byId, openNotebook } from "../../__tests__/testNotebook";
 import type { ViewSettings } from "../commands";
-import { clippingOf, columnsOf, groupColumnOf, viewsOf } from "../../derived/derived";
+import { copiedClippingOf, columnsOf, groupColumnOf, viewsOf } from "../../derived/derived";
 
 let notebook: Awaited<ReturnType<typeof openNotebook>>;
 let databaseId: string;
@@ -79,7 +79,7 @@ describe("the views of a database", () => {
   it("are copied with the database and arrange the copy's own columns", () => {
     const [view] = views();
     notebook.perform(({ viewCommands }) => viewCommands.changeArrangement(view, bigFirst));
-    const clipping = clippingOf([databaseId], notebook.current(), "en");
+    const clipping = copiedClippingOf([databaseId], notebook.current(), "en");
     const [copyId] = notebook.perform(({ commands }) => commands.paste(undefined, clipping, { x: 900, y: 0 }));
     const [{ id: copiedColumnId }] = columnsOf(copyId, notebook.current().columns);
     const [copiedView] = viewsOf(copyId, notebook.current().views);
@@ -132,7 +132,7 @@ describe("the views of a database", () => {
 
   it("group a copied board by the copy's own column", () => {
     notebook.perform(({ viewCommands }) => viewCommands.addView(databaseId, statusBoard));
-    const clipping = clippingOf([databaseId], notebook.current(), "en");
+    const clipping = copiedClippingOf([databaseId], notebook.current(), "en");
     const [copyId] = notebook.perform(({ commands }) => commands.paste(undefined, clipping, { x: 900, y: 0 }));
     const copiedColumn = columnsOf(copyId, notebook.current().columns)[1];
     expect(viewsOf(copyId, notebook.current().views)[1].groupColumnId).toBe(copiedColumn.id);

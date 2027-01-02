@@ -2,7 +2,7 @@ import { useEffect, useImperativeHandle, type Ref } from "react";
 import { useShortcuts } from "@levkobe/c7one-dev";
 import { useI18n } from "../../i18n/i18n";
 import { NamesDialog } from "../formulas/formulas";
-import { CanvasEntries, entriesKeepingBrowserZoom } from "./canvasEntries";
+import { CanvasEntries, entriesBlockingBrowserShortcuts } from "./canvasEntries";
 import { CanvasScreenContext, type CanvasScreen } from "./canvasScreen";
 import { CanvasView } from "./CanvasView";
 import { LinkLabelDialog } from "./LinkLabelDialog";
@@ -22,7 +22,7 @@ export function CanvasScreenView({ canvasId, noteToShowId, onEnter, screenRef }:
   const screen = useCanvasScreenState({ screenCanvasId: canvasId, enter: onEnter });
   const { selection, goTo, links, labelledLinkId, labelLink, listedNames, listNames, enter, commands } = screen;
 
-  useShortcuts(() => [...new CanvasEntries(screen, t, selection).all, ...entriesKeepingBrowserZoom]);
+  useShortcuts(() => [...new CanvasEntries(screen, t, selection).all, ...entriesBlockingBrowserShortcuts]);
   useImperativeHandle(screenRef, () => ({ goTo }));
   useEffect(() => {
     if (noteToShowId) goTo(noteToShowId);

@@ -55,7 +55,7 @@ export function labelByRecordIdOf(referencedRecords: readonly ReferencedRecord[]
 }
 
 export function editableColumnOf(column: Column): EditableColumn {
-  return { id: column.id, label: column.name, field: fieldByColumnKind[column.kind](column) };
+  return { id: column.id, label: column.name, width: column.width, field: fieldByColumnKind[column.kind](column) };
 }
 
 export const editableRowOf = rememberedPerObject(
@@ -111,6 +111,11 @@ export function recordTextByDatabaseOf(
   return textByDatabase;
 }
 
+function exportedCellText(column: Column, record: DatabaseRecord, context: CellTextContext): string {
+  const value = record.valueByColumnId[column.id];
+  return typeof value === "boolean" ? String(value) : cellText(column, record, context);
+}
+
 function escapedForMarkdownCell(text: string): string {
   return text.replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
 }
@@ -124,13 +129,26 @@ export function markdownTableOf(
   records: readonly DatabaseRecord[],
   context: CellTextContext,
 ): string {
-  const markdownCell = (column: Column, record: DatabaseRecord) => {
-    const value = record.valueByColumnId[column.id];
-    return escapedForMarkdownCell(typeof value === "boolean" ? String(value) : cellText(column, record, context));
-  };
   return [
     markdownRow(columns.map(({ name }) => escapedForMarkdownCell(name))),
     markdownRow(columns.map(() => "---")),
-    ...records.map((record) => markdownRow(columns.map((column) => markdownCell(column, record)))),
+    ...records.map((record) => markdownRow(columns.map((column) => escapedForMarkdownCell(exportedCellText(column, record, context))))),
   ].join("\n");
+}
+
+const htmlEntityBySign: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\n": "<br>" };
+
+function htmlRow(cellTag: "th" | "td", texts: readonly string[]): string {
+  const cells = texts.map((text) => `<${cellTag}>${text.replace(/[&<>\n]/g, (sign) => htmlEntityBySign[sign])}</${cellTag}>`);
+  return `<tr>${cells.join("")}</tr>`;
+}
+
+export function htmlTableOf(
+  columns: readonly Column[],
+  records: readonly DatabaseRecord[],
+  context: CellTextContext,
+): string {
+  const headingRow = htmlRow("th", columns.map(({ name }) => name));
+  const rows = records.map((record) => htmlRow("td", columns.map((column) => exportedCellText(column, record, context))));
+  return `<table>${headingRow}${rows.join("")}</table>`;
 }

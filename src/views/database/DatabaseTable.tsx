@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Entries } from "@levkobe/c7one-dev";
 import { EditableTable } from "@levkobe/c7one-dev/data";
-import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, CopyPlus, Trash2 } from "lucide-react";
 import { useDatabaseCommands, useViewCommands, type ColumnSettings } from "../../commands/commands";
 import type { Column } from "../../data/data";
 import type { RowNeighbour } from "../../derived/derived";
@@ -32,6 +32,7 @@ export function DatabaseTable({ database, view, rows, hiddenRowCount, isSearchin
     return [
       { label: t("order.moveUp"), icon: ArrowUp, ...moveNextTo(rows[index - 1]?.id, "before") },
       { label: t("order.moveDown"), icon: ArrowDown, ...moveNextTo(rows[index + 1]?.id, "after") },
+      { label: t("database.duplicateRow"), icon: CopyPlus, shortcut: "Ctrl+D", onSelect: () => commands.duplicateRecord(id) },
       "-",
       { label: t("database.deleteRow"), icon: Trash2, tone: "error", onSelect: () => commands.deleteRecord(id) },
     ];
@@ -52,6 +53,7 @@ export function DatabaseTable({ database, view, rows, hiddenRowCount, isSearchin
         onOptionCreate={(rowId, columnId, label) => commands.createOption(rowId, columnId, label)}
         onAddRow={isSearching ? undefined : () => commands.addRecord(databaseId)}
         onAddColumn={() => setEditedColumn("new")}
+        onColumnResize={(columnId, width) => commands.resizeColumn(columnId, width)}
         columnMenu={columnMenu}
         rowMenu={rowMenu}
       />

@@ -5,6 +5,7 @@ import { largestCardSteps } from "../../derived/derived";
 import { useI18n } from "../../i18n/i18n";
 import type { OpenWraps } from "../folds/folds";
 import { CanvasOfNoteContext, useSuggestedNames } from "../formulas/formulas";
+import { useShortNoteLinks } from "../ideaLinks/ideaLinks";
 import { LazyMarkdownEditor } from "../markdownEditorChunk";
 import { noteComponents } from "../noteComponents";
 import { useEditingSession } from "../useEditingSession";
@@ -59,6 +60,7 @@ function EditedNote({ note, save, onFinish }: EditedNoteProps) {
   const { t } = useI18n();
   const isFinishedRef = useRef(false);
   const suggestedNames = useSuggestedNames(note.parentId);
+  const withShortNoteLinks = useShortNoteLinks();
   const { text, changeText, saveNow, finish } = useEditingSession({ storedText: note.text, save });
 
   const finishOnce = () => {
@@ -86,6 +88,7 @@ function EditedNote({ note, save, onFinish }: EditedNoteProps) {
           value={text}
           onValueChange={changeText}
           formulaNames={suggestedNames}
+          transformPastedText={withShortNoteLinks}
         />
       </Box>
     </Suspense>

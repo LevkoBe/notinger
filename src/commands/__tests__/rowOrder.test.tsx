@@ -3,7 +3,7 @@ import { byId, openNotebook } from "../../__tests__/testNotebook";
 import {
   boardCardsOf,
   boardColumnsOf,
-  clippingOf,
+  copiedClippingOf,
   columnsOf,
   editableRowOf,
   neighbourAt,
@@ -87,6 +87,21 @@ describe("the order of rows", () => {
     expect(names()).toBe("eabcdf");
   });
 
+  it("puts a duplicate right after its row, in one undo step", () => {
+    const duplicate = () => notebook.perform(({ databaseCommands }) => databaseCommands.duplicateRecord(idOf("b")));
+    expectOneUndoStep(duplicate);
+    duplicate();
+    expect(names()).toBe("abbcd");
+  });
+
+  it("keeps a resized column's width in a duplicated database", () => {
+    notebook.perform(({ databaseCommands }) => databaseCommands.resizeColumn(nameColumnId, 222));
+    const [copyId] = notebook.perform(({ commands }) => commands.duplicate([databaseId], { x: 30, y: 30 }));
+    expect(notebook.noteById(copyId)).toMatchObject({ x: 30, y: 30 });
+    expect(columnsOf(copyId, notebook.current().columns).map(({ width }) => width)).toEqual([222, undefined]);
+    expect(namesIn(copyId, columnsOf(copyId, notebook.current().columns)[0].id)).toBe("abcd");
+  });
+
   it("survives many moves into the same gap", () => {
     for (let round = 0; round < 40; round += 1) {
       move("c", "after", "a");
@@ -99,13 +114,13 @@ describe("the order of rows", () => {
 
   it("is the order of the names offered by a reference column", () => {
     move("d", "before", "a");
-    const referring = { id: "r", databaseId, name: "Ref", kind: "reference", referencedDatabaseId: databaseId, choices: undefined, position: 9 } as const;
+    const referring = { id: "r", databaseId, name: "Ref", kind: "reference", referencedDatabaseId: databaseId, choices: undefined, position: 9, width: undefined } as const;
     expect(referencedRecordsOf([referring], notebook.current()).map(({ label }) => label).join("")).toBe("dabc");
   });
 
   it("is kept by a copy, its markdown table and an exported file", async () => {
     move("d", "before", "a");
-    const clipping = clippingOf([databaseId], notebook.current(), "en");
+    const clipping = copiedClippingOf([databaseId], notebook.current(), "en");
     expect([...clipping.markdown.matchAll(/^\| ([a-d]) /gm)].map(([, name]) => name).join("")).toBe("dabc");
     const [copyId] = notebook.perform(({ commands }) => commands.paste(undefined, clipping, { x: 900, y: 0 }));
     expect(namesIn(copyId, columnsOf(copyId, notebook.current().columns)[0].id)).toBe("dabc");

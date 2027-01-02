@@ -1,7 +1,7 @@
 import type { DatabaseRecord, Note, NotebookTables } from "../data/data";
 import { inReadingOrder, notesOn } from "./canvases";
 import { contentIdsOf } from "./contents";
-import { columnsOf, labelByRecordIdOf, markdownTableOf, recordsOf, referencedRecordsOf } from "./databases";
+import { columnsOf, htmlTableOf, labelByRecordIdOf, markdownTableOf, recordsOf, referencedRecordsOf } from "./databases";
 import { withRedirectedLinks } from "./textLinks";
 import { withRedirectedColumns } from "./views";
 
@@ -9,6 +9,7 @@ export type Clipping = Omit<NotebookTables, "notebook">;
 
 export interface CopiedClipping extends Clipping {
   markdown: string;
+  html?: string;
 }
 
 const deepestHeading = 6;
@@ -79,15 +80,28 @@ export function markdownOf(ids: readonly string[], { notes, columns, records }: 
   return blocksOf(notes.filter(({ id }) => ids.includes(id)), 1).join("\n\n");
 }
 
-export function clippingOf(ids: readonly string[], tables: Clipping, locale: string): CopiedClipping {
-  const { notes, links, columns, records, views } = tables;
+function htmlOfDatabases(ids: readonly string[], { notes, columns, records }: MarkdownTables, locale: string): string | undefined {
+  const copiedNotes = inReadingOrder(notes.filter(({ id }) => ids.includes(id)));
+  if (copiedNotes.length === 0 || copiedNotes.some(({ kind }) => kind !== "database")) return undefined;
+  const context = { labelByRecordId: labelByRecordIdOf(referencedRecordsOf(columns, { columns, records })), locale };
+  return copiedNotes.map(({ id }) => htmlTableOf(columnsOf(id, columns), recordsOf(id, records), context)).join("<br>");
+}
+
+export function clippingOf(ids: readonly string[], { notes, links, columns, records, views }: Clipping): Clipping {
   const contentIds = contentIdsOf(ids, notes);
   return {
-    markdown: markdownOf(ids, tables, locale),
     notes: notes.filter(({ id }) => contentIds.has(id)),
     links: links.filter(({ fromId, toId }) => contentIds.has(fromId) && contentIds.has(toId)),
     columns: columns.filter(({ databaseId }) => contentIds.has(databaseId)),
     records: records.filter(({ databaseId }) => contentIds.has(databaseId)),
     views: views.filter(({ databaseId }) => contentIds.has(databaseId)),
+  };
+}
+
+export function copiedClippingOf(ids: readonly string[], tables: Clipping, locale: string): CopiedClipping {
+  return {
+    ...clippingOf(ids, tables),
+    markdown: markdownOf(ids, tables, locale),
+    html: htmlOfDatabases(ids, tables, locale),
   };
 }

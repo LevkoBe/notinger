@@ -6,16 +6,26 @@ The only list of future work: issues, iterations, ideas. `lib` marks work that b
 
 Raw thoughts, unsorted.
 
-- [ ] copy-paste doesn't make a table in Google Sheets. Can we fix that?
+- [x] copy-paste doesn't make a table in Google Sheets. Can we fix that?
 - [ ] auto-colored tags with `#` hash
 - [ ] auto-highlighted history (as in VSCode)
 - [ ] plugins (\*)
 - [ ] hotkey ideas:
-  - [ ]
-- [ ] some notes are opened weird, and there is "Enter" button. Why different look?
-- [ ] the root "Canvas" chip in the header is capped to "C...". Shows the full "Canvas" later when in children. Should show the full name since space available.
+  - [x] `Ctrl+Shift+X` - strike-through (as in Notion)
+  - [x] override `Ctrl+D` to make a copy. Everywhere (canvas, doc, etc)
+- [x] some notes are opened weird, and there is "Enter" button. Why different look?
+- [x] the root "Canvas" chip in the header is capped to "C...". Shows the full "Canvas" later when in children. Should show the full name since space available.
 - [ ] the app's logo (and maybe name as well) are not very nice. Needs a thoughtful redesign.
-- [ ] override `Ctrl+D` to make a copy. Everywhere (canvas, doc, etc)
+- [x] markdown: strike-through (e.g., surrounded by `~` signs)
+- [x] can we allow to resize "preview windows" vertically as well as horizontally?
+- [x] auto-remove "https://levkobe.github.io/notinger/" prefix from links like "https://levkobe.github.io/notinger/#/9899dfae-0d22-4613-8ada-dfa2269f9b7a"
+- [x] sometimes I don't wanna open the preview window and want just to open the idea. Probably need some hotkey for that, like `Ctrl+click`. Or instead simply remove auto-preview when clicking
+  - [x] similar concern is when clicking on the preview canvas, it doesn't open, clicking `Enter` doesn't open it either (because focus isn't on the idea, but on the idea's canvas for some reason), clicking `Escape` does move focus to the idea but also closes the preview which is also unnecessarily changing and confusing
+- [x] databases
+  - [x] arrow navigation inside a table missing
+  - [x] column sizes unable to set. At least allow to have min-size option
+  - [x] checkbox columns are currently requiring the user to click directly inside the checkbox inside of simply the cell
+- [ ] The "Milanote" notetaker app allows to not only edit notes spatially, but also draw. I do need something for the free-style note-taking. So the question begs, how much control we put in users vs in app? Drawing wherever on canvas? Creating "drawing" mini-canvases? Drawing "rogue" lines and curves? Else?
 
 ## Issues
 

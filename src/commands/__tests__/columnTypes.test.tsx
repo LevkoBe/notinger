@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { openNotebook } from "../../__tests__/testNotebook";
 import type { ColumnKind } from "../../data/schema";
-import { clippingOf, columnsOf, matchesIn, recordTextByDatabaseOf } from "../../derived/derived";
+import { copiedClippingOf, columnsOf, matchesIn, recordTextByDatabaseOf } from "../../derived/derived";
 
 let notebook: Awaited<ReturnType<typeof openNotebook>>;
 let databaseId: string;
@@ -12,7 +12,7 @@ const columnNamed = (name: string) => columnsOf(databaseId, notebook.current().c
 const record = () => notebook.current().records[0];
 const valueIn = (name: string) => record().valueByColumnId[columnNamed(name).id];
 const undo = () => notebook.perform(({ history }) => history.undo());
-const lastMarkdownLine = () => clippingOf([databaseId], notebook.current(), "en").markdown.split("\n").pop();
+const lastMarkdownLine = () => copiedClippingOf([databaseId], notebook.current(), "en").markdown.split("\n").pop();
 
 function addColumn(name: string, kind: ColumnKind, value: unknown) {
   notebook.perform(({ databaseCommands }) => databaseCommands.addColumn(databaseId, { name, kind }));

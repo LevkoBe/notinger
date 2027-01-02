@@ -9,7 +9,7 @@ To learn by doing, import `seeds/Learn Notinger.json` (the disk icon → *Import
 1. Double-click empty space and write something. Press Escape.
 2. Write a second note, and drag from a dot on the first one's edge to the second. Now they're linked.
 3. Drag over empty space around both, and press Ctrl + −. Type a few words and press Enter. You've made an **idea**.
-4. Click the idea to look inside. Close it with the ✕.
+4. Press the button on the idea to look inside. Close it with the ✕.
 5. Double-click empty space, paste a long text, press Escape, then Enter. It opens as a **document**.
 6. Press Ctrl + E to edit. Select a sentence, press Ctrl + −, type a summary, press Enter.
 7. Press Ctrl + E again. The sentence is now its summary. Click it.
@@ -20,9 +20,9 @@ That's the whole app: write, connect, wrap, open.
 
 - **Write:** double-click empty space. Double-click a note to edit it. A note left empty disappears.
 - **Move around:** the wheel scrolls, Ctrl + wheel zooms, Space + drag moves the canvas.
-- **Select:** click, or drag over empty space. Move with the mouse or the arrow keys. Drag a side edge to change the width.
+- **Select:** click, or drag over empty space. Move with the mouse or the arrow keys. Drag the right edge to change the width.
 - **Link:** drag from a dot on a note's edge to another note. Click a line and press Enter to label it.
-- **Copy and paste** keeps links and arrangement. Text from elsewhere becomes a note.
+- **Copy and paste** keeps links and arrangement. Text from elsewhere becomes a note. Ctrl + D makes a copy beside the original.
 - **Right-click** shows every command with its keys.
 
 ## Ideas
@@ -30,8 +30,9 @@ That's the whole app: write, connect, wrap, open.
 An idea is a group of notes behind a summary. It's a canvas of its own.
 
 - **Wrap:** select notes, Ctrl + −. In the summary, Enter saves and Escape cancels.
-- **Look inside:** click it. You can edit in there. Several can be open at once.
-- **Go in:** select it and press Enter. Escape goes back up; so does the browser's Back button.
+- **Look inside:** press the button on it, or select it and press Ctrl + `+`. You can edit in there, and drag the right or the bottom edge to resize it. Several can be open at once.
+- **Go in:** double-click it, or select it and press Enter. Enter also works from inside its preview. Escape goes back up; so does the browser's Back button.
+- **Escape in a preview** selects the idea and leaves the preview open. The ✕ or Ctrl + − closes it.
 - **Change the summary:** right-click → *Edit the summary*. Inside the idea, click its name at the top.
 - **Unwrap:** right-click → *Unwrap*. The notes return to this canvas.
 - One closed idea by itself is already wrapped, so Ctrl + − leaves it alone. Select a note with it to go one level deeper.
@@ -43,6 +44,8 @@ Select a note and press Enter. A document is always in one of two modes, and Ctr
 
 - **Interact** is for reading. A click opens and closes wraps. The text can't change.
 - **Edit** is for writing. The toolbar formats the selected text, and its last button explains markdown.
+
+Paste the address of a note or an idea, and it becomes a link with its name. A link to an idea opens it; Back returns to the text.
 
 Escape leads from Edit to Interact, and from there to the canvas. One undo on the canvas takes back a whole editing session.
 
@@ -60,8 +63,8 @@ A database is a table with columns you choose.
 - **On the canvas** it shows its first five rows. It moves, links, wraps and copies like a note.
 - **Open it** with Enter, a double click or the button in its corner. Escape goes back.
 - **Rename it:** right-click → *Rename* on the canvas, or click its name at the top while it's open.
-- **Fill it:** click a cell and type. Enter saves, Escape cancels, Tab goes to the next cell. *Add a row* is below the table.
-- **Columns:** `+` adds one: text, number, yes or no, choice, tags, date, date and time, duration or reference. Click a column's name to edit, move or delete it.
+- **Fill it:** click a cell and type. Enter saves, Escape cancels, Tab goes to the next cell. The arrow keys move between cells, and Enter opens one. *Add a row* is below the table, and Ctrl + D copies the row you're in.
+- **Columns:** `+` adds one: text, number, yes or no, choice, tags, date, date and time, duration or reference. Click a column's name to edit, move or delete it. Drag the edge of its heading to change the width, which is the same in every table view.
 - **Choices:** type a new one into a cell to add it to the column.
 - **Tags and durations** open in a small dialog. Tags: type one, press Enter, type the next. A duration is a number and a unit. *Save* keeps it, *Clear* empties the cell. Escape closes it, and asks first if you typed something.
 - **References** point to a row of another database: an expense to a shop. Choose the database in *Refers to*, then pick a row in the cell, or type a new name to add it there. A row is called by its first text column. Renaming it changes it everywhere. The column's menu opens the other database.
@@ -76,7 +79,7 @@ A database is a table with columns you choose.
   - Click a card to edit the whole row. `+` on a column adds a card there, and a right click deletes one.
   - A card shows the row's name and the next three filled columns. Move the columns in a table to choose which.
   - *Empty* appears while some card has no choice. To add or reorder the other columns, edit the choices of the column in a table.
-- **Copied into another program,** it becomes a markdown table.
+- **Copied into another program,** it becomes a table in Google Sheets, Excel or a document, and a markdown table in plain text. Copied together with notes or ideas, it is always markdown.
 
 ## Formulas
 
@@ -151,6 +154,8 @@ Ctrl + F searches this canvas and everything inside its ideas. Enter goes to the
 | Escape | Clear the selection, then go up one level | Edit → Interact → canvas |
 | Ctrl + E | | Switch Edit and Interact |
 | Ctrl + B / I / K | | Bold, italic, link |
+| Ctrl + Shift + X | | Strike through |
+| Ctrl + D | Duplicate. In a table: copy the row | Edit: copy the line or the selected lines |
 | Ctrl + Shift + 8 / 7 / 9 | | List, numbered list, checklist |
 | Ctrl + C / X / V, Delete | Copy, cut, paste, delete | As in any text |
 | Ctrl + Z, Ctrl + Shift + Z | Undo, redo | Undo, redo |
@@ -178,7 +183,10 @@ Run `npm run test` first. Lines marked **T** are covered by it at least in part,
 **Ideas**
 
 - [ ] Wrap two notes that are both linked to a third → one line, marked `2×`. **T**
-- [ ] Click the idea → its notes are inside. Move one → only that one moves.
+- [ ] Click the idea → it's only selected. Press its button → its notes are inside. Move one → only that one moves. **T**
+- [ ] Drag the bottom edge of the preview, then reload → it keeps its height.
+- [ ] Click empty space in the preview, press Escape → the idea is selected, and the preview stays. Enter → you're in the idea. **T**
+- [ ] Press Ctrl + D on two linked notes → a copy with its own line. One undo removes it. **T**
 - [ ] Unwrap → same arrangement, both lines back. Undo → wrapped again. **T**
 - [ ] Wrap an idea together with a note, press Ctrl + Shift + `+` → both levels open. With Shift + `−` → both close. **T**
 - [ ] Enter an idea, then Escape → you're one level up.
@@ -189,7 +197,7 @@ Run `npm run test` first. Lines marked **T** are covered by it at least in part,
 - [ ] Try each toolbar button twice → the second press undoes the first.
 - [ ] Type `- a`, Enter, `b`, Tab → the list continues, and `b` moves in.
 - [ ] Wrap a sentence, and a word inside it. In Interact, open the outer one, then the inner one → each opens by itself.
-- [ ] Turn a wrap into an idea → a link is left, and a click on it shows the idea. Undo → the wrap is back. **T**
+- [ ] Turn a wrap into an idea → a link is left, and a click on it opens the idea. Back, then undo → the wrap is back. **T**
 - [ ] Type a word and reload at once → the word is there. **T**
 - [ ] Edit, leave the document, undo once → the whole session is gone. **T**
 
@@ -198,6 +206,9 @@ Run `npm run test` first. Lines marked **T** are covered by it at least in part,
 - [ ] New database, name it, open it with Enter → one column and one empty row. **T**
 - [ ] Click its name at the top and type a new one → Enter saves, Escape cancels and stays in the database. The card on the canvas shows the new name. **T**
 - [ ] Add a column of each type and fill a row → every value looks right. Reload → still there. **T**
+- [ ] Move through the table with the arrow keys, and click beside a checkbox → it's ticked. **T**
+- [ ] Drag a heading's edge, then reload → the width stays. **T**
+- [ ] Copy the database on the canvas and paste it into Google Sheets → a table.
 - [ ] Type a new choice into a choice cell → it's offered in the next row too. One undo takes back both. **T**
 - [ ] Add a reference column to a second database, pick a row, then type a new name → the new row is in the other database. One undo takes back both. **T**
 - [ ] Rename the referenced row → the new name shows. Delete it → the cell is empty. Undo → the name is back. **T**

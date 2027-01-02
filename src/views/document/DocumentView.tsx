@@ -7,6 +7,7 @@ import { useI18n } from "../../i18n/i18n";
 import type { FindOpening } from "../find/find";
 import { useFolds } from "../folds/folds";
 import { CanvasOfNoteContext, useSuggestedNames } from "../formulas/formulas";
+import { useShortNoteLinks } from "../ideaLinks/ideaLinks";
 import { LazyMarkdownDocument } from "../markdownEditorChunk";
 import { noteComponents } from "../noteComponents";
 import { useEditingSession } from "../useEditingSession";
@@ -21,6 +22,7 @@ export function DocumentView({ note: { id, text: storedText, parentId }, onLeave
   const commands = useNotebookCommands();
   const { openWraps } = useFolds();
   const suggestedNames = useSuggestedNames(parentId);
+  const withShortNoteLinks = useShortNoteLinks();
   const { text, changeText, saveNow, finish } = useEditingSession({
     storedText,
     save: (editedText, mergeKey) => commands.edit(id, editedText, mergeKey),
@@ -43,6 +45,7 @@ export function DocumentView({ note: { id, text: storedText, parentId }, onLeave
             wrapMenu={wrapMenu}
             components={noteComponents}
             formulaNames={suggestedNames}
+            transformPastedText={withShortNoteLinks}
             isFindOpen={isFindOpen}
             onFindOpenChange={onFindOpenChange}
           />

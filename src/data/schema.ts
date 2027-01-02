@@ -49,8 +49,9 @@ export const schema = defineSchema({
       choices: field.textList().optional(),
       referencedDatabaseId: field.ref("notes").optional(),
       position: field.number(),
+      width: field.number().optional(),
     },
-    { version: 3 },
+    { version: 4 },
   ),
   records: table(
     {

@@ -5,7 +5,7 @@
       {
         "id": "welcome",
         "kind": "note",
-        "text": "# Learn Notinger\n\nLevels 1–3 are the whole app. The rest is for when you need it, so stop after any.\n\n1. Click level 1 below: it opens. Press **Enter** to go in.\n2. Do what its notes ask. Ctrl + Z takes anything back.\n3. **Escape** leads back here. Close the level with ✕, then open **Progress** with Enter and set it to *Done*.",
+        "text": "# Learn Notinger\n\nLevels 1–3 are the whole app. The rest is for when you need it, so stop after any.\n\n1. Press the button on level 1 below: it opens. Select it and press **Enter** to go in.\n2. Do what its notes ask. Ctrl + Z takes anything back.\n3. **Escape** leads back here. Close the level with ✕, then open **Progress** with Enter and set it to *Done*.",
         "x": 0,
         "y": 0,
         "width": 440
@@ -141,7 +141,7 @@
       {
         "id": "l2-do",
         "kind": "note",
-        "text": "## Try it\n\n1. Drag over empty space around the three fruits.\n2. Press **Ctrl + −**, type \"Fruit\", press Enter. That's an **idea**: a group behind a few words.\n3. Click it to look inside. Close it with ✕.\n4. Right-click it → *Unwrap*. Everything is back.",
+        "text": "## Try it\n\n1. Drag over empty space around the three fruits.\n2. Press **Ctrl + −**, type \"Fruit\", press Enter. That's an **idea**: a group behind a few words.\n3. Press its button to look inside. Close it with ✕.\n4. Right-click it → *Unwrap*. Everything is back.",
         "parentId": "l2",
         "x": 0,
         "y": 0,
@@ -290,7 +290,7 @@
       {
         "id": "l3-link",
         "kind": "note",
-        "text": "Texts can link to ideas: [fold into ideas](#/l2). A click shows it without leaving.",
+        "text": "Texts can link to ideas: [fold into ideas](#/l2). A click opens it, and Back returns here.",
         "parentId": "l3-deeper",
         "x": 460,
         "y": 260,

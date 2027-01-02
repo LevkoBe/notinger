@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Box, EmptyMessage, useHashRoute, useIsMobile } from "@levkobe/c7one-dev";
 import { useDataStatus, useIsLoaded, useRow } from "../data/data";
 import { useI18n } from "../i18n/i18n";
@@ -8,8 +8,6 @@ import { DocumentView } from "./document/document";
 import { FindPanel, type FindOpening } from "./find/find";
 import { FoldsProvider } from "./folds/folds";
 import { NotebookNamesProvider } from "./formulas/formulas";
-import { PeekIdeaContext } from "./ideaLinks/ideaLinks";
-import { IdeaPeekModal } from "./IdeaPeekModal";
 import { usePreviousValue } from "./usePreviousValue";
 
 function OpenFailure() {
@@ -83,19 +81,10 @@ function OpenPlace({ id, onEnter, ...findOpening }: FindOpening & { id: string; 
 function OpenNotebook(findOpening: FindOpening) {
   const [id, navigate] = useHashRoute();
   const enter: Enter = (enteredId) => navigate(enteredId ?? "");
-  const [peekedIdeaId, setPeekedIdeaId] = useState<string>();
-  const stopPeeking = () => setPeekedIdeaId(undefined);
-  const enterFromPeek: Enter = (enteredId) => {
-    stopPeeking();
-    enter(enteredId);
-  };
   return (
     <NotebookNamesProvider>
       <FoldsProvider>
-        <PeekIdeaContext value={setPeekedIdeaId}>
-          <OpenPlace {...findOpening} id={id} onEnter={enter} />
-          <IdeaPeekModal ideaId={peekedIdeaId} onClose={stopPeeking} onEnter={enterFromPeek} />
-        </PeekIdeaContext>
+        <OpenPlace {...findOpening} id={id} onEnter={enter} />
       </FoldsProvider>
     </NotebookNamesProvider>
   );

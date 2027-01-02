@@ -37,6 +37,10 @@ export class DatabaseCommands {
     });
   }
 
+  resizeColumn(id: string, width: number): void {
+    this.access.columnTable.update(id, { width });
+  }
+
   swapColumns(column: Column, otherColumn: Column): void {
     this.access.inOneStep(() => swapPositions(this.access.columnTable, column, otherColumn));
   }
@@ -57,6 +61,13 @@ export class DatabaseCommands {
     const ownRecords = recordsOf(databaseId, this.records);
     const position = ownRecords.some(isNumbered) ? positionAfter(ownRecords) : undefined;
     return this.access.recordTable.insert({ databaseId, valueByColumnId, position }).id;
+  }
+
+  duplicateRecord(id: string): void {
+    const record = this.recordById(id);
+    if (!record) return;
+    const { databaseId, valueByColumnId } = record;
+    this.access.inOneStep(() => this.moveRecord(this.addRecord(databaseId, valueByColumnId), { id, side: "after" }));
   }
 
   moveRecord(id: string, neighbour: RowNeighbour): void {

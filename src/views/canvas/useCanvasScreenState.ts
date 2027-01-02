@@ -3,9 +3,10 @@ import { withUnixLineEnds } from "@levkobe/c7one-dev";
 import type { WhiteboardView } from "@levkobe/c7one-dev/whiteboard";
 import { useReadEveryTable, useRows } from "../../data/data";
 import { useNotebookCommands } from "../../commands/commands";
-import { clippingOf, nearestShownCanvas, newNoteWidth, noteByIdOf, notesOn, pathBetween, visibleLinksOn, type CopiedClipping } from "../../derived/derived";
+import { copiedClippingOf, nearestShownCanvas, newNoteWidth, noteByIdOf, notesOn, pathBetween, visibleLinksOn, type CopiedClipping } from "../../derived/derived";
 import { useI18n } from "../../i18n/i18n";
 import { useFolds } from "../folds/folds";
+import { useShortNoteLinks } from "../ideaLinks/ideaLinks";
 import type { CanvasScreen, CanvasSelection, DraftNote, EditedNote, ListedNames } from "./canvasScreen";
 
 interface CanvasScreenOptions {
@@ -23,6 +24,7 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
   const links = useRows("links");
   const readTables = useReadEveryTable();
   const commands = useNotebookCommands();
+  const withShortNoteLinks = useShortNoteLinks();
   const { openIdeas, openWraps } = useFolds();
   const viewByCanvasRef = useRef(new Map<string | undefined, WhiteboardView>());
   const [draft, setDraft] = useState<DraftNote>();
@@ -40,12 +42,12 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
     if (selectedIds.length === 0) return { canvasId, selectedIds };
     const shownIds = new Set([...notesOn(canvasId, notes), ...visibleLinksOn(canvasId, notes, links)].map(({ id }) => id));
     return { canvasId, selectedIds: selectedIds.filter((id) => shownIds.has(id)) };
-  }, [lastSelection, screenCanvasId, notes, links, openIdeas.peekWidthByIdea]);
+  }, [lastSelection, screenCanvasId, notes, links, openIdeas.peekSizeByIdea]);
 
   const copy = (ids: readonly string[]) => {
-    const clipping = clippingOf(ids, readTables(), locale);
+    const clipping = copiedClippingOf(ids, readTables(), locale);
     if (clipping.notes.length > 0) lastClippingInThisTab = clipping;
-    return clipping.markdown;
+    return { text: clipping.markdown, html: clipping.html };
   };
 
   const goTo = (noteId: string) => {
@@ -105,9 +107,9 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
     listNames: setListedNames,
     copy,
     cut: (ids) => {
-      const markdown = copy(ids);
+      const content = copy(ids);
       commands.delete({ noteIds: ids });
-      return markdown;
+      return content;
     },
     paste: (canvasId, text, at) => {
       const markdown = withUnixLineEnds(text);
@@ -115,7 +117,7 @@ export function useCanvasScreenState({ screenCanvasId, enter }: CanvasScreenOpti
       const isCopiedHere = markdown === lastClippingInThisTab?.markdown;
       const pastedIds = isCopiedHere
         ? commands.paste(canvasId, lastClippingInThisTab!, at)
-        : [commands.create(canvasId, at, markdown.trim())];
+        : [commands.create(canvasId, at, withShortNoteLinks(markdown.trim(), ""))];
       select(canvasId, pastedIds);
     },
     goTo,

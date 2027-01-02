@@ -1,6 +1,7 @@
 export { breadcrumbOf, noteByIdOf, notesOn, pathBetween } from "./canvases";
 export { visibleLinksOn, type VisibleLink } from "./visibleLinks";
-export { clippingOf, markdownOf, withNewIds, type Clipping, type CopiedClipping } from "./clipping";
+export { withShortNoteLinks } from "./textLinks";
+export { clippingOf, copiedClippingOf, markdownOf, withNewIds, type Clipping, type CopiedClipping } from "./clipping";
 export { contentIdsOf, contentsOf } from "./contents";
 export {
   columnsOf,

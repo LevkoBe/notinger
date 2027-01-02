@@ -1,31 +1,32 @@
 import { copyWithoutKeys } from "@levkobe/c7one-dev";
+import type { WhiteboardItemSize } from "@levkobe/c7one-dev/whiteboard";
 import type { Note } from "../../data/data";
 import { useSavedValueByNote } from "../useSavedValueByNote";
 
-type PeekWidthByIdea = Readonly<Record<string, number>>;
+type PeekSizeByIdea = Readonly<Record<string, WhiteboardItemSize>>;
 
 export interface OpenIdeas {
-  peekWidthByIdea: PeekWidthByIdea;
+  peekSizeByIdea: PeekSizeByIdea;
   isOpen: (id: string) => boolean;
   open: (ids: readonly string[]) => void;
   close: (ids: readonly string[]) => void;
-  resizePeek: (id: string, width: number) => void;
+  resizePeek: (id: string, size: WhiteboardItemSize) => void;
 }
 
-const defaultPeekWidth = 480;
+const defaultPeekSize: WhiteboardItemSize = { width: 480, height: 380 };
 
 export function useOpenIdeas(notes: readonly Note[]): OpenIdeas {
-  const [peekWidthByIdea, setPeekWidthByIdea] = useSavedValueByNote<number>("notinger-open-ideas", notes);
+  const [peekSizeByIdea, setPeekSizeByIdea] = useSavedValueByNote<WhiteboardItemSize>("notinger-open-idea-sizes", notes);
   return {
-    peekWidthByIdea,
-    isOpen: (id) => id in peekWidthByIdea,
+    peekSizeByIdea,
+    isOpen: (id) => id in peekSizeByIdea,
     open: (ids) =>
-      setPeekWidthByIdea((current) =>
+      setPeekSizeByIdea((current) =>
         ids.every((id) => id in current)
           ? current
-          : { ...Object.fromEntries(ids.map((id) => [id, defaultPeekWidth])), ...current },
+          : { ...Object.fromEntries(ids.map((id) => [id, defaultPeekSize])), ...current },
       ),
-    close: (ids) => setPeekWidthByIdea((current) => copyWithoutKeys(current, ids)),
-    resizePeek: (id, width) => setPeekWidthByIdea((current) => ({ ...current, [id]: width })),
+    close: (ids) => setPeekSizeByIdea((current) => copyWithoutKeys(current, ids)),
+    resizePeek: (id, size) => setPeekSizeByIdea((current) => ({ ...current, [id]: size })),
   };
 }

@@ -36,16 +36,16 @@ export function CanvasView({ canvasId }: { canvasId: string | undefined }) {
   const { t } = useI18n();
   const screen = useCanvasScreen();
   const { notes, links, commands, openIdeas, selection, select, draft } = screen;
-  const { peekWidthByIdea } = openIdeas;
+  const { peekSizeByIdea } = openIdeas;
 
   const items = useMemo(() => {
     const shownNotes = notesOn(canvasId, draft ? [...notes.filter(({ id }) => id !== draft.savedId), draft.note] : notes);
     return shownNotes.map((note): CanvasItem => {
       const { id, x, y, width } = note;
-      const peekWidth = note.kind === "idea" ? peekWidthByIdea[id] : undefined;
-      return { id, note, x, y, width: peekWidth ?? width, isRaised: peekWidth !== undefined };
+      const peekSize = note.kind === "idea" ? peekSizeByIdea[id] : undefined;
+      return { id, note, x, y, width, ...(peekSize && { ...peekSize, isHeightResizable: true, isRaised: true }) };
     });
-  }, [canvasId, notes, draft, peekWidthByIdea]);
+  }, [canvasId, notes, draft, peekSizeByIdea]);
   const visibleLinks = useMemo(() => visibleLinksOn(canvasId, notes, links), [canvasId, notes, links]);
 
   const isActive = selection.canvasId === canvasId;
@@ -68,9 +68,9 @@ export function CanvasView({ canvasId }: { canvasId: string | undefined }) {
       itemMenu={menuOfSelected}
       linkMenu={menuOfSelected}
       onCreate={(at) => screen.startNote(canvasId, at)}
-      onOpen={({ id, note }) => (note.kind === "database" ? screen.enter(id) : screen.editNote({ id }))}
+      onOpen={({ id, note }) => (note.kind === "note" ? screen.editNote({ id }) : screen.enter(id))}
       onMove={(moves) => commands.move(moves)}
-      onResize={({ id }, width) => (openIdeas.isOpen(id) ? openIdeas.resizePeek(id, width) : commands.resize(id, width))}
+      onResize={({ id }, size) => (openIdeas.isOpen(id) ? openIdeas.resizePeek(id, size) : commands.resize(id, size.width))}
       onLink={(fromId, toId) => commands.link(fromId, toId)}
       onCopy={screen.copy}
       onCut={screen.cut}

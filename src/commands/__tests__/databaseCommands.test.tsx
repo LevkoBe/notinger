@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { byId, openNotebook } from "../../__tests__/testNotebook";
-import { clippingOf, columnsOf, matchesIn, recordTextByDatabaseOf } from "../../derived/derived";
+import { copiedClippingOf, columnsOf, matchesIn, recordTextByDatabaseOf } from "../../derived/derived";
 
 let notebook: Awaited<ReturnType<typeof openNotebook>>;
 let databaseId: string;
@@ -81,7 +81,7 @@ describe("a database", () => {
   });
 
   it("is copied with its own columns and rows", () => {
-    const clipping = clippingOf([databaseId], notebook.current(), "en");
+    const clipping = copiedClippingOf([databaseId], notebook.current(), "en");
     const [copyId] = notebook.perform(({ commands }) => commands.paste(undefined, clipping, { x: 900, y: 0 }));
     const copiedColumns = columnsOf(copyId, notebook.current().columns);
     const [copiedRecord] = records().filter((record) => record.databaseId === copyId);
@@ -91,7 +91,7 @@ describe("a database", () => {
   });
 
   it("is copied to other programs as a markdown table", () => {
-    expect(clippingOf([databaseId], notebook.current(), "en").markdown).toBe(
+    expect(copiedClippingOf([databaseId], notebook.current(), "en").markdown).toBe(
       "# Expenses\n\n| What | Amount | Kind |\n| --- | --- | --- |\n| Milk \\| bread | 40 |  |",
     );
   });

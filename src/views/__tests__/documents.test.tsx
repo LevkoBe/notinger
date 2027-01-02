@@ -244,19 +244,15 @@ describe("open wraps", () => {
 });
 
 describe("links between notes", () => {
-  const peek = () => screen.queryByRole("dialog");
-
-  it("peek at an idea, whose canvas can be entered", async () => {
+  it("open the canvas of an idea", async () => {
     const inside = createNote("inside");
     const idea = app.perform(({ commands }) => commands.wrap([inside]));
     const id = createNote(`see [the idea](#/${idea})`);
     await openDocument(id);
     fireEvent.click(screen.getByRole("link", { name: "the idea" }));
-    expect(location.hash).toBe(`#/${id}`);
-    await waitFor(() => expect(within(peek()!).getByText("inside")).toBeDefined());
-    fireEvent.click(within(peek()!).getByRole("button", { name: "Enter" }));
     await waitFor(() => expect(location.hash).toBe(`#/${idea}`));
-    await waitFor(() => expect(peek()).toBeNull());
+    await waitFor(() => expect(itemElement(inside)).not.toBeNull());
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("say when the idea is deleted, and lead to a note directly", async () => {
@@ -269,7 +265,7 @@ describe("links between notes", () => {
     fireEvent.click(screen.getByRole("link", { name: "target" }));
     await waitFor(() => expect(documentElement()!.textContent).toContain("target"));
     await waitFor(() => expect(documentElement()!.textContent).not.toContain("gone"));
-    expect(peek()).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 });
 
@@ -282,4 +278,30 @@ it("turns a wrap into an idea from the document's menu", async () => {
   undo();
   expect(textOf(id)).toBe(wrappedText);
   expect(screen.getByRole("button", { name: "short" })).toBeDefined();
+});
+
+it.each(["document", "card"])("shortens a pasted address of a note into a link in a %s", async (place) => {
+  const target = createNote("# Target [1]");
+  const id = createNote("see ");
+  if (place === "card") await openCardEditor(id);
+  else {
+    await openDocument(id);
+    press("e", { code: "KeyE", ctrlKey: true });
+  }
+  await type(`https://levkobe.github.io/notinger/#/${target}`);
+  await pauseTyping();
+  expect(textOf(id)).toContain(`[Target \\[1\\]](#/${target})`);
+});
+
+it("opens an idea in place from its button only, and full screen with a double click", async () => {
+  const inside = createNote("inside");
+  const idea = app.perform(({ commands }) => commands.wrap([inside]));
+  await waitFor(() => expect(itemElement(idea)).not.toBeNull());
+  fireEvent.click(itemElement(idea));
+  expect(itemElement(inside)).toBeNull();
+  fireEvent.click(within(itemElement(idea)).getByRole("button", { name: "Open here" }));
+  await waitFor(() => expect(itemElement(inside)).not.toBeNull());
+  fireEvent.click(within(itemElement(idea)).getByRole("button", { name: "Close" }));
+  fireEvent.doubleClick(itemElement(idea));
+  await waitFor(() => expect(location.hash).toBe(`#/${idea}`));
 });

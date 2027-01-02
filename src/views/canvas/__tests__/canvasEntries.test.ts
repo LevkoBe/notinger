@@ -18,13 +18,14 @@ const notes = [
   noteOf("other", "idea"),
 ];
 const wrap = vi.fn(() => "new idea");
+const duplicate = vi.fn(() => ["copy"]);
 const open = vi.fn();
 const close = vi.fn();
 const setOpenIds = vi.fn();
 const enter = vi.fn();
 const select = vi.fn();
 const editNote = vi.fn();
-const view = { zoomIn: vi.fn(), zoomOut: vi.fn(), fit: vi.fn(), reveal: vi.fn(), centre: () => ({ x: 0, y: 0 }) };
+const view = { zoomIn: vi.fn(), zoomOut: vi.fn(), fit: vi.fn(), reveal: vi.fn(), focus: vi.fn(), centre: () => ({ x: 0, y: 0 }) };
 beforeEach(() => vi.clearAllMocks());
 
 function press(shortcut: Shortcut, { selectedIds = [] as string[], openIds = [] as string[], openWrapIds = [] as string[], canvasId = undefined as string | undefined }) {
@@ -32,13 +33,13 @@ function press(shortcut: Shortcut, { selectedIds = [] as string[], openIds = [] 
     screenCanvasId: undefined,
     notes,
     links: [],
-    commands: { wrap } as Partial<NotebookCommands> as NotebookCommands,
-    openIdeas: { peekWidthByIdea: {}, isOpen: (id) => openIds.includes(id), open, close, resizePeek: vi.fn() },
+    commands: { wrap, duplicate } as Partial<NotebookCommands> as NotebookCommands,
+    openIdeas: { peekSizeByIdea: Object.fromEntries(openIds.map((id) => [id, { width: 480, height: 380 }])), isOpen: (id) => openIds.includes(id), open, close, resizePeek: vi.fn() },
     openWraps: { openIdsIn: () => openWrapIds, setOpenIds },
     select,
     editNote,
     enter,
-    viewByCanvas: new Map([[canvasId, view]]),
+    viewByCanvas: new Map([[canvasId, view], [undefined, view]]),
   };
   const entries = new CanvasEntries(screen as CanvasScreen, translators.en.t as Translate, { canvasId, selectedIds }).all;
   const entry = entries.find((candidate) => typeof candidate === "object" && "shortcut" in candidate && candidate.shortcut === shortcut);
@@ -106,12 +107,27 @@ it("Enter opens a note or an idea", () => {
   expect(enter).toHaveBeenLastCalledWith("outer");
 });
 
+it("Enter opens the idea whose preview is used, when nothing in it is selected", () => {
+  press("Enter", { canvasId: "outer", openIds: ["outer"] });
+  expect(enter).toHaveBeenCalledExactlyOnceWith("outer");
+});
+
+it("Ctrl + D duplicates the selection and selects the copy", () => {
+  press("Ctrl+D", { selectedIds: ["a", "b"] });
+  expect(duplicate).toHaveBeenCalledExactlyOnceWith(["a", "b"], { x: 30, y: 30 });
+  expect(select).toHaveBeenLastCalledWith(undefined, ["copy"]);
+  press("Ctrl+D", { selectedIds: ["outer"], openIds: ["outer"] });
+  expect(duplicate).toHaveBeenLastCalledWith(["outer"], { x: 510, y: 0 });
+});
+
 describe("Esc", () => {
-  it("clears the selection first, then goes up one level", () => {
+  it("clears the selection first, then selects the idea and leaves its preview open", () => {
     press("Esc", { selectedIds: ["a"] });
     expect(select).toHaveBeenLastCalledWith(undefined, []);
     press("Esc", { canvasId: "outer", openIds: ["outer"] });
-    expect(close).toHaveBeenCalledExactlyOnceWith(["outer"]);
+    expect(view.focus).toHaveBeenCalledExactlyOnceWith("outer");
+    expect(select).toHaveBeenLastCalledWith(undefined, ["outer"]);
+    expect(close).not.toHaveBeenCalled();
     expect(enter).not.toHaveBeenCalled();
   });
 });

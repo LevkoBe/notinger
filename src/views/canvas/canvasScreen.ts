@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react";
+import type { ClipboardContent } from "@levkobe/c7one-dev";
 import type { Point, WhiteboardView } from "@levkobe/c7one-dev/whiteboard";
 import type { NotebookCommands } from "../../commands/commands";
 import type { Link, Note } from "../../data/data";
@@ -41,8 +42,8 @@ export interface CanvasScreen extends Folds {
   labelLink: (linkId: string | undefined) => void;
   listedNames: ListedNames | undefined;
   listNames: (names: ListedNames | undefined) => void;
-  copy: (ids: readonly string[]) => string;
-  cut: (ids: readonly string[]) => string;
+  copy: (ids: readonly string[]) => ClipboardContent;
+  cut: (ids: readonly string[]) => ClipboardContent;
   paste: (canvasId: string | undefined, text: string, at: Point) => void;
   goTo: (noteId: string) => void;
   enter: (canvasId: string | undefined) => void;

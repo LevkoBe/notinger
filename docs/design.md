@@ -27,6 +27,7 @@ How Notinger works inside, and why. For use, see the [guide](guide.md); for what
 | When a wrap becomes an idea, the text **moves** and leaves a link | There's only ever one version |
 | Names live in **scopes you set per idea** | A project keeps its own names, and one setting makes them all global |
 | A formula takes some rows only **through a view** | The filter is written once, where you can see it. No `sumIf` |
+| A click only **selects** a card | Opening is a choice: a button or a key. The same for every kind of card |
 | No titles | The first line is the name |
 | Your browser and your Drive only | No server of ours. The backup is optional and goes to the user's own Drive, in one folder. No sync: two copies that change at once need merging, which is far more than a backup |
 | All UI is in c7one | When something looks wrong, the fix goes into the library, and every app gets it |
@@ -37,7 +38,7 @@ Six tables, in [schema.ts](../src/data/schema.ts), stored in the browser's Index
 
 - **notes:** `kind` (note, idea or database), `text`, `parentId`, `x`, `y`, `width`. `names` (shared or separate) is an idea's setting for formulas; none means as around it. An idea's `text` is its summary, and its contents are the notes whose `parentId` it is. A database's `text` is its name. Without a parent, a note is on the first canvas.
 - **links:** `fromId`, `toId`, `label`.
-- **columns:** `databaseId`, `name`, `kind`, `choices`, `referencedDatabaseId`, `position`.
+- **columns:** `databaseId`, `name`, `kind`, `choices`, `referencedDatabaseId`, `position`, `width` (in pixels; none means automatic).
 - **records:** `databaseId`, `valueByColumnId`, `position`. The rows of a database. They have no `position` until the first move, which numbers them all. After that, a moved row gets a number between its neighbours, so no other row changes.
 - **views:** `databaseId`, `name`, `kind` (table or board; none means table), `groupColumnId` (what a board is grouped by), `arrangement` (the sort and the filters), `position`. A database without any shows one unnamed view. It is stored with its first change, so older notebooks needed no conversion.
 - **notebook:** at most one row, with the first canvas's `names`. Without it, they are separate.
@@ -71,6 +72,7 @@ The id lets the app remember what is open, even when the text around it changes.
 - **Formulas** are only text. Results are calculated again after each change and never stored, so they can't be out of date. A formula can't run code: the library allows its own functions only, and every name must be known before anything is calculated.
 - **The scope of a name:** an idea with a setting starts a scope. One without joins the scope around it if that is shared, and otherwise has its own. Nothing is read from another scope.
 - **Renaming** a database, column or view rewrites the formulas of its scope in the same step. It leaves them alone when the old or the new name belongs to two things, because it couldn't tell which one is meant.
+- **Pasting an address** that ends in the id of a note here makes a short link, `#/<id>`, whatever site it came from. So links work both on the web and on `localhost`.
 - **One action, one undo.** All writes of a command go into one step. All saves of one editing session share a key and count as one.
 - **Pasting and importing** give every note a new id and redirect the links between them, in the text too. An imported idea keeps the file's own setting for names, so they never mix with yours. So a file can be imported twice, and nothing already there is touched.
 
